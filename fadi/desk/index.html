@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>FADi site desk</title>
+<link rel="icon" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..115,500..800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0030c8;--blue-d:#00208f;--navy:#081238;--ink:#0c1326;--mute:#4a556e;--line:#dde3ee;--tint:#eef2fb;--ok:#0b6b3a;--okbg:#e4f5ea;--warn:#8a5300;--warnbg:#fff3d6;--bad:#a3271a;
+  --disp:"Archivo",system-ui,sans-serif;--body:"Public Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:var(--body);color:var(--ink);background:#f5f7fb;line-height:1.5;font-size:16.5px}
+::selection{background:var(--blue);color:#fff}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+h1,h2,h3{font-family:var(--disp);font-stretch:106%;letter-spacing:-.018em;line-height:1.15}
+a{color:var(--blue)}
+.wrap{max-width:1080px;margin:auto;padding:0 clamp(16px,4vw,32px)}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+header img{height:32px;width:auto}
+header b{font-family:var(--disp);font-size:18px}
+header .l{display:flex;align-items:center;gap:14px}
+.note{background:var(--warnbg);color:var(--warn);font-size:14.5px;padding:10px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:18px 0 0;scrollbar-width:none}
+.tabs button{flex:none;border:0;background:none;padding:12px 16px;font-weight:700;color:var(--mute);border-bottom:3px solid transparent;cursor:pointer;font-size:16px}
+.tabs button[aria-selected=true]{color:var(--blue);border-color:var(--blue)}
+.tabs .n{background:var(--blue);color:#fff;border-radius:999px;font-size:12.5px;padding:1px 8px;margin-left:6px}
+main{padding:28px 0 80px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px);margin-bottom:20px}
+.card h2{font-size:22px;margin-bottom:6px}
+.card>p.sub{color:var(--mute);margin-bottom:20px}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:14px}
+label span{display:block;margin-bottom:6px}
+input,select,textarea{width:100%;border:1.5px solid #c7cfde;border-radius:10px;padding:11px 12px;background:#fff;font-size:16px}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,48,200,.14)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.grid2>*{min-width:0}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;padding:12px 20px;border-radius:999px;border:2px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer;text-decoration:none;font-size:16px}
+.btn:hover{background:var(--blue-d);border-color:var(--blue-d)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.line{background:#fff;color:var(--blue)}
+.btn.line:hover{background:var(--tint)}
+.btn.sm{padding:7px 14px;font-size:14.5px}
+.btn.quiet{border-color:#c7cfde;color:var(--ink);background:#fff}
+.btn.quiet:hover{background:#f1f3f8}
+.drop{border:2px dashed #b6c1dc;border-radius:12px;padding:22px;text-align:center;color:var(--mute);cursor:pointer;background:var(--tint);margin-bottom:14px}
+.drop:hover,.drop.over{border-color:var(--blue);color:var(--blue)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.prev{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.prev div{position:relative;width:96px;height:76px;border-radius:8px;overflow:hidden;background:var(--tint)}
+.prev img{width:100%;height:100%;object-fit:cover}
+.prev button{position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(8,18,56,.8);color:#fff;cursor:pointer;font-weight:700;line-height:1}
+.msg{font-weight:600;min-height:1.5em;margin-top:10px}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.list{list-style:none}
+.list li{display:grid;grid-template-columns:72px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.list li>*{min-width:0}
+.list li.off{opacity:.55}
+.list img,.list .ph{width:72px;height:56px;border-radius:8px;object-fit:cover;background:var(--tint)}
+.list b{display:block}
+.list small{color:var(--mute);font-size:14px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--tint);color:var(--blue)}
+.pill.new{background:var(--warnbg);color:var(--warn)}.pill.done{background:var(--okbg);color:var(--ok)}
+.drafts{list-style:none}
+.drafts li{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.enq{border-top:1px solid var(--line);padding:16px 0}
+.enq h3{font-size:18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.enq dl{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;margin:10px 0;font-size:15.5px}
+.enq dt{color:var(--mute)}
+.empty{color:var(--mute);padding:18px 0}
+.price{background:var(--navy);color:#fff}
+.price p{color:#c9d3f5}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}.list li{grid-template-columns:56px 1fr}.list img,.list .ph{width:56px;height:46px}.list .acts{grid-column:1/-1;justify-content:flex-start}.enq dl{grid-template-columns:90px 1fr}}
+</style>
+</head>
+<body>
+<div class="note"><div class="wrap"><b>Sample mode.</b> What you save here shows on the sample site in this browser only. When the site goes live, the same desk saves for every visitor, from any phone or computer, behind your own login.</div></div>
+<header><div class="wrap"><div class="l"><img src="../img/logo.png" alt="FADi"><b>Site desk</b></div><a class="btn line sm" href="../" target="fadi-site">View the site</a></div></header>
+
+<div class="wrap">
+  <div class="tabs" role="tablist" aria-label="Desk sections">
+    <button role="tab" aria-selected="true" data-t="updates">Updates</button>
+    <button role="tab" aria-selected="false" data-t="field">Field photos</button>
+    <button role="tab" aria-selected="false" data-t="jobs">Jobs</button>
+    <button role="tab" aria-selected="false" data-t="enq">Enquiries<span class="n" id="enqN" hidden></span></button>
+  </div>
+</div>
+
+<main class="wrap">
+  <!-- UPDATES -->
+  <section data-p="updates">
+    <div class="card">
+      <h2 id="formH">Post an update</h2>
+      <p class="sub">A CSR activity, a team building, a finished project or company news. It goes to the top of "People and CSR" on the site.</p>
+      <form id="uForm" novalidate>
+        <div class="grid2">
+          <label><span>Kind of update</span><select name="type"><option>CSR</option><option>Team building</option><option>Project</option><option>Company news</option></select></label>
+          <label><span>Date</span><input name="date" type="date" required></label>
+        </div>
+        <label><span>Headline</span><input name="title" required maxlength="90" placeholder="e.g. Year five at Maya Elementary School"></label>
+        <label><span>Place (optional)</span><input name="place" placeholder="e.g. Daanbantayan, Cebu"></label>
+        <label><span>What happened</span><textarea name="body" required placeholder="Two or three sentences are enough."></textarea></label>
+        <div class="drop" id="uDrop" tabindex="0" role="button" aria-label="Add photos"><input type="file" id="uFiles" accept="image/*" multiple>Add photos from this phone or computer. The first photo is the big one.</div>
+        <div class="prev" id="uPrev"></div>
+        <button class="btn" type="submit" id="uGo">Publish to the site</button>
+        <button class="btn quiet" type="button" id="uCancel" hidden>Cancel editing</button>
+        <p class="msg" id="uMsg" role="status"></p>
+      </form>
+    </div>
+    <div class="card">
+      <h2>Already done, not yet on the website</h2>
+      <p class="sub">We found these on Facebook while building the sample. Add your photos and they are ready to publish.</p>
+      <ul class="drafts" id="drafts"></ul>
+    </div>
+    <div class="card">
+      <h2>On the site now</h2>
+      <ul class="list" id="uList"></ul>
+    </div>
+  </section>
+
+  <!-- FIELD -->
+  <section data-p="field" hidden>
+    <div class="card">
+      <h2>Add a field photo</h2>
+      <p class="sub">Crews already take geotagged photos. Pick one, say which service and where, and it joins the field log.</p>
+      <form id="fForm" novalidate>
+        <div class="drop" id="fDrop" tabindex="0" role="button" aria-label="Choose a photo"><input type="file" id="fFile" accept="image/*">Choose a photo</div>
+        <div class="prev" id="fPrev"></div>
+        <div class="grid2">
+          <label><span>Service</span><select name="service" id="fSvc"></select></label>
+          <label><span>Date (optional)</span><input name="date" type="date"></label>
+        </div>
+        <label><span>What it shows</span><input name="note" required maxlength="70" placeholder="e.g. Aerial fiber pull along the highway"></label>
+        <label><span>Place (optional)</span><input name="place" placeholder="e.g. Tagbilaran City, Bohol"></label>
+        <button class="btn" type="submit">Add to the field log</button>
+        <p class="msg" id="fMsg" role="status"></p>
+      </form>
+    </div>
+    <div class="card"><h2>Photos you added</h2><ul class="list" id="fList"></ul></div>
+  </section>
+
+  <!-- JOBS -->
+  <section data-p="jobs" hidden>
+    <div class="card">
+      <h2>Open roles</h2>
+      <p class="sub">Switch a role off the day it is filled. The two below came from the old site, so check they are still open.</p>
+      <ul class="list" id="jList" style="margin-bottom:18px"></ul>
+      <form id="jForm" class="grid2" novalidate>
+        <label><span>New role</span><input name="title" required placeholder="e.g. Lineman"></label>
+        <label><span>Where</span><input name="where" placeholder="Mandaue City"></label>
+        <div><button class="btn" type="submit">Add the role</button></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ENQUIRIES -->
+  <section data-p="enq" hidden>
+    <div class="card">
+      <h2>Scope requests from the website</h2>
+      <p class="sub">Every request sent from "Request a scope" lands here with a reference, so nothing is lost in an inbox.</p>
+      <div id="eList"></div>
+    </div>
+  </section>
+
+  <div class="card price">
+    <h2>Prefer not to do it yourself?</h2>
+    <p>Send the photos and a line of text to TechSocials on Messenger and we post it for you. That is what the care plan covers.</p>
+  </div>
+</main>
+
+<script src="../desk.js"></script>
+<script src="../cms.js"></script>
+<script src="../data.js"></script>
+<script>
+(async () => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const SITE = 'fadi', D = window.FADI;
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const src = s => /^(data:|https?:|blob:)/.test(s) ? s : '../img/' + s + '.webp';
+  const MN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const nice = d => { if (!d) return ''; const p = String(d).split('-'); return p.length === 3 ? `${+p[2]} ${MN[+p[1] - 1]} ${p[0]}` : p[0]; };
+  const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const say = (el, t, ok) => { el.textContent = t; el.className = 'msg ' + (ok ? 'ok' : 'bad'); };
+
+  // tabs
+  $$('.tabs button').forEach(b => b.onclick = () => { $$('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b)); $$('main section').forEach(p => p.hidden = p.dataset.p !== b.dataset.t); });
+
+  // photo pickers
+  function picker(drop, input, prev, many) {
+    let photos = [];
+    const draw = () => { prev.innerHTML = photos.map((p, i) => `<div><img src="${src(p)}" alt=""><button type="button" data-i="${i}" aria-label="Remove this photo">×</button></div>`).join(''); };
+    const add = async files => { for (const f of files) { if (!f.type.startsWith('image/')) continue; try { const u = await TSKCMS.photo(f); many ? photos.push(u) : photos = [u]; } catch (e) {} } draw(); };
+    drop.onclick = e => { if (e.target !== input) input.click(); };
+    drop.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); } };
+    input.onchange = () => { add(input.files); input.value = ''; };
+    drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };
+    drop.ondragleave = () => drop.classList.remove('over');
+    drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); add(e.dataTransfer.files); };
+    prev.onclick = e => { const b = e.target.closest('button'); if (b) { photos.splice(+b.dataset.i, 1); draw(); } };
+    return { get: () => photos.slice(), set: p => { photos = p.slice(); draw(); } };
+  }
+
+  // ---------- updates ----------
+  let updates = (await TSKCMS.get(SITE, 'updates', null)) || D.updates.map(u => ({ ...u }));
+  let editing = null;
+  const uForm = $('#uForm'), uPick = picker($('#uDrop'), $('#uFiles'), $('#uPrev'), true);
+  uForm.date.value = today();
+  const saveU = () => TSKCMS.set(SITE, 'updates', updates);
+  function drawU() {
+    updates.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    $('#uList').innerHTML = updates.map(u => `<li class="${u.hidden ? 'off' : ''}">${u.photos && u.photos[0] ? `<img src="${src(u.photos[0])}" alt="">` : '<span class="ph"></span>'}
+      <div><b>${esc(u.title)}</b><small><span class="pill">${esc(u.type)}</span> ${esc(nice(u.date))}${u.place ? ' · ' + esc(u.place) : ''} · ${(u.photos || []).length} photo${(u.photos || []).length === 1 ? '' : 's'}${u.hidden ? ' · hidden' : ''}</small></div>
+      <div class="acts"><button class="btn quiet sm" data-a="edit" data-id="${u.id}">Edit</button><button class="btn quiet sm" data-a="hide" data-id="${u.id}">${u.hidden ? 'Show on site' : 'Hide'}</button></div></li>`).join('') || '<li class="empty">Nothing posted yet.</li>';
+  }
+  $('#uList').onclick = async e => {
+    const b = e.target.closest('button'); if (!b) return; const u = updates.find(x => x.id === b.dataset.id);
+    if (b.dataset.a === 'hide') { u.hidden = !u.hidden; await saveU(); drawU(); }
+    if (b.dataset.a === 'edit') { editing = u.id; uForm.type.value = u.type; uForm.date.value = String(u.date).length === 10 ? u.date : ''; uForm.title.value = u.title; uForm.place.value = u.place || ''; uForm.body.value = u.body; uPick.set(u.photos || []); $('#formH').textContent = 'Edit this update'; $('#uGo').textContent = 'Save the changes'; $('#uCancel').hidden = false; uForm.title.focus(); uForm.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  };
+  const resetU = () => { editing = null; uForm.reset(); uForm.date.value = today(); uPick.set([]); $('#formH').textContent = 'Post an update'; $('#uGo').textContent = 'Publish to the site'; $('#uCancel').hidden = true; };
+  $('#uCancel').onclick = () => { resetU(); say($('#uMsg'), '', true); };
+  uForm.onsubmit = async e => {
+    e.preventDefault(); const m = $('#uMsg');
+    if (!uForm.title.value.trim()) { say(m, 'Add a headline first.'); uForm.title.focus(); return; }
+    if (!uForm.date.value) { say(m, 'Pick the date it happened.'); uForm.date.focus(); return; }
+    if (!uForm.body.value.trim()) { say(m, 'Write a sentence or two about what happened.'); uForm.body.focus(); return; }
+    const rec = { type: uForm.type.value, date: uForm.date.value, title: uForm.title.value.trim(), place: uForm.place.value.trim(), body: uForm.body.value.trim(), photos: uPick.get() };
+    $('#uGo').disabled = true;
+    try {
+      if (editing) Object.assign(updates.find(u => u.id === editing), rec); else updates.push({ id: 'u-' + Date.now(), ...rec });
+      await saveU(); const was = editing; resetU(); drawU();
+      say(m, was ? 'Saved. The site shows the change now.' : 'Published. It is now the first update on the site.', true);
+    } catch (err) { say(m, 'That did not save. Try fewer or smaller photos, then publish again.'); }
+    $('#uGo').disabled = false;
+  };
+  $('#drafts').innerHTML = D.drafts.map((d, i) => `<li><div><b>${esc(d.title)}</b><br><small style="color:var(--mute)">${esc(d.type)}${d.place ? ' · ' + esc(d.place) : ''}</small></div><button class="btn line sm" data-i="${i}">Start this post</button></li>`).join('');
+  $('#drafts').onclick = e => { const b = e.target.closest('button'); if (!b) return; const d = D.drafts[+b.dataset.i]; resetU(); uForm.type.value = d.type; uForm.title.value = d.title; uForm.place.value = d.place; uForm.body.value = d.body; uForm.date.value = ''; uForm.date.focus(); uForm.scrollIntoView({ behavior: 'smooth', block: 'start' }); say($('#uMsg'), 'Set the date, add your photos, then publish.', true); };
+  drawU();
+
+  // ---------- field photos ----------
+  let field = (await TSKCMS.get(SITE, 'field', [])) || [];
+  const fForm = $('#fForm'), fPick = picker($('#fDrop'), $('#fFile'), $('#fPrev'), false);
+  $('#fSvc').innerHTML = D.services.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('');
+  const drawF = () => { $('#fList').innerHTML = field.map((f, i) => `<li><img src="${src(f.src)}" alt=""><div><b>${esc(f.note)}</b><small>${esc((D.services.find(s => s.id === f.service) || {}).name)}${f.place ? ' · ' + esc(f.place) : ''}${f.date ? ' · ' + esc(nice(f.date)) : ''}</small></div><div class="acts"><button class="btn quiet sm" data-i="${i}">Take off the site</button></div></li>`).join('') || '<li class="empty">None yet. The 12 photos in the field log now came from the old website.</li>'; };
+  $('#fList').onclick = async e => { const b = e.target.closest('button'); if (!b) return; field.splice(+b.dataset.i, 1); await TSKCMS.set(SITE, 'field', field); drawF(); };
+  fForm.onsubmit = async e => {
+    e.preventDefault(); const m = $('#fMsg'), p = fPick.get();
+    if (!p.length) { say(m, 'Choose a photo first.'); $('#fDrop').focus(); return; }
+    if (!fForm.note.value.trim()) { say(m, 'Say in a few words what the photo shows.'); fForm.note.focus(); return; }
+    field.unshift({ src: p[0], service: fForm.service.value, note: fForm.note.value.trim(), place: fForm.place.value.trim(), date: fForm.date.value });
+    try { await TSKCMS.set(SITE, 'field', field); fForm.reset(); fPick.set([]); drawF(); say(m, 'Added. It is the first photo in the field log.', true); } catch (err) { field.shift(); say(m, 'That did not save. Try a smaller photo.'); }
+  };
+  drawF();
+
+  // ---------- jobs ----------
+  let jobs = (await TSKCMS.get(SITE, 'jobs', null)) || D.jobs.map(j => ({ ...j }));
+  const drawJ = () => { $('#jList').innerHTML = jobs.map(j => `<li style="grid-template-columns:1fr auto" class="${j.open ? '' : 'off'}"><div><b>${esc(j.title)}</b><small>${esc(j.where || 'Mandaue City')} · ${j.open ? 'showing on the site' : 'closed'}</small></div><div class="acts"><button class="btn quiet sm" data-id="${j.id}">${j.open ? 'Mark as filled' : 'Reopen'}</button></div></li>`).join(''); };
+  $('#jList').onclick = async e => { const b = e.target.closest('button'); if (!b) return; const j = jobs.find(x => x.id === b.dataset.id); j.open = !j.open; await TSKCMS.set(SITE, 'jobs', jobs); drawJ(); };
+  $('#jForm').onsubmit = async e => { e.preventDefault(); const f = e.target; if (!f.title.value.trim()) { f.title.focus(); return; } jobs.unshift({ id: 'j-' + Date.now(), title: f.title.value.trim(), where: f.where.value.trim() || 'Mandaue City', open: true }); await TSKCMS.set(SITE, 'jobs', jobs); f.reset(); drawJ(); };
+  drawJ();
+
+  // ---------- enquiries ----------
+  const NEXT = { new: ['replied', 'Mark as replied'], replied: ['won', 'Mark as won'], won: ['new', 'Reopen'] };
+  function drawE() {
+    const all = TSKDesk.list(SITE), fresh = all.filter(x => x.status === 'new').length;
+    $('#enqN').hidden = !fresh; $('#enqN').textContent = fresh;
+    $('#eList').innerHTML = all.map(q => `<div class="enq"><h3>${esc(q.id)} · ${esc(q.name)}${q.company ? ', ' + esc(q.company) : ''} <span class="pill ${q.status === 'new' ? 'new' : 'done'}">${esc(q.status)}</span></h3>
+      <dl><dt>For</dt><dd>${esc(q.org || 'Not stated')}</dd><dt>Services</dt><dd>${esc((q.services || []).join(', '))}</dd><dt>Where</dt><dd>${esc(q.place || 'To be discussed')}</dd><dt>Size</dt><dd>${esc(q.size || 'To be discussed')}</dd><dt>Start</dt><dd>${esc(q.start || 'Flexible')}</dd>${q.notes ? `<dt>Notes</dt><dd>${esc(q.notes)}</dd>` : ''}<dt>Came from</dt><dd>${esc(q.source || 'Direct')}, ${esc(nice(String(q.created).slice(0, 10)))}</dd></dl>
+      <div class="acts" style="justify-content:flex-start"><a class="btn sm" href="mailto:${esc(q.email)}?subject=${encodeURIComponent('Re: Scope request ' + q.id)}">Reply by email</a><button class="btn quiet sm" data-id="${q.id}" data-to="${NEXT[q.status][0]}">${NEXT[q.status][1]}</button></div></div>`).join('')
+      || '<p class="empty">No requests yet. Send one from the site\'s "Request a scope" form and it appears here.</p>';
+  }
+  $('#eList').onclick = e => { const b = e.target.closest('button'); if (!b) return; TSKDesk.update(SITE, b.dataset.id, { status: b.dataset.to }); drawE(); };
+  addEventListener('storage', drawE); addEventListener('focus', drawE);
+  drawE();
+})();
+</script>
+</body>
+</html>
