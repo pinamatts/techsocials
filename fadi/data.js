@@ -34,11 +34,12 @@ window.FADI = {
     { id: 'zambo', name: 'Zamboanga City', what: 'Fiber testing and acceptance, 2023', x: 68, y: 589 }
   ],
   // Hejie's film of this year's outreach (AHS Events), posted 7 Dec 2026. It plays from Facebook until FADi gives us the video file.
-  film: { url: 'https://www.facebook.com/reel/1143696891884001', title: 'FADi outreach at Maya Elementary School, 2026', poster: 'outreach24-4' },
+  film: { url: 'https://www.facebook.com/reel/1143696891884001', title: 'FADi outreach at Maya Elementary School, 2026', poster: 'maya26-0' },
   updates: [
-    { id: 'u-2026-12', date: '2026-12', type: 'CSR', title: 'Year five at Maya Elementary School', place: 'Daanbantayan, Cebu', film: true,
+    { id: 'u-2026-12', date: '2026-12-04', type: 'CSR', title: 'Year five at Maya Elementary School', place: 'Maya, Daanbantayan, Cebu', film: true,
       body: 'Our outreach went back to Maya Elementary School in Daanbantayan for a fifth year. Watch the film of the day, shot by AHS Events.',
-      photos: [] },
+      // stills taken from the film; the date is the one printed on the event banner
+      photos: ['maya26-0', 'maya26-1', 'maya26-3', 'maya26-2'] },
     { id: 'u-2024-12', date: '2024-12-13', type: 'CSR', title: 'Year three at Maya Elementary School', place: 'Daanbantayan, Cebu',
       body: 'Our yearly outreach went back to Maya Elementary School for a third year, with gifts and a morning of games for the children of Daanbantayan. Together, we make a difference, one heart at a time.',
       photos: ['outreach24-4', 'outreach24-1', 'outreach24-0', 'outreach24-2', 'outreach24-3'] },
