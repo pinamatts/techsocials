@@ -50,7 +50,7 @@ svg.i{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .btn.line{background:transparent;color:var(--bone);border-color:rgba(236,229,210,.45)}
 .btn.line:hover{background:rgba(236,229,210,.08);border-color:var(--bone)}
 .btn.sm{padding:9px 16px;font-size:15px}
-.chip{border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:9px 16px;font-weight:600;font-size:15.5px;cursor:pointer;color:var(--bone);transition:border-color .2s,background .2s}
+.chip{border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:9px 16px;font-weight:500;font-size:15.5px;cursor:pointer;color:var(--bone);transition:border-color .2s,background .2s}
 .chip:hover{border-color:var(--bone)}
 .chip[aria-pressed=true],.chip[aria-checked=true]{background:var(--bone);border-color:var(--bone);color:var(--ink)}
 .chip:disabled{opacity:.35;cursor:not-allowed}
@@ -65,7 +65,7 @@ header.top.scrolled{border-color:var(--line)}
 .brand img{width:46px;height:46px;border-radius:50%}
 .brand span{font-family:var(--disp);font-size:23px;letter-spacing:-.01em}
 nav.main{display:flex;align-items:center;gap:26px}
-nav.main a{color:var(--bone);text-decoration:none;font-weight:600;font-size:15.5px}
+nav.main a{color:var(--bone);text-decoration:none;font-weight:500;font-size:15.5px}
 nav.main a:hover{color:var(--gold)}
 nav.main a.btn{color:#17120a}
 .menu-b{display:none;background:none;border:0;padding:10px;margin-right:-10px;cursor:pointer;color:var(--bone)}
@@ -74,7 +74,7 @@ nav.main a.btn{color:#17120a}
 .hero{padding-block:clamp(28px,4vw,56px) clamp(56px,7vw,96px)}
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,80px);align-items:center}
 .hero .wrap>*{min-width:0}
-.hero h1{font-size:clamp(44px,6.1vw,92px)}
+.hero h1{font-size:clamp(40px,5.1vw,74px)}
 .hero h1 em{display:block}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .now{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15.5px;margin-bottom:26px;color:var(--bone)}
@@ -87,48 +87,41 @@ nav.main a.btn{color:#17120a}
 .hero figure{position:relative}
 .hero figure>img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r)}
 .hero figure .inset{position:absolute;left:-12%;bottom:-7%;width:44%;aspect-ratio:1;object-fit:cover;border-radius:var(--r);border:6px solid var(--bg);box-shadow:0 24px 50px -18px rgba(0,0,0,.7)}
-.hero figcaption{position:absolute;right:14px;bottom:14px;background:rgba(14,20,16,.78);backdrop-filter:blur(6px);padding:8px 14px;border-radius:999px;font-size:14px}
+.hero figcaption{margin-top:12px;text-align:right;font-size:14px;color:var(--mute)}
 
 .notice{background:var(--gold);color:#17120a;padding:16px 0;font-weight:600}
 .notice .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .notice a{color:#17120a;font-weight:700;white-space:nowrap}
 
-/* menu (light) */
-.menu{background:var(--paper);color:var(--ink)}
-.menu ::selection{background:var(--ink);color:var(--paper)}
-.menu .lede{color:var(--pmute)}
-.menu h2 em{color:#7a5a12}
-.menu :focus-visible{outline-color:var(--ink)}
+/* menu: same dark page, one tint up */
+.menu{background:var(--bg2)}
 .menu .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
-.menu .chip{border-color:var(--pline);color:var(--ink)}
-.menu .chip:hover{border-color:var(--ink)}
-.menu .chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .plates{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.4vw,32px) clamp(14px,2vw,26px);margin-top:44px}
 .plate{min-width:0;display:flex;flex-direction:column}
-.plate .ph{border-radius:var(--r);overflow:hidden;background:#d9d0ba;position:relative}
+.plate .ph{border-radius:var(--r);overflow:hidden;background:var(--panel);position:relative}
 .plate img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .7s var(--ease)}
 .plate:hover img{transform:scale(1.035)}
-.plate .out,.dish .out{font-size:13px;font-weight:700;background:var(--ink);color:var(--paper);padding:4px 10px;border-radius:999px}
+.plate .out,.dish .out{font-size:13px;font-weight:600;background:var(--bone);color:var(--ink);padding:4px 10px;border-radius:999px}
 .plate .ph .out{position:absolute;left:12px;top:12px}
 .plate.gone img{filter:grayscale(.85) brightness(.85)}
 .plate h3{margin-top:16px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
-.plate p,.dish p{color:var(--pmute);font-size:16px;margin-top:4px}
-.price{font-family:var(--body);font-weight:700;font-size:17px;letter-spacing:0;white-space:nowrap}
+.plate p,.dish p{color:var(--mute);font-size:16px;margin-top:4px}
+.price{font-family:var(--body);font-weight:600;color:var(--gold);font-size:17px;letter-spacing:0;white-space:nowrap}
 .acts{display:flex;gap:16px;align-items:center;margin-top:12px;flex-wrap:wrap}
-.add{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:700;font-size:14.5px;cursor:pointer}
-.add:hover{background:rgba(24,32,26,.07)}
-.add[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.add{display:inline-flex;align-items:center;gap:7px;border:1.5px solid rgba(236,229,210,.4);background:transparent;color:var(--bone);border-radius:999px;padding:7px 14px;font-weight:600;font-size:14.5px;cursor:pointer;transition:border-color .2s,background .2s}
+.add:hover{border-color:var(--bone)}
+.add[aria-pressed=true]{background:var(--bone);border-color:var(--bone);color:var(--ink)}
 .add:disabled{opacity:.4;cursor:not-allowed}
 .add svg{width:15px;height:15px}
-.pairlink{background:none;border:0;color:#6b4e0e;font-weight:700;font-size:14.5px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+.pairlink{background:none;border:0;color:var(--gold);font-weight:600;font-size:14.5px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
 .pairlink svg{width:15px;height:15px}
-.veg{display:inline-flex;vertical-align:middle;margin-left:8px;color:#4c6b2c}
+.veg{display:inline-flex;vertical-align:middle;margin-left:8px;color:var(--sage)}
 .veg svg{width:17px;height:17px}
-.rest{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(24px,5vw,72px);margin-top:52px;border-top:1.5px solid var(--ink)}
-.dish{padding:20px 0;border-bottom:1px solid var(--pline);min-width:0}
+.rest{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(24px,5vw,72px);margin-top:52px;border-top:1px solid rgba(236,229,210,.4)}
+.dish{padding:20px 0;border-bottom:1px solid var(--line);min-width:0}
 .dish h3{font-size:23px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
-.menu .foot{margin-top:28px;color:var(--pmute);font-size:15px;max-width:70ch}
-.none{padding:32px 0;color:var(--pmute)}
+.menu .foot{margin-top:28px;color:var(--mute);font-size:15px;max-width:70ch}
+.none{padding:32px 0;color:var(--mute)}
 
 /* pairing */
 .pairing .cols{display:grid;grid-template-columns:1fr minmax(300px,520px);gap:clamp(28px,6vw,96px);align-items:center;margin-top:44px}
@@ -183,14 +176,16 @@ nav.main a.btn{color:#17120a}
 .story .pics img:last-child{aspect-ratio:4/5}
 .story p{color:var(--mute);margin-top:18px;max-width:54ch}
 .story p b{color:var(--bone);font-weight:600}
-.said{background:var(--paper);color:var(--ink)}
-.said ::selection{background:var(--ink);color:var(--paper)}
-.said h2 em{color:#7a5a12}
-.said .rate{color:var(--pmute);margin-top:14px;font-size:17px}
-.said .rate b{color:var(--ink)}
-.said .qs{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3.4vw,52px);margin-top:48px}
-.said blockquote{font-family:var(--disp);font-size:clamp(21px,1.9vw,26px);line-height:1.34;letter-spacing:-.012em;border-top:1.5px solid var(--ink);padding-top:20px;min-width:0}
-.said cite{display:block;font-family:var(--body);font-style:normal;font-size:14.5px;color:var(--pmute);margin-top:14px;letter-spacing:0}
+.said{background:var(--bg2)}
+.said .rate{color:var(--mute);margin-top:14px;font-size:17px}
+.said .rate b{color:var(--bone)}
+.said .qs{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(28px,5vw,80px);margin-top:48px;align-items:start}
+.said .qs>*{min-width:0}
+.said blockquote{font-family:var(--disp);letter-spacing:-.015em}
+.said .lead{font-size:clamp(28px,3.4vw,46px);line-height:1.16}
+.said .side{display:grid;gap:28px}
+.said .side blockquote{font-size:clamp(21px,1.7vw,24px);line-height:1.32;border-top:1px solid var(--line);padding-top:22px}
+.said cite{display:block;font-family:var(--body);font-style:normal;font-size:14.5px;color:var(--mute);margin-top:14px;letter-spacing:0}
 
 /* reserve */
 .reserve .cols{display:grid;grid-template-columns:1fr minmax(300px,400px);gap:clamp(28px,5vw,72px);margin-top:44px;align-items:start}
@@ -282,6 +277,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .hero figure{order:-1;margin-inline:calc(var(--pad)*-1)}
   .hero figure>img{aspect-ratio:5/4;border-radius:0}
   .hero figure .inset{display:none}
+  .hero figcaption{padding-inline:var(--pad)}
+  .said .side{gap:22px}
   .plates{grid-template-columns:1fr 1fr}
   .plate h3{font-size:22px}
   .said .qs{grid-template-columns:1fr}
@@ -338,7 +335,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div>
       <p class="now"><i id="dot"></i><b id="openNow">SM City Cebu</b><span>North Wing, Level 2</span></p>
       <h1 id="h1">Garden to table. <em>Cellar to glass.</em></h1>
-      <p class="lede">A relaxed garden-cellar restaurant at SM City Cebu. The freshest local ingredients, food inspired by travels around the world, and more than 40 wines on the wall.</p>
+      <p class="lede">Relaxed garden-cellar dining at SM City Cebu. Fresh local ingredients, food from our travels, and over 40 wines on the wall.</p>
       <div class="cta">
         <a class="btn" href="#reserve">Reserve a table</a>
         <a class="btn line" href="#cellar">Plan a dinner in the Cellar room</a>
@@ -351,7 +348,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <figure>
       <img src="img/cellar-room-1187.webp" srcset="img/cellar-room-700.webp 700w, img/cellar-room-1187.webp 1187w" sizes="(max-width:980px) 100vw, 46vw" alt="The Cellar room: a long wooden table with sage-green chairs under a backlit wall of wine" width="1187" height="1582" fetchpriority="high">
       <img class="inset" src="img/garden-salad-600.webp" alt="Garden salad with fruit and edible flowers" width="600" height="800">
-      <figcaption>The Cellar room</figcaption>
+      <figcaption>The Cellar room, set for a private dinner</figcaption>
     </figure>
   </div>
 </section>
@@ -362,7 +359,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap">
     <div class="head">
       <div>
-        <h2 id="menu-h">Fresh herbs, <em>honest food.</em></h2>
+        <h2 id="menu-h">Fresh herbs, honest food.</h2>
         <p class="lede">Add what you like to your table as you read. We send it with your booking, so the kitchen is ready when you sit down.</p>
       </div>
       <div class="chips" id="menuChips" role="group" aria-label="Filter the menu"></div>
@@ -375,7 +372,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <section class="pairing" id="pairing" aria-labelledby="pair-h">
   <div class="wrap">
-    <h2 id="pair-h">Name the dish. <em>The cellar answers.</em></h2>
+    <h2 id="pair-h">Name the dish. The cellar answers.</h2>
     <p class="lede">Not sure what to drink with it? Tap what you are having and see the kind of wine that suits it.</p>
     <div class="cols">
       <div>
@@ -406,7 +403,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <section class="cellar" id="cellar" aria-labelledby="cel-h">
   <div class="wrap">
-    <h2 id="cel-h">One long table, <em>under the wine wall.</em></h2>
+    <h2 id="cel-h">One long table, under the wine wall.</h2>
     <p class="lede">The Cellar room is the private room for birthdays, anniversaries and team dinners. Sketch your evening here and the restaurant gets the whole picture in one message.</p>
     <div class="cols">
       <figure class="rise"><img src="img/cellar-dish-1600.webp" srcset="img/cellar-dish-900.webp 900w, img/cellar-dish-1600.webp 1600w" sizes="(max-width:980px) 100vw, 36vw" alt="A plate set on the long table, with the backlit wine wall behind it" width="1600" height="1200" loading="lazy"><figcaption>More than 40 wines, many found only here.</figcaption></figure>
@@ -427,21 +424,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <section class="story" id="story" aria-labelledby="story-h">
   <div class="wrap cols">
+    <div>
+      <h2 id="story-h">It started behind a hobbit-hole door in Ormoc.</h2>
+      <p>Before SM City Cebu there was <b>Ormoc Herbs</b>, a garden restaurant you find by its little round door. Chef <b>Jin Ho Yoo</b> built four branches across Leyte on one idea: cook with the freshest herbs and local produce, and treat every recipe with respect for where it came from.</p>
+      <p>Herbs &amp; Cellar is that idea brought to Cebu, with a wine cellar added. It opened on <b>December 4, 2025</b>, the first branch outside Leyte.</p>
+    </div>
     <div class="pics rise">
       <img src="img/dining-room-1200.webp" srcset="img/dining-room-600.webp 600w, img/dining-room-1200.webp 1200w" sizes="(max-width:980px) 55vw, 28vw" alt="The garden dining room with hanging vines and a stone wall" width="1200" height="900" loading="lazy">
       <img src="img/window-table-1080.webp" srcset="img/window-table-600.webp 600w, img/window-table-1080.webp 1080w" sizes="(max-width:980px) 42vw, 22vw" alt="A window table set for four beside the Herbs & Cellar sign" width="1080" height="810" loading="lazy">
-    </div>
-    <div>
-      <h2 id="story-h">It started behind a <em>hobbit-hole door</em> in Ormoc.</h2>
-      <p>Before SM City Cebu there was <b>Ormoc Herbs</b>, a garden restaurant you find by its little round door. Chef <b>Jin Ho Yoo</b> built four branches across Leyte on one idea: cook with the freshest herbs and local produce, and treat every recipe with respect for where it came from.</p>
-      <p>Herbs &amp; Cellar is that idea brought to Cebu, with a wine cellar added. It opened on <b>December 4, 2025</b>, the first branch outside Leyte.</p>
     </div>
   </div>
 </section>
 
 <section class="said" aria-labelledby="said-h">
   <div class="wrap">
-    <h2 id="said-h">The food, <em>then the service.</em></h2>
+    <h2 id="said-h">The food, then the service.</h2>
     <p class="rate">Rated <b>4.9 out of 5</b> on Google by more than 440 guests.</p>
     <div class="qs" id="qs"></div>
   </div>
@@ -449,7 +446,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <section class="reserve" id="reserve" aria-labelledby="res-h">
   <div class="wrap">
-    <h2 id="res-h">Save <em>your table.</em></h2>
+    <h2 id="res-h">Save your table.</h2>
     <p class="lede">One page, about a minute. Your request reaches the restaurant with a reference number and they confirm it by text.</p>
     <div class="cols">
       <form id="book" novalidate>
@@ -507,12 +504,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section class="visit" id="visit" aria-labelledby="visit-h">
   <div class="wrap cols">
     <div>
-      <h2 id="visit-h">Second floor, North Wing. <em>Look for the gold sign.</em></h2>
+      <h2 id="visit-h">Second floor, North Wing. Look for the gold sign.</h2>
       <dl class="facts">
         <div><dt>Address</dt><dd>SM City Cebu, North Wing, Level 2<br>Kaohsiung Rd, Mabolo, Cebu City<br><a href="https://www.google.com/maps/search/?api=1&query=Herbs+and+Cellar+SM+City+Cebu" target="_blank" rel="noopener">Open in Google Maps</a></dd></div>
         <div><dt>Hours</dt><dd><div class="hours" id="hours"></div></dd></div>
         <div><dt>Call or text</dt><dd><a href="tel:+639176300603">0917 630 0603</a></dd></div>
-        <div><dt>Message</dt><dd><a href="https://m.me/61585365040079" target="_blank" rel="noopener">Messenger</a> · <a href="mailto:herbsandcellarcebu@gmail.com">Email</a></dd></div>
+        <div><dt>Message</dt><dd><a href="https://m.me/61585365040079" target="_blank" rel="noopener">Messenger</a> or <a href="mailto:herbsandcellarcebu@gmail.com">email</a></dd></div>
       </dl>
     </div>
     <img class="rise" src="img/storefront-1200.webp" srcset="img/storefront-600.webp 600w, img/storefront-1200.webp 1200w" sizes="(max-width:980px) 100vw, 44vw" alt="The Herbs & Cellar entrance at SM City Cebu with its gold lettered sign" width="1200" height="1597" loading="lazy">
@@ -520,7 +517,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Herbs &amp; Cellar · SM City Cebu · From the family of Ormoc Herbs</span><span>Garden to table. Cellar to glass.</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Herbs &amp; Cellar, SM City Cebu</span><span>From the family of Ormoc Herbs</span></div></footer>
 
 <div class="tablebar away" id="tablebar"><span id="tbTxt"></span><a class="btn" href="#reserve">Reserve with these</a></div>
 
@@ -694,7 +691,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     const rec = { name, mobile: mob, date: S.day, time: S.time, pax: S.pax, seat: room, occasion: S.occ, notes: form.notes.value.trim(), preorder: items, wine: table.wine ? wineLine(table.wine) : '', outBy: $('#hurry').checked ? $('#outBy').value : '', plan: room === 'The Cellar room' ? S.plan || '' : '', remember: !$('#rememberRow').hidden && $('#remember').checked, channel: 'Website' };
     try { current = TSKDesk.add(SITE, 'HC', rec); } catch (e) { current = { id: 'HC-' + (1041 + Math.floor(Math.random() * 40)) }; }
     ls.set('hc-guest', { name, mobile: mob, room, pax: S.pax });
-    const lines = [`Hi Herbs & Cellar! I'd like to reserve a table.`, `Ref: ${current.id}`, `${prettyDay(S.day)} at ${S.time}`, `${S.pax} ${S.pax === 1 ? 'guest' : 'guests'} · ${room}`, S.occ !== 'Just dinner' ? `Occasion: ${S.occ}` : '', rec.plan ? `Plan: ${rec.plan}` : '', items.length ? `Please have ready: ${items.join(', ')}` : '', rec.wine ? `Wine: ${rec.wine}` : '', rec.outBy ? `We need to leave by ${rec.outBy}` : '', `Name: ${name} · ${mob}`, rec.notes ? `Notes: ${rec.notes}` : ''].filter(Boolean);
+    const lines = [`Hi Herbs & Cellar! I'd like to reserve a table.`, `Ref: ${current.id}`, `${prettyDay(S.day)} at ${S.time}`, `${S.pax} ${S.pax === 1 ? 'guest' : 'guests'}, ${room}`, S.occ !== 'Just dinner' ? `Occasion: ${S.occ}` : '', rec.plan ? `Plan: ${rec.plan}` : '', items.length ? `Please have ready: ${items.join(', ')}` : '', rec.wine ? `Wine: ${rec.wine}` : '', rec.outBy ? `We need to leave by ${rec.outBy}` : '', `Name: ${name}, ${mob}`, rec.notes ? `Notes: ${rec.notes}` : ''].filter(Boolean);
     const body = lines.join('\n');
     $('#dRef').textContent = current.id; $('#dSum').textContent = lines.slice(2).join('\n');
     $('#sSms').href = 'sms:' + D.phone + '?&body=' + encodeURIComponent(body);
@@ -716,7 +713,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   function bar() { const n = table.dishes.length, w = table.wine ? 1 : 0; $('#tbTxt').textContent = n ? `${n} ${n === 1 ? 'dish' : 'dishes'}${w ? ' and a wine' : ''} on your table` : w ? 'A wine waiting at your table' : ''; $('#tablebar').classList.toggle('away', (!n && !w) || inReserve); }
   if ('IntersectionObserver' in window) new IntersectionObserver(es => { inReserve = es[0].isIntersecting; bar(); }, { threshold: .08 }).observe($('#reserve'));
 
-  $('#qs').innerHTML = D.reviews.map(r => `<blockquote>“${esc(r)}”<cite>Google review</cite></blockquote>`).join('');
+  const quote = (r, c) => `<blockquote${c ? ` class="${c}"` : ''}>“${esc(r)}”<cite>Google review</cite></blockquote>`;
+  $('#qs').innerHTML = quote(D.reviews[0], 'lead') + `<div class="side">${D.reviews.slice(1).map(r => quote(r)).join('')}</div>`;
 
   // ---------- content the owner desk can change ----------
   async function load() {
