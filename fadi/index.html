@@ -25,7 +25,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%;scrollbar-color:#b9c4dc #fff}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
 body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.6;font-size:17px;overflow-x:clip}
 ::selection{background:var(--blue);color:#fff}
 img{max-width:100%;height:auto;display:block}
@@ -65,18 +65,19 @@ nav.main .btn:hover{color:#fff}
 .menu-b{display:none;background:none;border:0;padding:10px;margin-right:-10px;cursor:pointer}
 
 /* hero */
-.hero{padding:0}
-.hero figure{position:relative;height:min(48vh,500px);overflow:hidden;background:var(--tint)}
+.hero{padding:0;color:#fff;background:var(--navy)}
+.hero figure{position:relative;height:min(66vh,660px);overflow:hidden}
 .hero figure img{width:100%;height:100%;object-fit:cover;object-position:50% 47%}
-.hero .wrap{padding-block:clamp(22px,2.6vw,34px) clamp(36px,4vw,56px)}
-.hero .cap{font-size:14px;color:var(--mute)}
-.hero h1{font-size:clamp(32px,4.3vw,60px);font-weight:800;letter-spacing:-.03em;line-height:1;margin-top:12px;max-width:none;text-wrap:balance}
-.hero .row{display:flex;justify-content:space-between;align-items:center;gap:clamp(20px,4vw,64px);margin-top:20px;flex-wrap:wrap}
-.hero .row p{font-size:clamp(17px,1.4vw,19.5px);color:var(--mute);max-width:52ch;flex:1 1 320px}
-.hero .cta{display:flex;flex-wrap:wrap;gap:12px;flex:none}
+.hero figure::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;background:linear-gradient(180deg,rgba(8,18,56,0),var(--navy))}
+.hero figcaption{position:absolute;right:var(--pad);top:18px;font-size:13px;color:#fff;background:rgba(8,18,56,.6);padding:6px 12px;border-radius:999px}
+.hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,5vw,80px);align-items:end;margin-top:-56px;position:relative;padding-bottom:clamp(40px,5vw,72px)}
+.hero .wrap>*{min-width:0}
+.hero h1{font-size:clamp(34px,4.8vw,66px);font-weight:800;letter-spacing:-.03em}
+.hero p{font-size:clamp(17px,1.4vw,19.5px);color:#dbe2fa}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 
 /* who we are */
-.who{padding-block:clamp(40px,5vw,72px) clamp(56px,7vw,96px);border-top:1px solid var(--line)}
+.who{padding-block:clamp(56px,7vw,96px)}
 .who .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(32px,6vw,96px);align-items:start}
 .who .big{font-family:var(--disp);font-stretch:104%;font-weight:600;font-size:clamp(23px,2.5vw,34px);line-height:1.22;letter-spacing:-.015em}
 .who .big b{color:var(--blue);font-weight:700}
@@ -111,10 +112,10 @@ nav.main .btn:hover{color:#fff}
 .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;font-weight:600;font-size:15px;cursor:pointer;color:var(--ink)}
 .chip:hover{border-color:var(--blue)}
 .chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-.log{columns:4 230px;column-gap:16px;margin-top:32px}
-.log figure{position:relative;border-radius:var(--r);overflow:hidden;background:var(--tint);break-inside:avoid;margin-bottom:16px}
+.log{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:32px}
+.log figure{position:relative;border-radius:var(--r);overflow:hidden;background:var(--tint)}
 .log button{display:block;width:100%;border:0;padding:0;background:none;cursor:zoom-in}
-.log img{width:100%;height:auto;transition:transform .5s var(--ease)}
+.log img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .5s var(--ease)}
 .log figure:hover img{transform:scale(1.04)}
 .log figcaption{padding:12px 14px 14px;font-size:14.5px;line-height:1.4}
 .log figcaption b{display:block;font-weight:700}
@@ -123,27 +124,28 @@ nav.main .btn:hover{color:#fff}
 .log .pin svg{width:15px;height:15px}
 
 /* where we work */
-.where{background:var(--tint)}
+.where{background:var(--navy);color:#fff}
+.where .lede{color:#b9c5ee}
 .where .cols{display:grid;grid-template-columns:1fr minmax(300px,460px);gap:clamp(28px,5vw,80px);align-items:center;margin-top:20px}
 .where .cols>*{min-width:0}
 .map{width:100%;height:auto;max-height:720px}
-.map .land{fill:#c9d5f2;stroke:#9fb1e0;stroke-width:.7}
+.map .land{fill:#1b2a66;stroke:#3a4f9c;stroke-width:.7}
 .map .dot{cursor:pointer}
-.map .dot circle.core{fill:#fff;stroke:var(--blue);stroke-width:3}
-.map .dot circle.ring{fill:none;stroke:var(--blue);stroke-opacity:.5;stroke-width:1.5;transform-origin:center;transform-box:fill-box}
-.map .dot.on circle.core{fill:var(--blue);stroke:#fff}
-.map .dot text{font:600 13px var(--body);fill:var(--ink);paint-order:stroke;stroke:var(--tint);stroke-width:4px}
+.map .dot circle.core{fill:#fff;stroke:var(--blue);stroke-width:3;transition:r .25s var(--ease)}
+.map .dot circle.ring{fill:none;stroke:#fff;stroke-opacity:.5;stroke-width:1.5;transform-origin:center;transform-box:fill-box}
+.map .dot.on circle.core{fill:#ffd23f;stroke:#fff}
+.map .dot text{font:600 13px var(--body);fill:#fff;paint-order:stroke;stroke:var(--navy);stroke-width:4px}
 @media (prefers-reduced-motion:no-preference){.map .dot.on circle.ring{animation:ping 2.2s var(--ease) infinite}}
 @keyframes ping{from{transform:scale(1);stroke-opacity:.7}to{transform:scale(2.6);stroke-opacity:0}}
 .places{list-style:none}
-.places button{width:100%;text-align:left;background:none;border:0;border-top:1px solid #cfd8ea;padding:18px 2px;cursor:pointer;color:var(--ink);display:block}
-.places li:last-child button{border-bottom:1px solid #cfd8ea}
+.places button{width:100%;text-align:left;background:none;border:0;border-top:1px solid rgba(255,255,255,.16);padding:18px 2px;cursor:pointer;color:#fff;display:block}
+.places li:last-child button{border-bottom:1px solid rgba(255,255,255,.16)}
 .places b{font-family:var(--disp);font-stretch:104%;font-size:19px;font-weight:600;display:flex;gap:10px;align-items:center}
-.places b i{width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid var(--blue);flex:none;transition:background .2s}
-.places span{color:var(--mute);font-size:15.5px;display:block;margin-left:20px}
-.places button[aria-pressed=true] b i{background:var(--blue)}
-.places button[aria-pressed=true] b{color:var(--blue)}
-.where small{display:block;color:var(--mute);margin-top:18px;font-size:14px}
+.places b i{width:10px;height:10px;border-radius:50%;background:#fff;flex:none;transition:background .2s}
+.places span{color:#b9c5ee;font-size:15.5px;display:block;margin-left:20px}
+.places button[aria-pressed=true] b i{background:#ffd23f}
+.places button[aria-pressed=true] b{color:#ffd23f}
+.where small{display:block;color:#93a1d6;margin-top:18px;font-size:14px}
 
 /* updates */
 .feat{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(24px,4vw,56px);margin-top:44px;align-items:center}
@@ -226,7 +228,6 @@ legend,.lab{font-weight:700;font-size:16px;margin-bottom:10px;display:block}
 .contact p,.contact address{font-style:normal;color:var(--mute)}
 footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--mute);font-size:14.5px}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
-footer .wrap span:last-child{margin-left:auto}
 footer img{height:30px;width:auto}
 
 /* lightbox */
@@ -253,10 +254,7 @@ dialog::backdrop{background:rgba(5,10,32,.92)}
   nav.main.open{display:flex}
   nav.main a{padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}
   nav.main .btn{margin-top:16px;justify-content:center;border-bottom:2px solid var(--blue)}
-  .hero .row{flex-direction:column;align-items:flex-start;gap:18px}
-  .hero .row p{flex:none}
-  .hero .cta{flex:none;max-width:100%}
-  .who .grid,.cycle .cols,.where .cols,.feat,.pres .cols,.scope .cols{grid-template-columns:1fr}
+  .hero .wrap,.who .grid,.cycle .cols,.where .cols,.feat,.pres .cols,.scope .cols{grid-template-columns:1fr}
   .stages{position:static;display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad)}
   .stages li{flex:none}
   .stages button,.stages li:last-child button{border:1.5px solid #cfd8ea;border-radius:999px;padding:9px 16px 9px 9px;font-size:16px;gap:10px;background:#fff;white-space:nowrap}
@@ -269,12 +267,13 @@ dialog::backdrop{background:rgba(5,10,32,.92)}
 }
 @media (max-width:640px){
   body{font-size:16.5px}
-  .hero figure{height:72vw}
+  .hero figure{height:76vw}
+  .hero .wrap{margin-top:-24px}
+  .hero figcaption{top:12px;font-size:12px}
   .row{grid-template-columns:1fr;gap:0}
   .shots{flex-wrap:wrap}
   .shots button{flex:1 1 44%}
-  .log{columns:2;column-gap:10px}
-  .log figure{margin-bottom:10px}
+  .log{grid-template-columns:1fr 1fr;gap:10px}
   .log figcaption{padding:10px}
   .creds b{flex-basis:76px}
   .thumbs button{width:76px;height:60px}
@@ -311,15 +310,15 @@ dialog::backdrop{background:rgba(5,10,32,.92)}
 <section class="hero" aria-labelledby="h1">
   <figure>
     <picture><source media="(max-width:640px)" srcset="img/hero-sm.webp"><img src="img/hero.webp" alt="Aerial photo of FADi's field and office teams lying on a beach to spell the letters F A D i" width="2000" height="1500" fetchpriority="high"></picture>
+    <figcaption>Our people, spelling it out. Team building, 2023</figcaption>
   </figure>
   <div class="wrap">
-    <p class="cap">Our people, spelling it out at team building, 2023.</p>
     <h1 id="h1">The crews behind the lines that connect Visayas and Mindanao.</h1>
-    <div class="row">
-      <p>Telecom construction from Cebu. For over 20 years we have planned, permitted, built and tested the routes carriers switch on.</p>
+    <div>
+      <p>FADi is a telecom construction company from Cebu. For more than 20 years we have planned, permitted, built and tested the cable routes and sites that carriers switch on.</p>
       <div class="cta">
-        <a class="btn" href="#scope">Request a project scope <svg class="i"><use href="#arrow"/></svg></a>
-        <a class="btn line" href="#field">See our field log</a>
+        <a class="btn white" href="#scope">Request a project scope <svg class="i"><use href="#arrow"/></svg></a>
+        <a class="btn ghostw" href="#field">See our field log</a>
       </div>
     </div>
   </div>
@@ -476,8 +475,7 @@ dialog::backdrop{background:rgba(5,10,32,.92)}
 <footer>
   <div class="wrap">
     <img src="img/logo.png" alt="FADi" width="350" height="110">
-    <span>© 2026 Fil Arts &amp; Design International, Inc.</span>
-    <span>Mandaue City, Cebu</span>
+    <span>© 2026 Fil Arts &amp; Design International, Inc. · Mandaue City, Cebu</span>
   </div>
 </footer>
 
@@ -559,19 +557,19 @@ dialog::backdrop{background:rgba(5,10,32,.92)}
     $('#logChips').innerHTML = `<button class="chip" aria-pressed="${filt === 'all'}" data-f="all">All</button>` + D.services.filter(s => used().includes(s.id)).map(s => `<button class="chip" aria-pressed="${filt === s.id}" data-f="${s.id}">${esc(s.name.replace(' and telecom room connectivity', ' rooms').replace('Horizontal directional drilling', 'HDD').replace(' monitoring', '').replace(' telecom construction', ' construction'))}</button>`).join('');
     const list = field.filter(f => filt === 'all' || f.service === filt);
     $('#log').innerHTML = list.map((f, i) => `<figure><button type="button" data-i="${i}" aria-label="Open photo: ${esc(f.note)}"><img src="${src(f.src)}" alt="${esc(f.note)}" loading="lazy"></button><figcaption><b>${esc(f.note)}</b><span>${esc(svcName(f.service))}${f.date ? ' · ' + esc(nice(f.date)) : ''}</span>${f.place ? `<span class="pin"><svg class="i"><use href="#pin"/></svg>${esc(f.place)}</span>` : ''}</figcaption></figure>`).join('');
-    $('#log').onclick = e => { const b = e.target.closest('button'); if (b) openLb(list.map(f => ({ src: f.src, cap: [f.note, f.place, nice(f.date)].filter(Boolean).join(', ') })), +b.dataset.i); };
+    $('#log').onclick = e => { const b = e.target.closest('button'); if (b) openLb(list.map(f => ({ src: f.src, cap: [f.note, f.place, nice(f.date)].filter(Boolean).join(' · ') })), +b.dataset.i); };
   }
   $('#logChips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { filt = b.dataset.f; renderLog(); } });
 
   // updates
-  const caps = u => u.photos.map(p => ({ src: p, cap: [u.title, u.place, monthOf(u.date)].filter(Boolean).join(', ') }));
+  const caps = u => u.photos.map(p => ({ src: p, cap: [u.title, u.place, monthOf(u.date)].filter(Boolean).join(' · ') }));
   function renderUpdates() {
     const [f, ...rest] = updates;
     if (!f) { $('#feat').innerHTML = '<p class="empty">No updates posted yet.</p>'; $('#older').innerHTML = ''; return; }
     const ph = f.photos || [];
     $('#feat').innerHTML = `<div class="feat">
       ${ph.length ? `<div class="mosaic" style="${ph.length < 3 ? 'grid-template-columns:1fr;grid-template-rows:1fr' : ''}">${ph.slice(0, ph.length < 3 ? 1 : 3).map((p, k) => `<button type="button" data-k="${k}" aria-label="Open photo ${k + 1}"><img src="${src(p)}" alt="${esc(f.title)}" loading="lazy">${k === 2 && ph.length > 3 ? `<span class="more">+${ph.length - 3} more</span>` : ''}</button>`).join('')}</div>` : ''}
-      <div><span class="tag">${esc(f.type)}</span><span class="when">${esc(nice(f.date))}${f.place ? ', ' + esc(f.place) : ''}</span>
+      <div><span class="tag">${esc(f.type)}</span><span class="when">${esc(nice(f.date))}${f.place ? ' · ' + esc(f.place) : ''}</span>
         <h3>${esc(f.title)}</h3><p>${esc(f.body)}</p></div></div>`;
     $('#feat').onclick = e => { const b = e.target.closest('.mosaic button'); if (b) openLb(caps(f), +b.dataset.k); };
     $('#older').innerHTML = rest.map((u, i) => `<article><div><time datetime="${esc(u.date)}">${esc(monthOf(u.date))}</time><br><span class="tag">${esc(u.type)}</span></div>
