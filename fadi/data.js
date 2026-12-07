@@ -33,7 +33,12 @@ window.FADI = {
     { id: 'dipolog', name: 'Dipolog City, Zamboanga del Norte', what: 'Pole erection, June 2023', x: 194, y: 421 },
     { id: 'zambo', name: 'Zamboanga City', what: 'Fiber testing and acceptance, 2023', x: 68, y: 589 }
   ],
+  // Hejie's film of this year's outreach (AHS Events), posted 7 Dec 2026. It plays from Facebook until FADi gives us the video file.
+  film: { url: 'https://www.facebook.com/reel/1143696891884001', title: 'FADi outreach at Maya Elementary School, 2026', poster: 'outreach24-4' },
   updates: [
+    { id: 'u-2026-12', date: '2026-12', type: 'CSR', title: 'Year five at Maya Elementary School', place: 'Daanbantayan, Cebu', film: true,
+      body: 'Our outreach went back to Maya Elementary School in Daanbantayan for a fifth year. Watch the film of the day, shot by AHS Events.',
+      photos: [] },
     { id: 'u-2024-12', date: '2024-12-13', type: 'CSR', title: 'Year three at Maya Elementary School', place: 'Daanbantayan, Cebu',
       body: 'Our yearly outreach went back to Maya Elementary School for a third year, with gifts and a morning of games for the children of Daanbantayan. Together, we make a difference, one heart at a time.',
       photos: ['outreach24-4', 'outreach24-1', 'outreach24-0', 'outreach24-2', 'outreach24-3'] },
@@ -50,7 +55,6 @@ window.FADI = {
   drafts: [
     { type: 'CSR', title: 'FADi goes green: coastal clean-up and tree planting', place: 'Bantayan, Cebu', body: 'Coastal clean-up and tree planting with the FADi team.' },
     { type: 'CSR', title: 'Outreach 2025 at Maya Elementary School', place: 'Daanbantayan, Cebu', body: 'The fourth year of our school outreach.' },
-    { type: 'CSR', title: 'Outreach 2026 at Maya Elementary School', place: 'Daanbantayan, Cebu', body: 'The pupils are already rehearsing their numbers for this year\'s programme.' },
     { type: 'Team building', title: 'Annual team building', place: '', body: 'Learning while having fun under the sun.' }
   ],
   jobs: [
