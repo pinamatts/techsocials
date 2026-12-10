@@ -102,15 +102,18 @@ section{padding:88px 0}
 .chip{border:0;background:var(--bg-2);box-shadow:inset 0 0 0 1px var(--line);border-radius:980px;padding:8px 13px;font-size:13px;color:var(--mute)}
 .chip[aria-pressed=true]{background:var(--text);color:#14172e;box-shadow:none;font-weight:600}
 .mapbox{position:relative;padding:8px 10px 6px}
-.mapbox svg{width:100%;height:auto;display:block;touch-action:manipulation}
-.sec{cursor:pointer;transition:opacity .2s,filter .2s;stroke:#10132a;stroke-width:1.5;outline:none}
-.sec:hover,.sec.hot,.sec:focus-visible{filter:brightness(1.25) drop-shadow(0 0 10px rgba(255,255,255,.25))}
-.sec.dim{opacity:.14;cursor:not-allowed}
-.sec.sel{stroke:#fff;stroke-width:4}
-.sec.out{opacity:.3}
+.mapbox svg{width:100%;height:auto;display:block;touch-action:manipulation;user-select:none}
+.sec circle{fill:var(--c);transition:opacity .2s}
+.sec circle.gone{fill:#3a3f63}
+.sec circle.held{fill:none;stroke:#8a8fb0;stroke-width:.9}
+.sec.dim circle{opacity:.16}
+.sec.out circle{opacity:.28}
+.sec.hot circle:not(.gone):not(.held),.sec.sel circle:not(.gone):not(.held){fill:#fff}
+.sec.sel circle{opacity:1}
 .lab{font-size:15px;font-weight:700;fill:#0a0c1a;pointer-events:none;text-anchor:middle;dominant-baseline:central;letter-spacing:.02em}
 .lab.lt{fill:rgba(255,255,255,.9)}
 .lab.sm{font-size:12px;letter-spacing:.08em}
+.lab.num{font-size:15px;fill:#fff;paint-order:stroke;stroke:#10132a;stroke-width:4px;stroke-linejoin:round}
 .tip{position:absolute;pointer-events:none;background:#fff;color:#14172e;border-radius:12px;padding:9px 12px;font-size:13px;line-height:1.35;box-shadow:0 12px 30px rgba(0,0,0,.45);transform:translate(-50%,calc(-100% - 14px));opacity:0;transition:opacity .12s;white-space:nowrap;z-index:5}
 .tip.on{opacity:1}
 .tip b{display:block;font-size:14px}
@@ -151,12 +154,18 @@ section{padding:88px 0}
 .seatscroll{overflow:auto;padding:16px 14px 6px;flex:1;min-height:0}
 .toward{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);text-align:center;margin-bottom:12px}
 .toward::before{content:"";display:block;height:6px;border-radius:6px;background:linear-gradient(90deg,transparent,rgba(242,162,39,.7),transparent);margin:0 12% 8px}
-.seats{display:grid;gap:4px;align-items:center;margin:0 auto}
-.seats .rl{font-size:10px;color:var(--faint);text-align:center;font-weight:600}
-.st{aspect-ratio:1;border-radius:35% 35% 45% 45%;border:0;padding:0;background:transparent;box-shadow:inset 0 0 0 1.5px var(--c);transition:transform .1s}
-.st:hover:not(:disabled){transform:scale(1.25);background:color-mix(in srgb,var(--c) 35%,transparent)}
-.st:disabled{box-shadow:none;background:var(--sold);cursor:not-allowed}
-.st.on{background:var(--c);box-shadow:0 0 0 2px #fff}
+.seatscroll{overflow:auto}
+.seats{width:max-content;min-width:100%;display:flex;justify-content:center;margin:0 auto}
+.seats svg{display:block}
+.seats .rl{font-size:11px;fill:var(--faint);font-weight:600;text-anchor:middle;dominant-baseline:central}
+.st{cursor:pointer;outline:none}
+.st rect{fill:transparent;stroke:var(--c);stroke-width:1.5;transition:fill .1s}
+.st text{font-size:8.5px;font-weight:600;fill:var(--mute);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.st:hover rect,.st:focus-visible rect{fill:color-mix(in srgb,var(--c) 35%,transparent)}
+.st.on rect{fill:var(--c);stroke:#fff;stroke-width:2}
+.st.on text{fill:#0a0c1a}
+.st.gone{cursor:not-allowed}.st.gone rect{fill:var(--sold);stroke:none}.st.gone text{fill:rgba(255,255,255,.18)}
+.st.held{cursor:not-allowed}.st.held rect{fill:none;stroke:rgba(255,255,255,.22);stroke-dasharray:2 2}.st.held text{fill:rgba(255,255,255,.22)}
 .skey{display:flex;gap:14px;justify-content:center;font-size:11px;color:var(--mute);padding:12px 0 4px}
 .skey i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .cart{border-top:1px solid var(--line);padding:14px 16px 16px;background:var(--bg-2);border-radius:0 0 var(--r) var(--r)}
@@ -289,6 +298,7 @@ footer a{color:var(--mute)}
   .mapbox{padding:4px 2px}
   .lab{font-size:20px}
   .lab.sm{font-size:16px}
+  .lab.num{font-size:26px;stroke-width:6px}
   .trust div{padding:14px 10px 14px 0}
   .trust div:nth-child(even){padding-left:10px}
   .hero .from{width:100%;margin:0}
@@ -354,7 +364,7 @@ footer a{color:var(--mute)}
     <div class="head">
       <div class="eyebrow">Tickets</div>
       <h2>Choose your seat.</h2>
-      <p>This is the Coliseum's real concert layout: stage at one end, reserved seats on the floor, and the lower and upper boxes wrapped around them. Tap a section to see its seats.</p>
+      <p>Every box seat is drawn from the Coliseum's own seating plan, with the row and number printed on the chair. Tap a section to see its seats.</p>
     </div>
     <div class="picker">
       <div class="panel">
@@ -370,7 +380,7 @@ footer a{color:var(--mute)}
           </div>
         </div>
         <div class="mapbox" id="mapbox">
-          <svg id="map" viewBox="20 10 960 760" role="group" aria-label="Seat map of Cebu Coliseum in concert setup"></svg>
+          <svg id="map" viewBox="86 88 928 646" role="img" aria-label="Seat map of Cebu Coliseum: the stage at the north end, floor seats in front of it, and nine groups of box seats around the court. Use the list of sections to choose one."></svg>
           <div class="tip" id="tip"></div>
         </div>
         <div class="legend" id="legend"></div>
@@ -396,13 +406,13 @@ footer a{color:var(--mute)}
           <div class="seatscroll">
             <div class="toward" id="toward">Stage</div>
             <div class="seats" id="seats"></div>
-            <div class="skey"><span><i style="box-shadow:inset 0 0 0 1.5px var(--text)"></i>Open</span><span><i style="background:var(--text)"></i>Yours</span><span><i style="background:var(--sold)"></i>Taken</span></div>
+            <div class="skey"><span><i style="box-shadow:inset 0 0 0 1.5px var(--text)"></i>Open</span><span><i style="background:var(--text)"></i>Yours</span><span><i style="background:var(--sold)"></i>Taken</span><span><i style="box-shadow:inset 0 0 0 1.5px var(--faint)"></i>Not on sale</span></div>
           </div>
           <div class="cart">
             <div class="sum"><span id="cQty">2 tickets</span><b id="cTot">₱0</b></div>
             <div class="what" id="cWhat"></div>
             <button class="btn wide" id="hold">Continue</button>
-            <div class="fine">We picked the best seats together. Tap others to change. Seats are held 8 minutes while you pay.</div>
+            <div class="fine">We picked the best seats together. Tap others to change, and swipe sideways in wide sections. Seats are held 8 minutes while you pay.</div>
           </div>
         </div>
       </div>
@@ -435,7 +445,7 @@ footer a{color:var(--mute)}
       <div><b>1985–2016</b><span>Lead vocals and bass, Chicago</span></div>
       <div><b>31 years</b><span>On the road with the band</span></div>
       <div><b>1 night</b><span>Friday, 12 February 2027</span></div>
-      <div><b>~5,000</b><span>Reserved seats, concert setup</span></div>
+      <div><b>2,727</b><span>Numbered box seats, plus the floor</span></div>
     </div>
   </div>
 </section>
@@ -509,6 +519,7 @@ footer a{color:var(--mute)}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="../desk.js"></script>
+<script src="seatplan.js"></script>
 <script>
 const SITE = 'jason-scheff';
 const $ = id => document.getElementById(id);
@@ -517,80 +528,58 @@ try { TSKDesk.visit(SITE); } catch (e) {}
 
 /* tiers: sample prices until the producer confirms */
 const TIERS = {
-  plat:  {name:'Platinum',  price:9500, color:'var(--plat)',   hex:'#ff5c8a', where:'Floor, first rows',        rank:1, sold:.80},
-  gold:  {name:'Gold',      price:6800, color:'var(--goldt)',  hex:'#f2a227', where:'Floor, centre',            rank:2, sold:.62},
-  silver:{name:'Silver',    price:4500, color:'var(--silver)', hex:'#a78bfa', where:'Floor, sides',             rank:3, sold:.48},
-  lower: {name:'Lower Box', price:2800, color:'var(--lower)',  hex:'#2dd4bf', where:'Raked, close to the floor', rank:4, sold:.44},
-  upper: {name:'Upper Box', price:1500, color:'var(--upper)',  hex:'#60a5fa', where:'Raked, full view',         rank:5, sold:.30}
+  plat:  {name:'Platinum',  price:9500, color:'var(--plat)',   hex:'#ff5c8a', where:'Floor, nearest the stage', rank:1, sold:.55},
+  gold:  {name:'Gold',      price:6800, color:'var(--goldt)',  hex:'#f2a227', where:'Floor, centre',            rank:2, sold:.38},
+  silver:{name:'Silver',    price:4500, color:'var(--silver)', hex:'#a78bfa', where:'Floor, back',              rank:3, sold:.26},
+  lower: {name:'Lower Box', price:2800, color:'var(--lower)',  hex:'#2dd4bf', where:'Rows A–H, closest to the floor', rank:4, sold:.22},
+  upper: {name:'Upper Box', price:1500, color:'var(--upper)',  hex:'#60a5fa', where:'Rows I–N, full view',      rank:5, sold:.12}
 };
 
-/* The map: Cebu Coliseum in concert setup, drawn from the published plan of a Feb 2026 concert there.
-   Stage at one end; reserved floor blocks split by a centre aisle, side blocks, control booth behind;
-   lower box wrapping three sides in angled blocks; upper box as the outer ring. */
+/* The map. Box seats come from the Coliseum's own seating plan (seatplan.js): every chair sits where the
+   plan draws it, with the row letter and number printed on it. Nine groups wrap the court; rows A–H are the
+   Lower Box, I–N the Upper Box. The floor blocks are a sample until the producer sends the floor plan. */
+const PLAN = window.CCC_PLAN, STAGE = [552, 140];
 const SECS = [];
-const rect = (id, tier, label, x, y, w, h, rows, per, firstRow) =>
-  SECS.push({id, tier, label, name: TIERS[tier].name + ' · ' + label, pts: [[x,y],[x+w,y],[x+w,y+h],[x,y+h]], rows, per, firstRow: firstRow || 0, floor: true});
-rect('PL','plat','Left',  385,160,107,52, 5,20);
-rect('PR','plat','Right', 508,160,107,52, 5,20);
-rect('GL','gold','Left',  385,220,107,206,13,20,5);
-rect('GR','gold','Right', 508,220,107,206,13,20,5);
-rect('SL','silver','Left', 300,172,72,254,16,10);
-rect('SR','silver','Right',628,172,72,254,16,10);
-
-function band(poly, d0, thick, splits, gap, tier, startNo, rows, per){
-  const segs = [];
-  for (let i = 0; i < poly.length - 1; i++){
-    const [x1,y1] = poly[i], [x2,y2] = poly[i+1], L = Math.hypot(x2-x1, y2-y1), u = [(x2-x1)/L, (y2-y1)/L];
-    segs.push({a:[x1,y1], u, L, n:[-u[1], u[0]]});
+for (const g of Object.keys(PLAN.groups)){
+  const G = PLAN.groups[g], [nx, ny] = G.n;
+  for (const [box, tier, rows] of [['Lower Box','lower','ABCDEFGH'], ['Upper Box','upper','IJKLMN']]){
+    const s = {id:(tier === 'lower' ? 'L' : 'U') + g, g:+g, tier, box:true, label:'Group ' + g, name: box + ' · Group ' + g, n:[nx, ny], seats:[]};
+    for (const r of rows) (G.rows[r] || []).forEach(([x, y, lab]) => s.seats.push({id:'G' + g + '-' + r + lab, row:r, lab, x, y}));
+    SECS.push(s);
   }
-  const miter = (k, d) => {
-    const n1 = segs[k-1].n, n2 = segs[k].n, m = [n1[0]+n2[0], n1[1]+n2[1]], ml = Math.hypot(m[0], m[1]), mm = [m[0]/ml, m[1]/ml];
-    const s = d / (mm[0]*n1[0] + mm[1]*n1[1]);
-    return [poly[k][0] + mm[0]*s, poly[k][1] + mm[1]*s];
-  };
-  let no = startNo;
-  segs.forEach((g, i) => {
-    const n = splits[i];
-    for (let j = 0; j < n; j++){
-      const s = g.L*j/n, e = g.L*(j+1)/n;
-      const P = (t, d, vtxStart, vtxEnd) => {
-        if (vtxStart && i > 0) return miter(i, d);
-        if (vtxEnd && i < segs.length - 1) return miter(i+1, d);
-        return [g.a[0] + g.u[0]*t + g.n[0]*d, g.a[1] + g.u[1]*t + g.n[1]*d];
-      };
-      const iA = P(s, d0, j === 0, false), iB = P(e, d0, false, j === n-1), oB = P(e, d0+thick, false, j === n-1), oA = P(s, d0+thick, j === 0, false);
-      const sh = (p, q) => { const L2 = Math.hypot(q[0]-p[0], q[1]-p[1]); return [p[0] + (q[0]-p[0])/L2*gap, p[1] + (q[1]-p[1])/L2*gap]; };
-      SECS.push({id: (tier === 'lower' ? 'L' : 'U') + no, tier, label: 'Section ' + no, name: TIERS[tier].name + ' · Section ' + no,
-        pts: [sh(iA, iB), sh(iB, iA), sh(oB, oA), sh(oA, oB)], rows, per, no, firstRow: 0});
-      no++;
-    }
-  });
 }
-const U = [[250,140],[250,470],[320,540],[680,540],[750,470],[750,140]];
-band(U, 0,   96, [3,1,4,1,3], 4, 'lower', 101, 10, 16);
-band(U, 112, 88, [4,1,5,1,4], 4, 'upper', 201, 8, 16);
+/* sample floor, in front of the stage */
+const floor = (id, tier, side, x0, y0, x1, y1) => {
+  const s = {id, tier, floor:true, label:side, name: TIERS[tier].name + ' · ' + side, n:[0,-1], seats:[]};
+  const per = Math.floor((x1 - x0) / 7) + 1, rows = Math.floor((y1 - y0) / 11) + 1;
+  for (let r = 0; r < rows; r++) for (let k = 0; k < per; k++){
+    const row = 'ABCDEFGHJKLMNPQRSTUV'[r], lab = String(k + 1).padStart(2, '0');
+    s.seats.push({id:id + '-' + row + lab, row, lab, x: side === 'Left' ? x1 - 7*k : x0 + 7*k, y: y0 + 11*r});
+  }
+  SECS.push(s);
+};
+floor('PL','plat','Left',  412,196,543,251); floor('PR','plat','Right', 561,196,692,251);
+floor('GL','gold','Left',  347,286,543,407); floor('GR','gold','Right', 561,286,757,407);
+floor('SL','silver','Left',347,425,543,535); floor('SR','silver','Right',561,425,757,535);
 
 /* seats: sold ones are seeded so the map looks the same for everyone, plus whatever was bought in this browser */
 function rng(seed){ let a = 0; for (const c of seed) a = (a * 31 + c.charCodeAt(0)) | 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-const ROWS = 'ABCDEFGHJKLMNPQRSTUV';
+const HELD = new Set(PLAN.held);
 const bought = () => { try { return TSKDesk.list(SITE).flatMap(o => o.seats || []); } catch (e) { return []; } };
+const rowsOf = s => [...new Set(s.seats.map(x => x.row))];
 function build(){
   const taken = new Set(bought());
   SECS.forEach(s => {
-    const r = rng('js27-' + s.id), base = TIERS[s.tier].sold;
-    s.grid = [];
-    for (let row = 0; row < s.rows; row++){
-      const line = [], bias = base * (1.35 - .7 * row / Math.max(1, s.rows - 1));
-      for (let k = 0; k < s.per; k++){
-        const id = s.id + '-' + ROWS[row + s.firstRow] + '-' + (k + 1);
-        line.push({id, row: ROWS[row + s.firstRow], n: k + 1, sold: taken.has(id) || r() < bias});
-      }
-      s.grid.push(line);
-    }
-    s.left = s.grid.flat().filter(x => !x.sold).length;
-    s.cap = s.rows * s.per;
-    s.c = [s.pts.reduce((a, p) => a + p[0], 0) / s.pts.length, s.pts.reduce((a, p) => a + p[1], 0) / s.pts.length];
-    s.dist = Math.hypot(s.c[0] - 500, (s.c[1] - 80) * 1.3);
+    const r = rng('js27-' + s.id), base = TIERS[s.tier].sold, R = rowsOf(s);
+    s.seats.forEach(x => {
+      x.held = HELD.has(x.id);
+      const ri = R.indexOf(x.row), bias = base * (1.5 - ri / Math.max(1, R.length - 1));
+      x.sold = !x.held && (taken.has(x.id) || r() < bias);
+    });
+    s.cap = s.seats.filter(x => !x.held).length;
+    s.left = s.seats.filter(x => !x.held && !x.sold).length;
+    s.c = [s.seats.reduce((a, x) => a + x.x, 0) / s.seats.length, s.seats.reduce((a, x) => a + x.y, 0) / s.seats.length];
+    s.dist = Math.hypot(s.c[0] - STAGE[0], s.c[1] - STAGE[1]);
   });
 }
 build();
@@ -599,38 +588,45 @@ let qty = 2, band_ = 'all', sortBy = 'price', cur = null, picked = [];
 const inBand = t => { const p = TIERS[t].price; return band_ === 'all' || (band_ === 'lo' && p < 3000) || (band_ === 'mid' && p >= 3000 && p <= 7000) || (band_ === 'hi' && p > 7000); };
 const fits = s => inBand(s.tier) && s.left >= qty;
 
-/* draw the map */
+/* draw the map: every chair is a dot, grouped by section */
 const NS = 'http://www.w3.org/2000/svg', map = $('map'), tip = $('tip'), mapbox = $('mapbox');
-function el(tag, attrs){ const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); map.appendChild(e); return e; }
+function el(tag, attrs, parent){ const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); (parent || map).appendChild(e); return e; }
 function drawMap(){
   map.innerHTML = '';
-  el('rect', {x:30, y:18, width:940, height:742, rx:36, fill:'#10132a', stroke:'rgba(255,255,255,.08)'});
-  el('rect', {x:330, y:40, width:340, height:84, rx:10, fill:'#2a2f52'});
-  el('text', {x:500, y:82, class:'lab lt sm'}).textContent = 'STAGE';
-  el('rect', {x:450, y:446, width:100, height:34, rx:6, fill:'#1d2146'});
-  el('text', {x:500, y:463, class:'lab lt', style:'font-size:10px;opacity:.55;letter-spacing:.12em'}).textContent = 'CONTROL';
+  el('rect', {x:86, y:88, width:928, height:646, rx:34, fill:'#10132a', stroke:'rgba(255,255,255,.08)'});
+  el('rect', {x:400, y:104, width:304, height:72, rx:8, fill:'#2a2f52'});
+  el('text', {x:552, y:141, class:'lab lt sm'}).textContent = 'STAGE';
   SECS.forEach(s => {
-    const p = el('polygon', {points: s.pts.map(q => q.map(v => v.toFixed(1)).join(',')).join(' '), fill: TIERS[s.tier].hex, class:'sec', tabindex: 0, role:'button',
-      'aria-label': s.name + ', ' + peso(TIERS[s.tier].price) + ', ' + s.left + ' seats left'});
-    s.el = p;
-    const t = el('text', {x:s.c[0], y:s.c[1], class:'lab' + (s.floor ? ' sm' : '')});
-    t.textContent = s.floor ? (s.tier === 'plat' ? 'PLATINUM' : s.tier.toUpperCase()) : s.no;
-    if (s.tier === 'plat') t.setAttribute('style', 'font-size:11px');
-    if (s.tier === 'silver') t.setAttribute('transform', `rotate(${s.id === 'SL' ? -90 : 90} ${s.c[0]} ${s.c[1]})`);
-    p.addEventListener('mouseenter', e => hover(s, true, e));
-    p.addEventListener('mousemove', e => hover(s, true, e));
-    p.addEventListener('mouseleave', () => hover(s, false));
-    p.addEventListener('click', () => openSec(s));
-    p.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSec(s); } });
+    const g = el('g', {class:'sec', 'data-id':s.id});
+    s.el = g;
+    s.seats.forEach(x => { x.dot = el('circle', {cx:x.x, cy:x.y, r: s.floor ? 2.5 : 2.6, class: x.held ? 'held' : x.sold ? 'gone' : ''}, g); });
+    g.style.setProperty('--c', TIERS[s.tier].hex);
   });
+  SECS.filter(s => s.box).forEach(s => {
+    const t = el('text', {x:s.c[0], y:s.c[1], class:'lab num'}); t.textContent = s.g;
+  });
+  el('text', {x:552, y:546, class:'lab lt sm', style:'font-size:7px;opacity:.45'}).textContent = 'FLOOR · SAMPLE LAYOUT';
   paint();
 }
 function paint(){
-  SECS.forEach(s => { s.el.classList.toggle('dim', !fits(s)); s.el.classList.toggle('sel', cur === s); s.el.classList.toggle('out', !!cur && cur !== s && fits(s)); });
+  SECS.forEach(s => { s.el.classList.toggle('dim', !fits(s)); s.el.classList.toggle('sel', cur === s); s.el.classList.toggle('out', !!cur && cur !== s); });
 }
+/* which section is under the pointer: the nearest chair within reach */
+function secAt(e){
+  const pt = map.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+  const p = pt.matrixTransform(map.getScreenCTM().inverse()), reach = matchMedia('(hover:none)').matches ? 26 : 14;
+  let best = null, bd = reach * reach;
+  for (const s of SECS) for (const x of s.seats){ const d = (x.x - p.x) ** 2 + (x.y - p.y) ** 2; if (d < bd){ bd = d; best = s; } }
+  return best;
+}
+let hot = null;
+map.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const s = secAt(e); if (s !== hot){ if (hot) hover(hot, false); hot = s; } if (s) hover(s, true, e); else tip.classList.remove('on'); map.style.cursor = s && fits(s) ? 'pointer' : 'default'; });
+map.addEventListener('pointerleave', () => { if (hot) hover(hot, false); hot = null; });
+map.addEventListener('click', e => { const s = secAt(e); if (s) openSec(s); });
 function hover(s, on, e){
+  s.el.classList.toggle('hot', on);
   document.querySelectorAll('.item').forEach(i => i.classList.toggle('hot', on && i.dataset.id === s.id));
-  if (!on || !e || matchMedia('(hover:none)').matches){ tip.classList.remove('on'); return; }
+  if (!on || !e){ tip.classList.remove('on'); return; }
   const r = mapbox.getBoundingClientRect();
   tip.style.left = Math.min(Math.max(e.clientX - r.left, 110), r.width - 110) + 'px';
   tip.style.top = (e.clientY - r.top) + 'px';
@@ -660,14 +656,25 @@ function drawList(){
     b.onclick = () => openSec(s);
   });
 }
-$('legend').innerHTML = Object.values(TIERS).map(t => `<span><i style="background:${t.color}"></i>${t.name} <b>${peso(t.price)}</b></span>`).join('');
+$('legend').innerHTML = Object.values(TIERS).map(t => `<span><i style="background:${t.color}"></i>${t.name} <b>${peso(t.price)}</b></span>`).join('')
+  + `<span><i style="background:#3a3f63"></i>Taken</span><span><i style="background:transparent;box-shadow:inset 0 0 0 1.5px #8a8fb0"></i>Not on sale</span>`;
 
-/* seats inside one section */
+/* seats inside one section: drawn as the plan has them, turned so the court is at the top */
+const near = (a, b) => Math.hypot(a.x - b.x, a.y - b.y) < 9.5;
+const byNum = (a, b) => a.lab.localeCompare(b.lab, 'en', {numeric:true});
 function bestBlock(s){
-  const mid = (s.per - qty) / 2;
-  const starts = [...Array(Math.max(0, s.per - qty + 1)).keys()].sort((a, b) => Math.abs(a - mid) - Math.abs(b - mid));
-  for (const line of s.grid) for (const st of starts){ const blk = line.slice(st, st + qty); if (blk.length === qty && blk.every(x => !x.sold)) return blk; }
-  return s.grid.flat().filter(x => !x.sold).slice(0, qty);
+  for (const r of rowsOf(s)){
+    const line = s.seats.filter(x => x.row === r).sort(byNum);
+    let best = null, bd = Infinity;
+    for (let i = 0; i + qty <= line.length; i++){
+      const blk = line.slice(i, i + qty);
+      if (!blk.every((x, k) => !x.sold && !x.held && (k === 0 || near(x, blk[k - 1])))) continue;
+      const cx = blk.reduce((a, x) => a + x.x, 0) / qty, cy = blk.reduce((a, x) => a + x.y, 0) / qty, d = Math.hypot(cx - STAGE[0], cy - STAGE[1]);
+      if (d < bd){ bd = d; best = blk; }
+    }
+    if (best) return best;
+  }
+  return s.seats.filter(x => !x.sold && !x.held).slice(0, qty);
 }
 function openSec(s){
   if (!fits(s)) return;
@@ -677,34 +684,59 @@ function openSec(s){
   $('svName').textContent = s.name;
   $('svSub').textContent = TIERS[s.tier].where + ' · ' + s.left + ' seats left';
   $('svPrice').textContent = peso(TIERS[s.tier].price);
-  $('toward').textContent = s.floor ? 'Stage' : 'Floor and stage this way';
-  drawSeats(); paint();
+  $('toward').textContent = s.floor ? 'Stage' : 'Court and floor';
+  drawSeats(true); paint();
   if (matchMedia('(max-width:980px)').matches) $('right').scrollIntoView({behavior:'smooth', block:'start'});
 }
-function drawSeats(){
-  const s = cur, c = TIERS[s.tier].hex, box = $('seats');
-  box.style.gridTemplateColumns = `16px repeat(${s.per}, minmax(0, 1fr)) 16px`;
-  box.style.maxWidth = s.per <= 10 ? '290px' : s.per <= 16 ? '440px' : '520px';
-  box.innerHTML = s.grid.map(line => `<span class="rl">${line[0].row}</span>` + line.map(x =>
-    `<button class="st${picked.includes(x.id) ? ' on' : ''}" style="--c:${c}" data-id="${x.id}" ${x.sold ? 'disabled' : ''} aria-label="Row ${x.row}, seat ${x.n}${x.sold ? ', taken' : ''}" aria-pressed="${picked.includes(x.id)}"></button>`
-  ).join('') + `<span class="rl">${line[0].row}</span>`).join('');
-  box.querySelectorAll('.st').forEach(b => b.onclick = () => {
-    const id = b.dataset.id;
+function drawSeats(scrollToPick){
+  const s = cur, c = TIERS[s.tier].hex, box = $('seats'), [nx, ny] = s.n;
+  const P = x => [x.x * ny - x.y * nx, x.x * nx + x.y * ny];     /* along the row, away from the court */
+  const pts = s.seats.map(P), xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const avail = box.parentElement.clientWidth - 28, sc = Math.min(3.8, Math.max(3.1, (avail - 40) / (x1 - x0 + 8)));
+  const W = (x1 - x0 + 8) * sc + 40, H = (y1 - y0 + 8) * sc, sz = 6.1 * sc;
+  const X = v => 20 + (v - x0 + 4) * sc, Y = v => (v - y0 + 4) * sc;
+  let h = `<svg width="${W.toFixed(0)}" height="${H.toFixed(0)}" viewBox="0 0 ${W.toFixed(1)} ${H.toFixed(1)}">`;
+  for (const r of rowsOf(s)){
+    const ps = s.seats.map((x, i) => x.row === r ? pts[i] : null).filter(Boolean);
+    const ry = ps.reduce((a, p) => a + p[1], 0) / ps.length, lx = Math.min(...ps.map(p => p[0])), hx = Math.max(...ps.map(p => p[0]));
+    h += `<text class="rl" x="${(X(lx) - sz / 2 - 9).toFixed(1)}" y="${Y(ry).toFixed(1)}">${r}</text><text class="rl" x="${(X(hx) + sz / 2 + 9).toFixed(1)}" y="${Y(ry).toFixed(1)}">${r}</text>`;
+  }
+  s.seats.forEach((x, i) => {
+    const [px, py] = pts[i], on = picked.includes(x.id), st = x.held ? 'held' : x.sold ? 'gone' : on ? 'on' : '';
+    h += `<g class="st ${st}" data-id="${x.id}" ${x.held || x.sold ? '' : 'tabindex="0" role="button"'} aria-label="Row ${x.row}, seat ${x.lab}${x.held ? ', not on sale' : x.sold ? ', taken' : ''}" aria-pressed="${on}">
+      <rect x="${(X(px) - sz / 2).toFixed(1)}" y="${(Y(py) - sz / 2).toFixed(1)}" width="${sz.toFixed(1)}" height="${sz.toFixed(1)}" rx="${(sz * .32).toFixed(1)}"/>
+      ${sz > 17 ? `<text x="${X(px).toFixed(1)}" y="${Y(py).toFixed(1)}">${x.lab}</text>` : ''}</g>`;
+  });
+  box.innerHTML = h + '</svg>';
+  box.style.setProperty('--c', c);
+  const pick = el => {
+    const id = el.dataset.id;
     if (picked.includes(id)) picked = picked.filter(x => x !== id);
     else { picked.push(id); if (picked.length > qty) picked.shift(); }
-    drawSeats();
+    const keep = box.parentElement.scrollLeft; drawSeats(); box.parentElement.scrollLeft = keep;
+  };
+  box.querySelectorAll('.st[tabindex]').forEach(b => {
+    b.onclick = () => pick(b);
+    b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); pick(b); const n = box.querySelector(`[data-id="${b.dataset.id}"]`); if (n) n.focus(); } };
   });
+  if (scrollToPick){
+    const f = box.querySelector('.st.on');
+    const sc2 = box.parentElement;
+    if (f){ const r = f.getBoundingClientRect(), pr = sc2.getBoundingClientRect(); sc2.scrollLeft += (r.left + r.width / 2) - (pr.left + pr.width / 2); }
+    else sc2.scrollLeft = 0;
+  }
   drawCart();
 }
-const seatOf = id => cur.grid.flat().find(x => x.id === id);
+const seatOf = id => cur.seats.find(x => x.id === id);
 function together(){
   if (picked.length < 2) return true;
-  const ss = picked.map(seatOf);
-  return ss.every(x => x.row === ss[0].row) && Math.max(...ss.map(x => x.n)) - Math.min(...ss.map(x => x.n)) === ss.length - 1;
+  const ss = picked.map(seatOf).sort(byNum);
+  return ss.every(x => x.row === ss[0].row) && ss.every((x, k) => k === 0 || near(x, ss[k - 1]));
 }
 function describe(){
-  const ss = picked.map(seatOf).sort((a, b) => a.row.localeCompare(b.row) || a.n - b.n), rows = [...new Set(ss.map(x => x.row))];
-  return rows.map(r => { const ns = ss.filter(x => x.row === r).map(x => x.n); return 'Row ' + r + ', seat' + (ns.length > 1 ? 's ' + ns.join(', ') : ' ' + ns[0]); }).join(' · ');
+  const ss = picked.map(seatOf).sort((a, b) => a.row.localeCompare(b.row) || byNum(a, b)), rows = [...new Set(ss.map(x => x.row))];
+  return rows.map(r => { const ns = ss.filter(x => x.row === r).map(x => x.lab); return 'Row ' + r + ', seat' + (ns.length > 1 ? 's ' + ns.join(', ') : ' ' + ns[0]); }).join(' · ');
 }
 function drawCart(){
   const t = TIERS[cur.tier], w = $('cWhat');
@@ -722,7 +754,7 @@ $('back').onclick = closeSec;
 /* filters */
 function setQty(n){
   qty = Math.max(1, Math.min(8, n)); $('qN').textContent = qty + ' ticket' + (qty > 1 ? 's' : '');
-  if (cur && !fits(cur)) closeSec(); else if (cur){ picked = bestBlock(cur).map(x => x.id); drawSeats(); }
+  if (cur && !fits(cur)) closeSec(); else if (cur){ picked = bestBlock(cur).map(x => x.id); drawSeats(true); }
   paint(); drawList();
 }
 $('qMinus').onclick = () => setQty(qty - 1);
@@ -783,10 +815,9 @@ $('payBtn').onclick = () => {
 function showWallet(o, nm, s, seats){
   $('payView').style.display = 'none'; $('wallet').classList.add('on'); $('shTitle').textContent = 'Your tickets';
   $('wSub').textContent = 'Order ' + o.id + ' · ' + seats.length + ' ticket' + (seats.length > 1 ? 's' : '') + ', also sent to your email and phone.' + (seats.length > 1 ? ' Swipe to see each seat.' : '');
-  const sec = s.floor ? TIERS[s.tier].name.slice(0, 4).toUpperCase() + ' ' + s.label[0] : String(s.no);
-  $('tix').innerHTML = seats.map((id, i) => { const [, row, n] = id.split('-'); return `<div class="tk">
-    <div class="tt"><small>Admit one · ${i + 1} of ${seats.length}</small><b>Jason Scheff of Chicago</b><span>Fri 12 Feb 2027 · Gates 6:30 PM · Cebu Coliseum</span></div>
-    <div class="grid3"><div><small>Section</small><b>${sec}</b></div><div><small>Row</small><b>${row}</b></div><div><small>Seat</small><b>${n}</b></div></div>
+  $('tix').innerHTML = seats.map((id, i) => { const x = s.seats.find(q => q.id === id) || {row:'', lab:''}; return `<div class="tk">
+    <div class="tt"><small>Admit one · ${i + 1} of ${seats.length} · ${s.box ? TIERS[s.tier].name : 'Floor'}</small><b>Jason Scheff of Chicago</b><span>Fri 12 Feb 2027 · Gates 6:30 PM · Cebu Coliseum</span></div>
+    <div class="grid3"><div><small>${s.box ? 'Group' : 'Section'}</small><b>${s.box ? s.g : TIERS[s.tier].name.slice(0, 4).toUpperCase() + ' ' + s.label[0]}</b></div><div><small>Row</small><b>${x.row}</b></div><div><small>Seat</small><b>${x.lab}</b></div></div>
     <div class="qrw"><div class="qr" data-seat="${id}"></div><div class="live"><i></i>Live code · changes every 20 s</div><div class="ref">${o.id}-${i + 1} · ${nm.toUpperCase()}</div></div></div>`; }).join('');
   const draw = () => document.querySelectorAll('.qr[data-seat]').forEach(q => {
     try { const c = qrcode(0, 'M'); c.addData('CCC|JS27|' + o.id + '|' + q.dataset.seat + '|' + Math.floor(Date.now() / 20000).toString(36)); c.make(); q.innerHTML = c.createSvgTag({cellSize:4, margin:0, scalable:true}); } catch (e) {}
