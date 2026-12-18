@@ -3,12 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TechSocials | Websites and systems for Cebu businesses</title>
-<meta name="description" content="TechSocials builds websites and booking systems for Cebu businesses. Open our live sites, try the systems, and see 30 sample sites by business type.">
+<title>TechSocials | Websites and booking systems for Cebu businesses</title>
+<meta name="description" content="TechSocials builds websites and practical booking, ordering and inquiry systems for businesses in Cebu. See live projects, case studies, demos and prices.">
+<link rel="canonical" href="https://pinamatts.github.io/techsocials/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="TechSocials">
 <meta property="og:url" content="https://pinamatts.github.io/techsocials/">
-<meta property="og:title" content="TechSocials | Websites and systems for Cebu businesses">
-<meta property="og:description" content="Open our live sites, try the systems, and see 30 sample sites by business type.">
+<meta property="og:title" content="TechSocials | Websites and booking systems for Cebu businesses">
+<meta property="og:description" content="TechSocials builds websites and practical booking, ordering and inquiry systems for businesses in Cebu. See live projects, case studies, demos and prices.">
 <meta property="og:image" content="https://pinamatts.github.io/techsocials/portfolio/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -18,642 +20,327 @@
 <link rel="icon" href="portfolio/mark.svg" type="image/svg+xml">
 <link rel="preload" href="portfolio/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="portfolio/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-/* TechSocials portfolio. Brand: navy #0a1a3f, blue #1670f0, soft blue #9cc2ff; Montserrat (the logo's face) for
-   headings, Inter for text. Shape rule: cards 16px, buttons and inputs 12px, chips full pill.
-   One accent (blue). Light and dark follow the visitor's device. */
-@font-face{font-family:Montserrat;src:url(portfolio/fonts/montserrat.woff2) format("woff2");font-weight:600 800;font-display:swap}
-@font-face{font-family:Inter;src:url(portfolio/fonts/inter.woff2) format("woff2");font-weight:400 600;font-display:swap}
-:root{
-  --bg:#fff;--tint:#f2f6fd;--card:#fff;--ink:#0a1a3f;--mute:#4a5878;--line:#dce4f2;
-  --blue:#1262e0;--on-blue:#fff;--soft:#e6efff;--link:#0f57cc;
-  --shadow:0 1px 2px rgba(10,26,63,.06),0 14px 34px rgba(10,26,63,.09);
-  --head:Montserrat,"Avenir Next","Segoe UI",system-ui,sans-serif;
-  --body:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  color-scheme:light dark;
-}
-@media (prefers-color-scheme:dark){:root{
-  --bg:#081226;--tint:#0c1a36;--card:#0f1e40;--ink:#eef3ff;--mute:#a9b8d8;--line:#213259;
-  --blue:#78adff;--on-blue:#061230;--soft:#152a55;--link:#8fbbff;
-  --shadow:0 1px 2px rgba(0,0,0,.3),0 14px 34px rgba(0,0,0,.35);
-}}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%;height:auto}
-a{color:inherit}
-h1,h2,h3,p,ul,ol,figure{margin:0}
-ul,ol{padding:0;list-style:none}
-h1,h2,h3{font-family:var(--head);letter-spacing:-.02em;text-wrap:balance}
-h1{font-weight:800;font-size:clamp(2.15rem,4.5vw,3.55rem);line-height:1.06}
-h2{font-weight:700;font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.12}
-h3{font-weight:700;font-size:1.3rem;line-height:1.2}
-.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
-section{padding:clamp(56px,8vw,104px) 0}
-.lead{color:var(--mute);max-width:62ch;margin-top:14px;text-wrap:pretty}
-:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
-.skip{position:absolute;left:-999px;top:8px;background:var(--blue);color:var(--on-blue);padding:10px 14px;border-radius:12px;z-index:50}
-.skip:focus{left:8px}
-
-/* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;border:1.5px solid var(--line);
-  background:var(--card);color:var(--ink);font:600 16px/1 var(--body);text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .15s,background-color .15s,border-color .15s}
-.btn:hover{border-color:var(--blue)}
-.btn:active{transform:translateY(1px)}
-.btn.primary{background:var(--blue);border-color:var(--blue);color:var(--on-blue)}
-.btn.primary:hover{filter:brightness(1.08)}
-
-/* header */
-.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:26px;height:68px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 1.24rem/1 var(--head);letter-spacing:-.02em;margin-right:auto}
-.brand img{width:38px;height:38px}
-.nav{display:flex;gap:26px}
-.nav a{text-decoration:none;font-weight:500;font-size:15.5px;color:var(--mute);padding:8px 0}
-.nav a:hover{color:var(--ink)}
-.top .btn{min-height:42px;padding:0 16px;font-size:15px}
-@media (max-width:820px){.nav{display:none}}
-
-/* hero */
-.hero{padding:clamp(34px,5vw,68px) 0 clamp(40px,6vw,76px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(28px,5vw,64px);align-items:center}
-.hero p{color:var(--mute);font-size:1.13rem;max-width:46ch;margin-top:18px}
-.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.stage{position:relative;aspect-ratio:1/.8}
-.frame{display:block;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
-.frame .bar{display:block;padding:7px 14px;font:500 12.5px/1.4 var(--body);color:var(--mute);background:var(--tint);border-bottom:1px solid var(--line)}
-.stage .f1{position:absolute;left:0;top:0;width:86%}
-.stage .f2{position:absolute;left:10%;bottom:0;width:58%}
-.stage .ph{position:absolute;right:0;bottom:3%;width:25%;border-radius:22px;border:5px solid var(--ink);overflow:hidden;box-shadow:var(--shadow);background:var(--ink)}
-.stage .ph img{aspect-ratio:1/2;object-fit:cover;object-position:top}
-@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.stage{aspect-ratio:1/.78}}
-
-/* business picker */
-.pick{background:var(--tint);padding:30px 0;border-block:1px solid var(--line)}
-.pick .wrap{display:flex;align-items:center;gap:14px 26px;flex-wrap:wrap}
-.pick h2{font-size:1.12rem;letter-spacing:-.01em}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chip,.filters button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);
-  color:var(--ink);font:500 15px/1 var(--body);text-decoration:none;cursor:pointer;white-space:nowrap;transition:border-color .15s,background-color .15s}
-.chip b,.filters b{font-weight:600;color:var(--mute);font-size:13.5px}
-.chip:hover,.filters button:hover{border-color:var(--blue)}
-.filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.filters button[aria-pressed=true] b{color:inherit;opacity:.7}
-
-/* live work */
-.work{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:26px 24px;margin-top:38px}
-.tile{display:flex;flex-direction:column;gap:14px;text-decoration:none;min-width:0}
-.tile .frame{transition:transform .2s}
-.tile:hover .frame{transform:translateY(-3px)}
-.work{align-items:start}
-.t-a{grid-column:span 8;grid-row:span 2}
-.t-b{grid-column:span 4}
-.t-b .frame img{aspect-ratio:2/1;object-fit:cover;object-position:top;width:100%}
-.t-c{grid-column:span 6;flex-direction:row;align-items:center}
-.t-c .frame{flex:0 0 46%}
-.cap{display:flex;flex-direction:column;gap:3px;min-width:0}
-.cap b{font:700 1.14rem/1.25 var(--head);letter-spacing:-.015em}
-.t-a .cap b{font-size:1.5rem}
-.cap i{font-style:normal;color:var(--link);font-weight:500;font-size:14.5px}
-.cap span{color:var(--mute);font-size:15.5px;line-height:1.5;margin-top:4px}
-.cap u,.more{text-decoration:none;color:var(--link);font-weight:600;font-size:15.5px;margin-top:8px}
-.cap u::after,.more::after{content:" \2192"}
-.tile:hover u,.more:hover{text-decoration:underline}
-@media (max-width:980px){.t-a,.t-c{grid-column:1/-1}.t-b{grid-column:span 6}}
-@media (max-width:640px){.t-b{grid-column:1/-1}.t-c{flex-direction:column;align-items:stretch}.t-c .frame{flex:none}}
-
-/* systems */
-.sys{background:var(--tint)}
-.sysgrid{display:grid;grid-template-columns:250px minmax(0,1fr);gap:34px;margin-top:38px;align-items:start}
-.tabs{display:flex;flex-direction:column;gap:6px}
-.tabs button{text-align:left;min-height:50px;padding:0 16px;border-radius:12px;border:1.5px solid transparent;background:none;color:var(--mute);font:600 16px/1.2 var(--body);cursor:pointer}
-.tabs button:hover{color:var(--ink)}
-.tabs button[aria-selected=true]{background:var(--card);border-color:var(--line);color:var(--ink);box-shadow:var(--shadow)}
-.panel{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:30px;align-items:center}
-.panel[data-off]{display:none}
-.ptext p{color:var(--mute);margin-top:12px}
-.ptext .tag{margin-top:8px;color:var(--link);font-weight:500;font-size:14.5px}
-.ptext .more{display:inline-block;margin-top:16px}
-@media (max-width:980px){.sysgrid{grid-template-columns:1fr;gap:20px}
-  .tabs{flex-direction:row;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:-20px;padding:4px 20px 10px;scrollbar-width:none}
-  .tabs button{flex:none;scroll-snap-align:start;white-space:nowrap;background:var(--card);border-color:var(--line)}
-  .tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);box-shadow:none}
-  .panel{grid-template-columns:1fr;gap:18px}}
-
-/* bingo tile: the game's own colours, used as one promo tile */
-.fun{padding-top:0;padding-bottom:0}
-.sys + .fun{padding-top:clamp(56px,8vw,104px)}
-.bingo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,52px);align-items:center;background:#10261f;color:#f6f3e6;border-radius:16px;padding:clamp(26px,4.5vw,56px);overflow:hidden}
-.bingo p{color:#c4d3c8;margin-top:14px;max-width:44ch}
-.bingo ul{margin-top:18px;display:grid;gap:8px;color:#e4ebdf;font-size:16px}
-.bingo li{padding-left:18px;position:relative}
-.bingo li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:2px;background:#ffc93c}
-.bingo .btn{margin-top:26px;background:#ffc93c;border-color:#ffc93c;color:#1b1503}
-.bingo .btn:hover{filter:brightness(1.06)}
-.bshots{position:relative;padding-right:17%}
-.bshots .frame{border-color:#28483c;box-shadow:0 18px 44px rgba(0,0,0,.4)}
-.bshots .ph{position:absolute;right:0;bottom:-9%;width:27%;border-radius:20px;border:5px solid #f6f3e6;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.45)}
-.bshots .ph img{aspect-ratio:1/1.9;object-fit:cover;object-position:top}
-@media (max-width:860px){.bingo{grid-template-columns:1fr}.bshots{padding-bottom:6%}}
-
-/* samples */
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
-.filters button{padding:0 14px;font-size:14.5px}
-.shead{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:26px;min-height:44px}
-.shead p{font-weight:600}
-.linkbtn{background:none;border:0;padding:10px 0;color:var(--link);font:600 15.5px/1 var(--body);cursor:pointer;min-height:44px}
-.linkbtn:hover{text-decoration:underline}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 24px;margin-top:14px}
-.s{display:flex;flex-direction:column;gap:12px;text-decoration:none;min-width:0}
-.s img{border-radius:16px;border:1px solid var(--line);aspect-ratio:16/10;object-fit:cover;width:100%;transition:transform .2s}
-.s:hover img{transform:translateY(-3px)}
-.s span{display:flex;flex-direction:column;gap:2px;min-width:0}
-.s b{font:700 1.06rem/1.3 var(--head);letter-spacing:-.01em}
-.s i{font-style:normal;color:var(--mute);font-size:14px}
-.s em{font-style:normal;color:var(--mute);font-size:15px;line-height:1.45;margin-top:3px}
-.s[hidden]{display:none}
-.grid.short .s.late{display:none}
-.showall{margin-top:30px;text-align:center}
-@media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.grid{grid-template-columns:1fr;gap:18px}
-  .s{flex-direction:row;align-items:center;gap:14px}.s img{flex:0 0 42%;width:42%;border-radius:12px}
-  .filters{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding:2px 20px 8px;scrollbar-width:none}.filters button{flex:none}}
-
-/* prices */
-.prices{background:var(--tint)}
-.pgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;margin-top:38px}
-.pcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(22px,3vw,34px)}
-.pcard h3{font-size:1.06rem;color:var(--mute);font-family:var(--body);font-weight:600;letter-spacing:0}
-.amt{font:800 clamp(2.1rem,4vw,2.9rem)/1.1 var(--head);letter-spacing:-.03em;margin-top:8px}
-.amt small{font:500 1rem/1 var(--body);letter-spacing:0;color:var(--mute);margin-left:6px}
-.pcard .sub{color:var(--link);font-weight:500;margin-top:8px}
-.pcard ul{margin-top:18px;display:grid;gap:9px;color:var(--mute);font-size:16px}
-.pcard li{padding-left:18px;position:relative}
-.pcard li::before{content:"";position:absolute;left:0;top:.66em;width:8px;height:2px;background:var(--blue)}
-.pcard.big ul{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:26px}
-.pside{display:grid;gap:24px}
-.terms{margin-top:22px;color:var(--mute);font-size:15.5px;max-width:78ch}
-@media (max-width:860px){.pgrid{grid-template-columns:1fr}.pcard.big ul{grid-template-columns:1fr}}
-
-/* how it works */
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:38px;counter-reset:st;border-top:2px solid var(--ink)}
-.steps li{counter-increment:st;padding:22px 26px 0 0}
-.steps li + li{padding-left:26px;border-left:1px solid var(--line)}
-.steps li::before{content:counter(st);font:800 1.5rem/1 var(--head);color:var(--blue)}
-.steps h3{font-size:1.16rem;margin-top:12px}
-.steps p{color:var(--mute);margin-top:8px;font-size:16px}
-@media (max-width:760px){.steps{grid-template-columns:1fr;border-top:0}.steps li,.steps li + li{padding:20px 0;border-left:0;border-top:1px solid var(--line)}}
-
-/* social */
-.social .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(26px,5vw,60px);align-items:center}
-.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.posts img{border-radius:12px;border:1px solid var(--line);aspect-ratio:4/5;object-fit:cover}
-.posts figcaption{grid-column:1/-1;color:var(--mute);font-size:14px}
-@media (max-width:860px){.social .wrap{grid-template-columns:1fr}}
-
-/* contact */
-.contact{background:var(--soft)}
-.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(26px,5vw,64px);align-items:start}
-.ways{margin-top:24px;display:grid;gap:10px;font-size:16.5px}
-.ways a{color:var(--link);font-weight:600;text-decoration:none}
-.ways a:hover{text-decoration:underline}
-.ways span{color:var(--mute);display:inline-block;min-width:92px}
-form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,30px);display:grid;gap:16px;box-shadow:var(--shadow)}
-label{display:grid;gap:7px;font-weight:600;font-size:15px}
-label small{font-weight:400;color:var(--mute)}
-input,select{width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:400 16px/1.2 var(--body)}
-input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
-.err{color:#b3261e;font-size:14.5px;font-weight:500;min-height:0}
-@media (prefers-color-scheme:dark){.err{color:#ffb4ab}}
-.send{display:flex;flex-wrap:wrap;gap:10px}
-.send .btn{flex:1 1 180px}
-.note{color:var(--mute);font-size:14px;margin:0}
-@media (max-width:860px){.cgrid{grid-template-columns:1fr}}
-
-footer{padding:38px 0 46px;border-top:1px solid var(--line);color:var(--mute);font-size:14.5px}
-footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
-footer img{height:54px;width:auto}
-footer a{color:var(--mute)}
-.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:40;max-width:calc(100% - 32px);text-align:center}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
-</style>
+<link rel="stylesheet" href="portfolio/site.css">
+<script>if(/^#for-[a-z]+$/.test(location.hash))location.replace("concepts/"+location.hash)</script>
 </head>
 <body>
-<a class="skip" href="#work">Skip to the work</a>
-
+<a class="skip" href="#main">Skip to the content</a>
 <header class="top"><div class="wrap">
-  <a class="brand" href="#top" aria-label="TechSocials home"><img src="portfolio/mark.svg" alt="" width="38" height="38">TechSocials</a>
-  <nav class="nav" aria-label="Sections">
-    <a href="#work">Live sites</a><a href="#systems">Systems</a><a href="#samples">Samples</a><a href="#prices">Prices</a>
+  <a class="brand" href="" aria-label="TechSocials home"><img src="portfolio/mark.svg" alt="" width="38" height="38">TechSocials</a>
+  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a>
   </nav>
-  <a class="btn primary" href="#sample">Get a free sample</a>
+  <a class="btn primary" href="#contact">Discuss your project</a>
 </div></header>
 
-<main id="top">
-<div class="hero"><div class="wrap">
+<main id="main">
+<section class="hero"><div class="wrap">
   <div>
-    <h1>Websites that bring customers to your business.</h1>
-    <p>We build websites and booking systems for Cebu businesses. Everything on this page is real. Open any of it.</p>
-    <div class="acts"><a class="btn primary" href="#work">See the work</a><a class="btn" href="#sample">Get a free sample</a></div>
+    <h1>Your next customer needs a clear next step.</h1>
+    <p class="sub">TechSocials builds websites and practical booking, ordering, and inquiry systems for businesses in Cebu.</p>
+    <div class="acts"><a class="btn primary" href="#work">View selected work</a><a class="btn" href="#contact">Discuss your project</a></div>
   </div>
-  <div class="stage" aria-hidden="true">
-    <span class="frame f1"><span class="bar">bohe2026.jcicebu.org</span><img src="portfolio/shots/bohe2026.jpg" alt="" width="1200" height="750" fetchpriority="high"></span>
-    <span class="frame f2"><span class="bar">Owner front desk</span><img src="portfolio/shots/desk.jpg" alt="" width="1200" height="750"></span>
-    <span class="ph"><img src="portfolio/shots/treerings-phone.jpg" alt="" width="780" height="1560"></span>
-  </div>
-</div></div>
-
-<div class="pick"><div class="wrap">
-  <h2>What kind of business do you run?</h2>
-  <div class="chips">
-      <a class="chip" href="#for-food" data-for="food">Restaurants and cafés <b>13</b></a>
-      <a class="chip" href="#for-beauty" data-for="beauty">Salons and barbers <b>6</b></a>
-      <a class="chip" href="#for-clinic" data-for="clinic">Clinics and vets <b>4</b></a>
-      <a class="chip" href="#for-stay" data-for="stay">Resorts and travel <b>2</b></a>
-      <a class="chip" href="#for-retail" data-for="retail">Shops <b>2</b></a>
-      <a class="chip" href="#for-events" data-for="events">Events and companies <b>3</b></a>
-  </div>
-</div></div>
-
-<section id="work"><div class="wrap">
-  <h2>Live sites, running every day</h2>
-  <p class="lead">Real businesses and organisations take bookings, orders and inquiries through these. Tap one to open it.</p>
-  <div class="work">
-    <a class="tile t-a" href="https://bohe2026.jcicebu.org/" target="_blank" rel="noopener">
-      <span class="frame"><span class="bar">bohe2026.jcicebu.org</span><img src="portfolio/shots/bohe2026.jpg" alt="Smile Soap website" width="1200" height="750"></span>
-      <span class="cap"><b>Smile Soap</b><i>Story and online shop</i><span>The story and the shop for a coconut soap packed by hand by Badjao mothers in Mambaling, Cebu. Recognised at the 46th Quadro Awards, and sold out at the JCI World Congress 2026.</span><u>Open the site</u></span>
+  <figure>
+    <a class="shot" href="work/tree-rings/" aria-label="Tree Rings Beach Resort case study">
+      <img class="desk" src="portfolio/work/tr-home-1440.jpg" srcset="portfolio/work/tr-home-720.jpg 720w, portfolio/work/tr-home-1440.jpg 1440w" sizes="(max-width: 900px) 94vw, 600px" width="1440" height="900" alt="Tree Rings Beach Resort home page, with a quote bar for arrival, departure and guests" fetchpriority="high">
+      <span class="ph"><img src="portfolio/work/tr-m-780.jpg" srcset="portfolio/work/tr-m-390.jpg 390w, portfolio/work/tr-m-780.jpg 780w" sizes="(max-width: 900px) 22vw, 140px" width="780" height="1688" alt="The same page on a phone"></span>
     </a>
-    <a class="tile t-b" href="https://treeringsresort.com/" target="_blank" rel="noopener">
-      <span class="frame"><span class="bar">treeringsresort.com</span><img src="portfolio/shots/treerings.jpg" alt="Tree Rings Beach Resort website" width="1200" height="750" loading="lazy"></span>
-      <span class="cap"><b>Tree Rings Beach Resort</b><i>Resort with direct booking</i><span>Guests pick their dates and see the price before they ask.</span><u>Open the site</u></span>
-    </a>
-    <a class="tile t-b" href="https://cebuexpress.com/" target="_blank" rel="noopener">
-      <span class="frame"><span class="bar">cebuexpress.com</span><img src="portfolio/shots/cebuexpress.jpg" alt="Cebu Express website" width="1200" height="750" loading="lazy"></span>
-      <span class="cap"><b>Cebu Express</b><i>Shipping and travel services</i><span>Tracking, a rate calculator, a branch finder and quote requests.</span><u>Open the site</u></span>
-    </a>
-    <a class="tile t-c" href="https://morningmartph.com/" target="_blank" rel="noopener">
-      <span class="frame"><span class="bar">morningmartph.com</span><img src="portfolio/shots/morningmart.jpg" alt="Morning Mart PH website" width="1200" height="750" loading="lazy"></span>
-      <span class="cap"><b>Morning Mart PH</b><i>Online store</i><span>Pasalubong and imported goods, with bulk and corporate orders.</span><u>Open the site</u></span>
-    </a>
-    <a class="tile t-c" href="https://jcip4visayas.com/" target="_blank" rel="noopener">
-      <span class="frame"><span class="bar">jcip4visayas.com</span><img src="portfolio/shots/area4.jpg" alt="JCI Philippines Visayas Area 4 website" width="1200" height="750" loading="lazy"></span>
-      <span class="cap"><b>JCI Philippines Visayas Area 4</b><i>Organisation</i><span>A chapter directory and programme calendar for 85 local organisations.</span><u>Open the site</u></span>
-    </a>
-  </div>
-</div></section>
-
-<section id="systems" class="sys"><div class="wrap">
-  <h2>The system behind the website</h2>
-  <p class="lead">A nice page is not enough. These take the booking, the order or the registration, and put it in front of the person who has to act on it.</p>
-  <div class="sysgrid">
-    <div class="tabs" role="tablist" aria-label="Systems">
-      <button type="button" role="tab" id="tab-desk" aria-controls="sys-desk" aria-selected="true">Owner front desk</button>
-      <button type="button" role="tab" id="tab-booking" aria-controls="sys-booking" aria-selected="false">Direct booking</button>
-      <button type="button" role="tab" id="tab-tickets" aria-controls="sys-tickets" aria-selected="false">Seat map ticketing</button>
-      <button type="button" role="tab" id="tab-register" aria-controls="sys-register" aria-selected="false">Event registration</button>
-      <button type="button" role="tab" id="tab-trip" aria-controls="sys-trip" aria-selected="false">Trip builder</button>
-      <button type="button" role="tab" id="tab-rates" aria-controls="sys-rates" aria-selected="false">Rates and quotes</button>
-    </div>
-    <div>
-      <article class="panel" role="tabpanel" id="sys-desk" aria-labelledby="tab-desk">
-        <a class="frame" href="marick-beach/owner/"><img src="portfolio/shots/desk.jpg" alt="Owner front desk" width="1200" height="750" loading="lazy"></a>
-        <div class="ptext"><h3>Owner front desk</h3><p class="tag">Sample you can try</p><p>Every booking from the website lands here with a reference number and where it came from. The owner confirms or declines in one tap, sends a ready reply, and sees the month in numbers.</p><a class="more" href="marick-beach/owner/">Open the front desk</a></div>
-      </article>
-      <article class="panel" role="tabpanel" id="sys-booking" aria-labelledby="tab-booking" data-off>
-        <a class="frame" href="https://treeringsresort.com/" target="_blank" rel="noopener"><img src="portfolio/shots/treerings.jpg" alt="Direct booking" width="1200" height="750" loading="lazy"></a>
-        <div class="ptext"><h3>Direct booking</h3><p class="tag">Live at Tree Rings Beach Resort</p><p>Guests choose dates and a group size and see their price right away. Down payments go through a payment page, and the calendar stays in step with Airbnb and Booking.com.</p><a class="more" href="https://treeringsresort.com/" target="_blank" rel="noopener">Open the resort site</a></div>
-      </article>
-      <article class="panel" role="tabpanel" id="sys-tickets" aria-labelledby="tab-tickets" data-off>
-        <a class="frame" href="cebu-coliseum/jason-scheff/"><img src="portfolio/shots/tickets.jpg" alt="Seat map ticketing" width="1200" height="750" loading="lazy"></a>
-        <div class="ptext"><h3>Seat map ticketing</h3><p class="tag">Sample you can try</p><p>Buyers filter by price, pick a section, then choose seats on the arena&#x27;s own seat plan. Each seat becomes a ticket on the phone, with a box office and gate check-in for the staff.</p><a class="more" href="cebu-coliseum/jason-scheff/">Open the ticket page</a></div>
-      </article>
-      <article class="panel" role="tabpanel" id="sys-register" aria-labelledby="tab-register" data-off>
-        <a class="frame" href="https://first79.jcicebu.org/" target="_blank" rel="noopener"><img src="portfolio/shots/first79.jpg" alt="Event registration" width="1200" height="750" loading="lazy"></a>
-        <div class="ptext"><h3>Event registration</h3><p class="tag">Used for the JCI Cebu 79th Induction</p><p>Guests choose a rate and upload their proof of payment. The team checks and confirms everyone from one dashboard.</p><a class="more" href="https://first79.jcicebu.org/" target="_blank" rel="noopener">Open the registration site</a></div>
-      </article>
-      <article class="panel" role="tabpanel" id="sys-trip" aria-labelledby="tab-trip" data-off>
-        <a class="frame" href="adenz-travel/plan/"><img src="portfolio/shots/tripbuilder.jpg" alt="Trip builder" width="1200" height="750" loading="lazy"></a>
-        <div class="ptext"><h3>Trip builder</h3><p class="tag">Sample you can try</p><p>Travel agents start from a ready journey, reorder the days, pick the experiences and see an indicative price, then send it for a quotation or print a proposal for their client.</p><a class="more" href="adenz-travel/plan/">Open the trip builder</a></div>
-      </article>
-      <article class="panel" role="tabpanel" id="sys-rates" aria-labelledby="tab-rates" data-off>
-        <a class="frame" href="https://cebuexpress.com/" target="_blank" rel="noopener"><img src="portfolio/shots/cebuexpress.jpg" alt="Rates and quotes" width="1200" height="750" loading="lazy"></a>
-        <div class="ptext"><h3>Rates and quotes</h3><p class="tag">Live at Cebu Express</p><p>Customers get a shipping estimate, find the nearest branch and send a quote request, without waiting for a reply on chat.</p><a class="more" href="https://cebuexpress.com/" target="_blank" rel="noopener">Open the Cebu Express site</a></div>
-      </article>
-    </div>
-  </div>
-</div></section>
-
-<section class="fun" id="bingo"><div class="wrap">
-  <div class="bingo">
-    <div>
-      <h2>Bingo Na! Free for your next party.</h2>
-      <p>A party bingo game we built for Christmas parties, reunions and office nights. It runs in the browser, with nothing to install.</p>
-      <ul>
-        <li>The TV or laptop calls the numbers, in Filipino or English</li>
-        <li>Guests scan a QR code and play on their phones</li>
-        <li>Or print paper cards, as many as you need</li>
-      </ul>
-      <a class="btn" href="https://pinamatts.github.io/bingo-na/" target="_blank" rel="noopener">Play Bingo Na!</a>
-    </div>
-    <div class="bshots">
-      <a class="frame" href="https://pinamatts.github.io/bingo-na/" target="_blank" rel="noopener"><img src="portfolio/shots/bingo-host.jpg" alt="Bingo Na! caller screen showing the called numbers and a QR code" width="1200" height="750" loading="lazy"></a>
-      <span class="ph"><img src="portfolio/shots/bingo-phone.jpg" alt="A Bingo Na! card on a phone" width="780" height="1560" loading="lazy"></span>
-    </div>
-  </div>
-</div></section>
-
-<section id="samples"><div class="wrap">
-  <h2>30 sample sites, by kind of business</h2>
-  <p class="lead">We build each sample from the business's own logo, photos and menu, with one feature that brings in customers. These are samples to show what is possible, not client sites. Yours would be built the same way.</p>
-  <div class="filters" id="filters" role="group" aria-label="Kind of business">
-      <button type="button" aria-pressed="true" data-f="all">All <b>30</b></button>
-      <button type="button" aria-pressed="false" data-f="food">Restaurants and cafés <b>13</b></button>
-      <button type="button" aria-pressed="false" data-f="beauty">Salons and barbers <b>6</b></button>
-      <button type="button" aria-pressed="false" data-f="clinic">Clinics and vets <b>4</b></button>
-      <button type="button" aria-pressed="false" data-f="stay">Resorts and travel <b>2</b></button>
-      <button type="button" aria-pressed="false" data-f="retail">Shops <b>2</b></button>
-      <button type="button" aria-pressed="false" data-f="events">Events and companies <b>3</b></button>
-  </div>
-  <div class="shead"><p id="shead" aria-live="polite">All 30 samples</p><button class="linkbtn" id="copy" type="button">Copy link to this list</button></div>
-  <div class="grid short" id="grid">
-      <a class="s" data-cat="food" href="herbs-cellar/">
-        <img src="portfolio/shots/herbs-cellar.jpg" alt="Herbs &amp; Cellar sample website" width="1200" height="750" loading="lazy">
-        <span><b>Herbs &amp; Cellar</b><i>SM City Cebu</i><em>Books a garden table or the private Cellar room in three steps</em></span>
-      </a>
-      <a class="s" data-cat="events" href="cebu-coliseum/">
-        <img src="portfolio/shots/cebu-coliseum.jpg" alt="Cebu Coliseum sample website" width="1200" height="750" loading="lazy">
-        <span><b>Cebu Coliseum</b><i>Sanciangko St, Cebu City</i><em>What is on, a date check for organisers, and seat map tickets</em></span>
-      </a>
-      <a class="s" data-cat="stay" href="marick-beach/">
-        <img src="portfolio/shots/marick-beach.jpg" alt="Marick Beach Resort sample website" width="1200" height="750" loading="lazy">
-        <span><b>Marick Beach Resort</b><i>Luyang, Carmen</i><em>Plans a day trip or overnight with live rates, then books direct</em></span>
-      </a>
-      <a class="s" data-cat="clinic" href="physiofix/">
-        <img src="portfolio/shots/physiofix.jpg" alt="Physiofix PT Cebu sample website" width="1200" height="750" loading="lazy">
-        <span><b>Physiofix PT Cebu</b><i>Jamestown, Mandaue</i><em>A &quot;Where does it hurt?&quot; body map, then booking</em></span>
-      </a>
-      <a class="s" data-cat="retail" href="picks-n-presents/">
-        <img src="portfolio/shots/picks-n-presents.jpg" alt="Picks N&#x27; Presents sample website" width="1200" height="750" loading="lazy">
-        <span><b>Picks N&#x27; Presents</b><i>Ayala Central Bloc</i><em>Build a gift box by occasion, with a card tag preview</em></span>
-      </a>
-      <a class="s" data-cat="events" href="veloso-visuals/">
-        <img src="portfolio/shots/veloso-visuals.jpg" alt="Veloso Visuals sample website" width="1200" height="750" loading="lazy">
-        <span><b>Veloso Visuals</b><i>Cebu</i><em>Stage planner that draws the LED wall and lights as you choose</em></span>
-      </a>
-      <a class="s" data-cat="beauty" href="rinoa-salon/">
-        <img src="portfolio/shots/rinoa-salon.jpg" alt="Rinoa Japanese Hair Salon sample website" width="1200" height="750" loading="lazy">
-        <span><b>Rinoa Japanese Hair Salon</b><i>Gov. M. Cuenco, Cebu City</i><em>Book by stylist, with start times that fit each treatment</em></span>
-      </a>
-      <a class="s" data-cat="events" href="fadi/">
-        <img src="portfolio/shots/fadi.jpg" alt="FADi sample website" width="1200" height="750" loading="lazy">
-        <span><b>FADi</b><i>Visayas and Mindanao</i><em>A company site the owner can edit, with a project scope request</em></span>
-      </a>
-      <a class="s" data-cat="stay" href="adenz-travel/">
-        <img src="portfolio/shots/adenz-travel.jpg" alt="AdenZ Travel sample website" width="1200" height="750" loading="lazy">
-        <span><b>AdenZ Travel</b><i>Vietnam</i><em>Trip builder for travel agents, with an indicative price</em></span>
-      </a>
-      <a class="s" data-cat="food" href="scape-skydeck/">
-        <img src="portfolio/shots/scape-skydeck.jpg" alt="Scape Skydeck sample website" width="1200" height="750" loading="lazy">
-        <span><b>Scape Skydeck</b><i>Pusok, Lapu-Lapu</i><em>Books sunset tables using tonight&#x27;s real sunset time for Mactan</em></span>
-      </a>
-      <a class="s" data-cat="clinic" href="near-dental/">
-        <img src="portfolio/shots/near-dental.jpg" alt="Near Dental Clinic sample website" width="1200" height="750" loading="lazy">
-        <span><b>Near Dental Clinic</b><i>Mandaue, Lapu-Lapu, Talisay</i><em>Finds the nearest of 3 branches from the patient&#x27;s location, then books</em></span>
-      </a>
-      <a class="s" data-cat="retail" href="darmas-giftdash/">
-        <img src="portfolio/shots/darmas-giftdash.jpg" alt="Darma&#x27;s GiftDash sample website" width="1200" height="750" loading="lazy">
-        <span><b>Darma&#x27;s GiftDash</b><i>Mabolo, Cebu City</i><em>A &quot;your logo here&quot; studio for corporate giveaways</em></span>
-      </a>
-      <a class="s late" data-cat="food" href="buko-seaside/">
-        <img src="portfolio/shots/buko-seaside.jpg" alt="Buko Seaside sample website" width="1200" height="750" loading="lazy">
-        <span><b>Buko Seaside</b><i>Maribago, Lapu-Lapu</i><em>English and Japanese menu, with WhatsApp table booking</em></span>
-      </a>
-      <a class="s late" data-cat="food" href="menkakeru/">
-        <img src="portfolio/shots/menkakeru.jpg" alt="Menkakeru Inuno Hirameki sample website" width="1200" height="750" loading="lazy">
-        <span><b>Menkakeru Inuno Hirameki</b><i>Banilad, Mandaue</i><em>A Japanese ramen ticket machine with the real menu and prices</em></span>
-      </a>
-      <a class="s late" data-cat="beauty" href="trifona-beauty/">
-        <img src="portfolio/shots/trifona-beauty.jpg" alt="Trifona Beauty Lounge sample website" width="1200" height="750" loading="lazy">
-        <span><b>Trifona Beauty Lounge</b><i>Vibo Place, Cebu City</i><em>Pamper session builder with a timeline</em></span>
-      </a>
-      <a class="s late" data-cat="clinic" href="pet-corral/">
-        <img src="portfolio/shots/pet-corral.jpg" alt="Pet Corral Veterinary sample website" width="1200" height="750" loading="lazy">
-        <span><b>Pet Corral Veterinary</b><i>Mandaue</i><em>Kapon cost calculator and booking for several pets</em></span>
-      </a>
-      <a class="s late" data-cat="food" href="chef-haus/">
-        <img src="portfolio/shots/chef-haus.jpg" alt="ChefHaus sample website" width="1200" height="750" loading="lazy">
-        <span><b>ChefHaus</b><i>Subangdaku, Mandaue</i><em>Plans a family banquet: table, guests, occasion and dishes</em></span>
-      </a>
-      <a class="s late" data-cat="beauty" href="brads-barbers/">
-        <img src="portfolio/shots/brads-barbers.jpg" alt="Brad&#x27;s Barbers sample website" width="1200" height="750" loading="lazy">
-        <span><b>Brad&#x27;s Barbers</b><i>Lapu-Lapu</i><em>Booking plus a digital loyalty stamp card</em></span>
-      </a>
-      <a class="s late" data-cat="food" href="vcente-batchoy/">
-        <img src="portfolio/shots/vcente-batchoy.jpg" alt="Vcente Bat Choyan sample website" width="1200" height="750" loading="lazy">
-        <span><b>Vcente Bat Choyan</b><i>Ibabao-Estancia, Mandaue</i><em>Batchoy bowl builder with a live order slip</em></span>
-      </a>
-      <a class="s late" data-cat="food" href="sugbo-wings/">
-        <img src="portfolio/shots/sugbo-wings.jpg" alt="Sugbo Wings sample website" width="1200" height="750" loading="lazy">
-        <span><b>Sugbo Wings</b><i>IT Park, Cebu City</i><em>Flavor board and live open-now status, order by text</em></span>
-      </a>
-      <a class="s late" data-cat="clinic" href="dr-cortes-dental/">
-        <img src="portfolio/shots/dr-cortes-dental.jpg" alt="Dr. Cortes Dental Clinic sample website" width="1200" height="750" loading="lazy">
-        <span><b>Dr. Cortes Dental Clinic</b><i>Bakilid, Mandaue</i><em>Patient booking from the clinic&#x27;s real hours</em></span>
-      </a>
-      <a class="s late" data-cat="beauty" href="alpha-vera/">
-        <img src="portfolio/shots/alpha-vera.jpg" alt="Alpha Vera Salon &amp; Spa sample website" width="1200" height="750" loading="lazy">
-        <span><b>Alpha Vera Salon &amp; Spa</b><i>Mantawe, Mandaue</i><em>Chair booking by service and hair length</em></span>
-      </a>
-      <a class="s late" data-cat="food" href="braddex/">
-        <img src="portfolio/shots/braddex.jpg" alt="Braddex sample website" width="1200" height="750" loading="lazy">
-        <span><b>Braddex</b><i>M.C. Briones, Mandaue</i><em>Dimsum order chit with dishes cut from their own spread</em></span>
-      </a>
-      <a class="s late" data-cat="food" href="eliz-grill/">
-        <img src="portfolio/shots/eliz-grill.jpg" alt="Eliz Grill sample website" width="1200" height="750" loading="lazy">
-        <span><b>Eliz Grill</b><i>S.B. Cabahug, Mandaue</i><em>Barkada table reservations with dishes ordered ahead</em></span>
-      </a>
-      <a class="s late" data-cat="beauty" href="uzumaki-salon/">
-        <img src="portfolio/shots/uzumaki-salon.jpg" alt="Uzumaki Japanese Hair Salon sample website" width="1200" height="750" loading="lazy">
-        <span><b>Uzumaki Japanese Hair Salon</b><i>A.S. Fortuna, Mandaue</i><em>Salon booking with a live slot picker</em></span>
-      </a>
-      <a class="s late" data-cat="food" href="black-smokehaus/">
-        <img src="portfolio/shots/black-smokehaus.jpg" alt="Black Smokehaus sample website" width="1200" height="750" loading="lazy">
-        <span><b>Black Smokehaus</b><i>Alang-Alang, Mandaue</i><em>Texas BBQ menu with order ahead</em></span>
-      </a>
-      <a class="s late" data-cat="beauty" href="kitcuts/">
-        <img src="portfolio/shots/kitcuts.jpg" alt="KITCUTS sample website" width="1200" height="750" loading="lazy">
-        <span><b>KITCUTS</b><i>Tabunok, Talisay</i><em>Book your barber, plus a barber hiring form</em></span>
-      </a>
-      <a class="s late" data-cat="food" href="balai-brunch/">
-        <img src="portfolio/shots/balai-brunch.jpg" alt="Balai Brunch by Cafeplus sample website" width="1200" height="750" loading="lazy">
-        <span><b>Balai Brunch by Cafeplus</b><i>A.S. Fortuna, Banilad</i><em>All-day brunch with table reservations</em></span>
-      </a>
-      <a class="s late" data-cat="food" href="kvyns-coffee/">
-        <img src="portfolio/shots/kvyns-coffee.jpg" alt="Kvyn&#x27;s Coffee Bar sample website" width="1200" height="750" loading="lazy">
-        <span><b>Kvyn&#x27;s Coffee Bar</b><i>North Reclamation, Mandaue</i><em>Their menu board turned into an order board</em></span>
-      </a>
-      <a class="s late" data-cat="food" href="sols-halohalo/">
-        <img src="portfolio/shots/sols-halohalo.jpg" alt="Sol&#x27;s Halohalo sample website" width="1200" height="750" loading="lazy">
-        <span><b>Sol&#x27;s Halohalo</b><i>M.L. Quezon, Mandaue</i><em>Merienda builder with toppings, sent on Messenger</em></span>
-      </a>
-  </div>
-  <div class="showall" id="showall"><button class="btn" type="button">Show all 30 samples</button></div>
-</div></section>
-
-<section id="prices" class="prices"><div class="wrap">
-  <h2>Simple prices</h2>
-  <p class="lead">You see a sample of your own website before you pay anything.</p>
-  <div class="pgrid">
-    <div class="pcard big">
-      <h3>Website setup, one time</h3>
-      <p class="amt">₱14,500</p>
-      <p class="sub">Or pay in 3 monthly payments</p>
-      <ul>
-        <li>Built around your business, your photos and your real menu or services</li>
-        <li>Order, reservation or appointment form that sends to your phone</li>
-        <li>Call, Directions and Order buttons on every phone screen</li>
-        <li>Google setup, so local searches find you</li>
-        <li>Your own .com domain, first year included</li>
-        <li>Two rounds of changes before launch</li>
-      </ul>
-    </div>
-    <div class="pside">
-      <div class="pcard">
-        <h3>Monthly care</h3>
-        <p class="amt">₱990<small>a month</small></p>
-        <p class="sub">First month free</p>
-        <ul>
-          <li>Hosting, security and domain renewal</li>
-          <li>Up to 2 updates a month</li>
-          <li>A monthly report of visits, calls and orders</li>
-        </ul>
-      </div>
-      <div class="pcard">
-        <h3>Booking, ticketing and other systems</h3>
-        <p class="sub" style="margin-top:10px">Quoted per project</p>
-        <ul><li>Tell us the problem and we will show you how we would solve it</li></ul>
-      </div>
-    </div>
-  </div>
-  <p class="terms">Your domain is registered in your business name, and your photos and content stay yours. We never ask for your Facebook, bank or email passwords.</p>
-</div></section>
-
-<section id="how"><div class="wrap">
-  <h2>How it works</h2>
-  <ol class="steps">
-    <li><h3>Tell us about your business</h3><p>Send your business name and your Facebook page. That is all we need to start.</p></li>
-    <li><h3>See your free sample</h3><p>We build a sample from your own logo, photos and menu. Colours, sections and wording can all change.</p></li>
-    <li><h3>Go live when you approve</h3><p>Nothing goes live until you say so. After launch, we keep it running and updated.</p></li>
-  </ol>
-</div></section>
-
-<section class="social" style="padding-top:0"><div class="wrap">
-  <div>
-    <h2>We also run Facebook Pages</h2>
-    <p class="lead">We handle the Pages of Dairy Champ, Morning Mart and Cebu Express, and design the posts that go on them, so your website and your social media say the same thing.</p>
-  </div>
-  <figure class="posts">
-    <img src="portfolio/shots/pidot.jpg" alt="Member spotlight poster for JCI Cebu" width="900" height="1125" loading="lazy">
-    <img src="portfolio/shots/mariana.jpg" alt="Thank-you poster for JCI Cebu" width="900" height="1125" loading="lazy">
-    <img src="portfolio/shots/jay.jpg" alt="Member spotlight poster for JCI Cebu" width="900" height="1125" loading="lazy">
-    <figcaption>Posters we designed for JCI Cebu.</figcaption>
+    <figcaption class="shotcap">Tree Rings Beach Resort. Guests see their price before they message. <a href="work/tree-rings/">View case study</a></figcaption>
   </figure>
 </div></section>
 
-<section id="sample" class="contact"><div class="wrap cgrid">
-  <div>
-    <h2>Get a free sample of your website</h2>
-    <p class="lead">Tell us your business and we will build a sample you can open on your phone. No payment, and no obligation to continue.</p>
-    <div class="ways">
-      <div><span>Messenger</span> <a href="https://www.messenger.com/t/61596092735265" target="_blank" rel="noopener">Message TechSocials</a></div>
-      <div><span>Call or text</span> <a href="tel:+639989919318">0998 991 9318</a></div>
-      <div><span>Email</span> <a href="mailto:thetechsocials@gmail.com">thetechsocials@gmail.com</a></div>
-      <div><span>Facebook</span> <a href="https://www.facebook.com/profile.php?id=61596092735265" target="_blank" rel="noopener">TechSocials Page</a></div>
+<section id="work" style="padding-top:0"><div class="wrap">
+  <h2>Selected work</h2>
+  <p class="lead">Explore live projects, interactive demos, and business website concepts. These three are live and in use. Each has a case study with the problem, our role and what we built.</p>
+  <div class="feat">
+    <article class="fp tr wide">
+      <div class="txt">
+        <p class="kind">Live project. Resort booking requests</p>
+        <h3>Tree Rings Beach Resort</h3>
+        <p>A private beach house in Carmen, Cebu. Guests pick their dates and see their price before they message, and staff receive the request with the details filled in.</p>
+        <ul class="pts"><li>Instant quote from the resort&#x27;s own rate table</li><li>Open-dates calendar kept in step with Airbnb</li><li>Staff front desk for requests and down payments</li></ul>
+        <div class="acts"><a class="btn" href="work/tree-rings/">View case study<span class="vh"> of Tree Rings Beach Resort</span></a><a class="go out" href="https://treeringsresort.com/" target="_blank" rel="noopener">Visit live site</a></div>
+      </div>
+      <div class="pic"><img class="desk" src="portfolio/work/tr-rates-1440.jpg" srcset="portfolio/work/tr-rates-720.jpg 720w, portfolio/work/tr-rates-1440.jpg 1440w" sizes="(max-width: 900px) 88vw, 640px" width="1440" height="900" alt="Tree Rings rates section comparing exclusive use and the entire house" loading="lazy" decoding="async"><span class="ph"><img src="portfolio/work/tr-m-rates-780.jpg" srcset="portfolio/work/tr-m-rates-390.jpg 390w, portfolio/work/tr-m-rates-780.jpg 780w" sizes="(max-width: 900px) 24vw, 150px" width="780" height="1688" alt="Tree Rings rates on a phone, with See my price and Message us buttons" loading="lazy" decoding="async"></span></div>
+    </article>
+    <article class="fp bohe">
+      <div class="txt">
+        <p class="kind">Live project. Story and ordering</p>
+        <h3>Smile Soap</h3>
+        <p>The page behind the QR code on every box of Smile Soap, a coconut soap packed by hand by Badjao mothers in Mambaling, Cebu. It tells where the soap comes from and takes orders.</p>
+        <ul class="pts"><li>Order form with delivery, shipping abroad or pickup</li><li>The project&#x27;s eleven-year history as a timeline</li></ul>
+        <div class="acts"><a class="btn" href="work/smile-soap/">View case study<span class="vh"> of Smile Soap</span></a><a class="go out" href="https://bohe2026.jcicebu.org/" target="_blank" rel="noopener">Visit live site</a></div>
+      </div>
+      <div class="pic"><img class="desk" src="portfolio/work/bohe-home-1440.jpg" srcset="portfolio/work/bohe-home-720.jpg 720w, portfolio/work/bohe-home-1440.jpg 1440w" sizes="(max-width: 900px) 88vw, 500px" width="1440" height="900" alt="Smile Soap home page showing the soap box and its price" loading="lazy" decoding="async"><span class="ph"><img src="portfolio/work/bohe-m-order-780.jpg" srcset="portfolio/work/bohe-m-order-390.jpg 390w, portfolio/work/bohe-m-order-780.jpg 780w" sizes="(max-width: 900px) 24vw, 150px" width="780" height="1688" alt="Smile Soap order section on a phone" loading="lazy" decoding="async"></span></div>
+    </article>
+    <article class="fp cx">
+      <div class="txt">
+        <p class="kind">Live project. Shipping and travel counters</p>
+        <h3>Cebu Express</h3>
+        <p>Five branches, one site. Customers track a FedEx package, see how their box will be charged, and find the branch that is open now.</p>
+        <ul class="pts"><li>FedEx tracking, handed to FedEx&#x27;s own page</li><li>Box weight calculator</li><li>Branch finder with open-now status</li></ul>
+        <div class="acts"><a class="btn" href="work/cebu-express/">View case study<span class="vh"> of Cebu Express</span></a><a class="go out" href="https://cebuexpress.com/" target="_blank" rel="noopener">Visit live site</a></div>
+      </div>
+      <div class="pic"><img class="desk" src="portfolio/work/cx-branches-1440.jpg" srcset="portfolio/work/cx-branches-720.jpg 720w, portfolio/work/cx-branches-1440.jpg 1440w" sizes="(max-width: 900px) 88vw, 500px" width="1440" height="900" alt="Cebu Express branch finder with five branch cards and a map" loading="lazy" decoding="async"><span class="ph"><img src="portfolio/work/cx-m-780.jpg" srcset="portfolio/work/cx-m-390.jpg 390w, portfolio/work/cx-m-780.jpg 780w" sizes="(max-width: 900px) 24vw, 150px" width="780" height="1688" alt="Cebu Express home page on a phone" loading="lazy" decoding="async"></span></div>
+    </article>
+  </div>
+</div></section>
+
+<section id="systems" class="tinted"><div class="wrap">
+  <h2>Systems that do the follow-up work</h2>
+  <p class="lead">A website shows your business. A system handles what comes after: the request, the list for the owner, the confirmation. Each one below says what is automatic and what still needs a person.</p>
+  <div class="tabs" role="tablist" aria-label="Kinds of system">
+    <button type="button" role="tab" id="tab-booking" aria-controls="sys-booking" aria-selected="true">Booking requests</button>
+    <button type="button" role="tab" id="tab-register" aria-controls="sys-register" aria-selected="false">Event registration</button>
+    <button type="button" role="tab" id="tab-desk" aria-controls="sys-desk" aria-selected="false">Owner front desk</button>
+    <button type="button" role="tab" id="tab-tickets" aria-controls="sys-tickets" aria-selected="false">Seat map ticketing</button>
+  </div>
+    <div class="panel" role="tabpanel" id="sys-booking" aria-labelledby="tab-booking" tabindex="0">
+      <div class="phead">
+        <div><span class="status">Running at Tree Rings Beach Resort</span><h3>From booking request to owner confirmation</h3><p>Guests ask for the price and for open dates in chat, one message at a time, and staff answer the same questions every day.</p><div class="acts" style="margin-top:14px"><a class="go" href="work/tree-rings/">View case study</a><a class="go out" href="https://treeringsresort.com/" target="_blank" rel="noopener">Visit live site</a></div></div>
+        <img class="" src="portfolio/work/tr-dates-1440.jpg" srcset="portfolio/work/tr-dates-720.jpg 720w, portfolio/work/tr-dates-1440.jpg 1440w" sizes="(max-width: 980px) 92vw, 580px" width="1440" height="900" alt="Open-dates calendar on the Tree Rings site" loading="lazy" decoding="async">
+      </div>
+      <dl class="flow"><div><dt>What the customer does</dt><dd>Picks dates and a group size, sees the price and the 50% down payment, then sends the request by Messenger or text with the details already written.</dd></div><div><dt>What the owner receives</dt><dd>The request on a staff front desk, with the dates, the group and the quoted price. Staff reply with the confirmed price and payment details.</dd></div><div><dt>What is automatic</dt><dd>The price, from the resort&#x27;s rate table. The open-dates calendar, which syncs with the resort&#x27;s Airbnb calendar every hour.</dd></div><div><dt>What still needs a person</dt><dd>Confirming the date, checking that the down payment arrived, and marking the booking.</dd></div></dl>
+    </div>
+    <div class="panel" role="tabpanel" id="sys-register" aria-labelledby="tab-register" tabindex="0" data-off>
+      <div class="phead">
+        <div><span class="status">Used for the JCI Cebu 79th Induction, December 2026</span><h3>From sign-up to a confirmed seat</h3><p>An event needs one list of who registered, at which rate, and whether each payment has been checked.</p><div class="acts" style="margin-top:14px"><a class="go out" href="https://first79.jcicebu.org/" target="_blank" rel="noopener">Visit live site</a></div></div>
+        <img src="portfolio/shots/first79.jpg" srcset="portfolio/shots/first79-600.jpg 600w, portfolio/shots/first79.jpg 1200w" sizes="(max-width: 980px) 92vw, 580px" width="1200" height="750" alt="Registration site for the JCI Cebu 79th Induction" loading="lazy" decoding="async">
+      </div>
+      <dl class="flow"><div><dt>What the customer does</dt><dd>Chooses a rate, fills in their details and uploads proof of payment.</dd></div><div><dt>What the owner receives</dt><dd>Every registration and its proof of payment on one dashboard, behind a password.</dd></div><div><dt>What is automatic</dt><dd>Which rate applies on which date, including one-day sale prices that open and close on schedule, and the count for limited seats.</dd></div><div><dt>What still needs a person</dt><dd>Checking each proof of payment and confirming the guest. Payments go to the organisation&#x27;s own accounts. The site does not process them.</dd></div></dl>
+    </div>
+    <div class="panel" role="tabpanel" id="sys-desk" aria-labelledby="tab-desk" tabindex="0" data-off>
+      <div class="phead">
+        <div><span class="status demo">Demonstration with sample data</span><h3>Every request in one list for the owner</h3><p>Bookings arrive by text, chat and phone calls, and nothing shows the whole month in one place.</p><p class="small" style="margin-top:12px">This demo keeps everything in your own browser. Nothing you tap reaches a real business, and nothing is sent.</p><div class="acts" style="margin-top:14px"><a class="go" href="marick-beach/owner/">Open the demo</a></div></div>
+        <img src="portfolio/shots/desk.jpg" srcset="portfolio/shots/desk-600.jpg 600w, portfolio/shots/desk.jpg 1200w" sizes="(max-width: 980px) 92vw, 580px" width="1200" height="750" alt="Owner front desk demo listing bookings with status and source" loading="lazy" decoding="async">
+      </div>
+      <dl class="flow"><div><dt>What the customer does</dt><dd>Sends a booking from the website. In this demo, sample bookings are already loaded.</dd></div><div><dt>What the owner receives</dt><dd>A list of requests, each with a reference number, a status and where it came from: Facebook, Instagram, Google or a QR code.</dd></div><div><dt>What is automatic</dt><dd>Reference numbers, source tags and the monthly totals.</dd></div><div><dt>What still needs a person</dt><dd>Confirming or declining. The reply is written for the owner, who presses send.</dd></div></dl>
+    </div>
+    <div class="panel" role="tabpanel" id="sys-tickets" aria-labelledby="tab-tickets" tabindex="0" data-off>
+      <div class="phead">
+        <div><span class="status demo">Demonstration. No payment is taken</span><h3>From seat plan to ticket on the phone</h3><p>An arena sells seats by section and price, and buyers want to see where they will sit before they pay.</p><div class="acts" style="margin-top:14px"><a class="go" href="cebu-coliseum/jason-scheff/">Open the demo</a></div></div>
+        <img src="portfolio/shots/tickets.jpg" srcset="portfolio/shots/tickets-600.jpg 600w, portfolio/shots/tickets.jpg 1200w" sizes="(max-width: 980px) 92vw, 580px" width="1200" height="750" alt="Seat map ticketing demo for an arena show" loading="lazy" decoding="async">
+      </div>
+      <dl class="flow"><div><dt>What the customer does</dt><dd>Filters by price, picks a section and chooses seats on the arena&#x27;s seat plan.</dd></div><div><dt>What the owner receives</dt><dd>Box office and gate check-in screens for the staff, shown in the demo.</dd></div><div><dt>What is automatic</dt><dd>Seat selection on the plan and a ticket for each seat, in the demo.</dd></div><div><dt>What still needs a person</dt><dd>This demo has sample prices and no payment. A real show would need the producer&#x27;s prices and a payment provider connected.</dd></div></dl>
+    </div>
+</div></section>
+
+<section id="more"><div class="wrap">
+  <h2>More live work</h2>
+  <p class="lead">Other sites we built that are in public use.</p>
+  <div class="mgrid">
+      <a class="m" href="https://morningmartph.com/" target="_blank" rel="noopener">
+        <img src="portfolio/shots/morningmart.jpg" srcset="portfolio/shots/morningmart-600.jpg 600w, portfolio/shots/morningmart.jpg 1200w" sizes="132px" width="1200" height="750" alt="Morning Mart PH website" loading="lazy" decoding="async">
+        <span><b>Morning Mart PH</b><span>Online store for pasalubong and imported goods, with bulk and corporate orders.</span><i>Visit live site at morningmartph.com</i></span>
+      </a>
+      <a class="m" href="https://jcip4visayas.com/" target="_blank" rel="noopener">
+        <img src="portfolio/shots/area4.jpg" srcset="portfolio/shots/area4-600.jpg 600w, portfolio/shots/area4.jpg 1200w" sizes="132px" width="1200" height="750" alt="JCI Philippines Visayas Area 4 website" loading="lazy" decoding="async">
+        <span><b>JCI Philippines Visayas Area 4</b><span>A chapter directory and programme calendar for 85 local organisations.</span><i>Visit live site at jcip4visayas.com</i></span>
+      </a>
+      <a class="m" href="https://first79.jcicebu.org/" target="_blank" rel="noopener">
+        <img src="portfolio/shots/first79.jpg" srcset="portfolio/shots/first79-600.jpg 600w, portfolio/shots/first79.jpg 1200w" sizes="132px" width="1200" height="750" alt="JCI Cebu 79th Induction website" loading="lazy" decoding="async">
+        <span><b>JCI Cebu 79th Induction</b><span>Event registration with dated rates, proof of payment and an organiser dashboard.</span><i>Visit live site at first79.jcicebu.org</i></span>
+      </a>
+  </div>
+</div></section>
+
+<section id="services" class="tinted"><div class="wrap">
+  <h2>Services and prices</h2>
+  <p class="lead">One fixed price for a standard business website. Systems are quoted after a short talk, because each one is different.</p>
+  <div class="pgrid">
+    <div class="price">
+      <h3>Website setup, one time</h3>
+      <p class="amt">₱14,500</p>
+      <p class="sub">Or pay in 3: ₱4,834 to start, then ₱4,833 a month for 2 months.</p>
+      <ul class="ticks">
+        <li><b>A website built around your business,</b> with your photos and your real menu or services</li>
+        <li><b>One request form</b> for orders, reservations or appointments. It writes the customer's request as a message to your phone</li>
+        <li><b>Call, Directions and Order buttons</b> on every phone screen</li>
+        <li><b>Your Google Maps listing updated and linked to the site.</b> This helps people who search for you find correct details. It does not guarantee a search position</li>
+        <li><b>Your own .com domain,</b> first year included, registered in your business name</li>
+        <li><b>Two rounds of changes</b> before launch</li>
+      </ul>
+    </div>
+    <div class="price">
+      <h3>Monthly care</h3>
+      <p class="amt">₱990<small>a month</small></p>
+      <p class="sub">First month free. Billing starts on your second month.</p>
+      <ul class="ticks">
+        <li><b>Hosting, security and domain renewal</b></li>
+        <li><b>Up to 2 updates a month:</b> prices, hours, promos or photos</li>
+        <li><b>A monthly report</b> of visits to the site and taps on your Call, Directions and Order buttons. A tap shows interest. It is not proof of a completed call or a paid order</li>
+      </ul>
     </div>
   </div>
+  <dl class="terms">
+    <div><dt>Needs a separate quote</dt><dd>Booking calendars, owner dashboards, ticketing, event registration, online payments and anything with a database. See the systems above.</dd></div>
+    <div><dt>Stopping monthly care</dt><dd>You can stop with 30 days' notice.</dd></div>
+    <div><dt>Ownership</dt><dd>Your domain is registered in your business name. Your photos and content stay yours.</dd></div>
+    <div><dt>Passwords</dt><dd>We never ask for your Facebook, bank or email passwords.</dd></div>
+  </dl>
+
+  <div class="also">
+    <div>
+      <h3>Facebook Page management</h3>
+      <p>We manage Facebook Pages for Dairy Champ PH, Morning Mart Philippines and the five Cebu Express branches. Page management is quoted separately from websites.</p>
+      <p>The posters here are design examples. We made them for JCI Cebu's Page. They are not from the Pages listed above.</p>
+    </div>
+    <figure class="posts">
+      <img src="portfolio/shots/pidot.jpg" srcset="portfolio/shots/pidot-450.jpg 450w, portfolio/shots/pidot.jpg 900w" sizes="(max-width: 860px) 30vw, 200px" alt="Member spotlight poster designed for JCI Cebu" width="900" height="1125" loading="lazy" decoding="async">
+      <img src="portfolio/shots/mariana.jpg" srcset="portfolio/shots/mariana-450.jpg 450w, portfolio/shots/mariana.jpg 900w" sizes="(max-width: 860px) 30vw, 200px" alt="Thank-you poster designed for JCI Cebu" width="900" height="1125" loading="lazy" decoding="async">
+      <img src="portfolio/shots/jay.jpg" srcset="portfolio/shots/jay-450.jpg 450w, portfolio/shots/jay.jpg 900w" sizes="(max-width: 860px) 30vw, 200px" alt="Member spotlight poster designed for JCI Cebu" width="900" height="1125" loading="lazy" decoding="async">
+      <figcaption>Poster design for JCI Cebu, 2026.</figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<section id="about"><div class="wrap about">
+  <div>
+    <h2>Behind TechSocials</h2>
+    <p class="big">We are a small team in Cebu. One of us designs and builds every website and system. One of us manages social media pages.</p>
+    <p>We also run counters of our own. The same team operates Cebu Express, a shipping and travel business with five branches, and works with Tree Rings Beach Resort on its online bookings. So we build for problems we deal with ourselves: customers asking for the price, the hours, or the next step.</p>
+    <p>That is why our work leans toward practical tools: a quote, a booking request, an order form, a list the owner can read at a glance.</p>
+  </div>
+  <dl class="facts">
+    <div><dt>Where we are</dt><dd>Cebu, Philippines. Most of our work is for businesses in Cebu.</dd></div>
+    <div><dt>How we work with you</dt><dd>On Messenger, by text or by email. You see a sample before you pay.</dd></div>
+    <div><dt>What you can expect</dt><dd>A fixed price for a standard site, two rounds of changes before launch, and a site built from your own logo and photos, not a template.</dd></div>
+    <div><dt>What we will tell you plainly</dt><dd>What a site can do on its own, what still needs you or your staff, and when you do not need a website at all.</dd></div>
+  </dl>
+</div></section>
+
+<section id="process" class="tinted"><div class="wrap">
+  <h2>How a project runs</h2>
+  <ol class="steps">
+    <li><h3>See a sample</h3><p>Tell us your business name and your Facebook Page or contact link. We build a sample from what is already public: your logo, photos, and menu or services.</p></li>
+    <li><h3>Tell us what to change</h3><p>If you want to go ahead, send your changes, your latest prices and hours, and any photos you prefer. Setup can be paid in full or in 3.</p></li>
+    <li><h3>Go live on your own domain</h3><p>We finish the site, connect your domain and your Google Maps listing, and launch. Monthly care starts, with the first month free.</p></li>
+  </ol>
+  <div class="scopebox">
+    <h3>What the free sample is</h3>
+    <p>A working sample page for your business, like the ones in our concept library, made before you pay anything. It is a sample, not the finished site: details are taken from public sources and may be out of date until you correct them. If you do not want it, you owe nothing.</p>
+  </div>
+</div></section>
+
+<section id="concepts"><div class="wrap">
+  <h2>Website concepts</h2>
+  <p class="lead">Concepts we built to show what is possible for different kinds of business. Each uses a real Cebu business's public logo, photos and menu. They are concepts, not client work.</p>
+  <div class="grid">
+      <a class="s" data-cat="food" href="herbs-cellar/">
+        <img src="portfolio/shots/herbs-cellar.jpg" srcset="portfolio/shots/herbs-cellar-600.jpg 600w, portfolio/shots/herbs-cellar.jpg 1200w" sizes="(max-width: 560px) 42vw, (max-width: 900px) 46vw, 380px" width="1200" height="750" alt="Herbs &amp; Cellar concept website" loading="lazy" decoding="async">
+        <span><b>Herbs &amp; Cellar</b><i>SM City Cebu</i><em>Books a garden table or the private Cellar room in three steps</em></span>
+      </a>
+      <a class="s" data-cat="clinic" href="physiofix/">
+        <img src="portfolio/shots/physiofix.jpg" srcset="portfolio/shots/physiofix-600.jpg 600w, portfolio/shots/physiofix.jpg 1200w" sizes="(max-width: 560px) 42vw, (max-width: 900px) 46vw, 380px" width="1200" height="750" alt="Physiofix PT Cebu concept website" loading="lazy" decoding="async">
+        <span><b>Physiofix PT Cebu</b><i>Jamestown, Mandaue</i><em>A &quot;Where does it hurt?&quot; body map, then booking</em></span>
+      </a>
+      <a class="s" data-cat="beauty" href="rinoa-salon/">
+        <img src="portfolio/shots/rinoa-salon.jpg" srcset="portfolio/shots/rinoa-salon-600.jpg 600w, portfolio/shots/rinoa-salon.jpg 1200w" sizes="(max-width: 560px) 42vw, (max-width: 900px) 46vw, 380px" width="1200" height="750" alt="Rinoa Japanese Hair Salon concept website" loading="lazy" decoding="async">
+        <span><b>Rinoa Japanese Hair Salon</b><i>Gov. M. Cuenco, Cebu City</i><em>Book by stylist, with start times that fit each treatment</em></span>
+      </a>
+      <a class="s" data-cat="stay" href="marick-beach/">
+        <img src="portfolio/shots/marick-beach.jpg" srcset="portfolio/shots/marick-beach-600.jpg 600w, portfolio/shots/marick-beach.jpg 1200w" sizes="(max-width: 560px) 42vw, (max-width: 900px) 46vw, 380px" width="1200" height="750" alt="Marick Beach Resort concept website" loading="lazy" decoding="async">
+        <span><b>Marick Beach Resort</b><i>Luyang, Carmen</i><em>Plans a day trip or overnight with live rates, then books direct</em></span>
+      </a>
+      <a class="s" data-cat="retail" href="picks-n-presents/">
+        <img src="portfolio/shots/picks-n-presents.jpg" srcset="portfolio/shots/picks-n-presents-600.jpg 600w, portfolio/shots/picks-n-presents.jpg 1200w" sizes="(max-width: 560px) 42vw, (max-width: 900px) 46vw, 380px" width="1200" height="750" alt="Picks N&#x27; Presents concept website" loading="lazy" decoding="async">
+        <span><b>Picks N&#x27; Presents</b><i>Ayala Central Bloc</i><em>Build a gift box by occasion, with a card tag preview</em></span>
+      </a>
+      <a class="s" data-cat="events" href="veloso-visuals/">
+        <img src="portfolio/shots/veloso-visuals.jpg" srcset="portfolio/shots/veloso-visuals-600.jpg 600w, portfolio/shots/veloso-visuals.jpg 1200w" sizes="(max-width: 560px) 42vw, (max-width: 900px) 46vw, 380px" width="1200" height="750" alt="Veloso Visuals concept website" loading="lazy" decoding="async">
+        <span><b>Veloso Visuals</b><i>Cebu</i><em>Stage planner that draws the LED wall and lights as you choose</em></span>
+      </a>
+  </div>
+  <div class="acts"><a class="btn" href="concepts/">Explore all 30 concepts</a></div>
+  <div class="catlinks" aria-label="Concepts by kind of business">
+      <a class="chip" href="concepts/#for-food">Restaurants and cafés <b>13</b></a>
+      <a class="chip" href="concepts/#for-beauty">Salons and barbers <b>6</b></a>
+      <a class="chip" href="concepts/#for-clinic">Clinics and vets <b>4</b></a>
+      <a class="chip" href="concepts/#for-stay">Resorts and travel <b>2</b></a>
+      <a class="chip" href="concepts/#for-retail">Shops <b>2</b></a>
+      <a class="chip" href="concepts/#for-events">Events and companies <b>3</b></a>
+  </div>
+
+  <div class="indie">
+    <img src="portfolio/shots/bingo-host.jpg" srcset="portfolio/shots/bingo-host-600.jpg 600w, portfolio/shots/bingo-host.jpg 1200w" sizes="(max-width: 640px) 92vw, 300px" width="1200" height="750" alt="Bingo Na! caller screen showing the called numbers and a QR code for phones" loading="lazy" decoding="async">
+    <div>
+      <h3>Independent project: Bingo Na!</h3>
+      <p>A party bingo game that runs in a browser. The caller screen goes on a TV, phones join by scanning a QR code, and cards can be printed. We made it with Cebu Express for family parties and events. It is not client work. It shows a host screen and many phones kept in step with nothing to install.</p>
+      <div class="acts" style="margin-top:10px"><a class="go out" href="https://pinamatts.github.io/bingo-na/" target="_blank" rel="noopener">Open Bingo Na!</a></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="contact" class="tinted"><div class="wrap cgrid">
+  <div>
+    <h2>Discuss your project</h2>
+    <p class="lead">Tell us the business and what you need. The form writes a message for you. Nothing is sent from this page: you send the message yourself from Messenger or your text app, and we reply there.</p>
+    <dl class="ways">
+      <div><dt>Messenger</dt><dd><a href="https://www.messenger.com/t/61596092735265" target="_blank" rel="noopener">TechSocials on Messenger</a></dd></div>
+      <div><dt>Call or text</dt><dd><a href="tel:+639989919318">0998 991 9318</a></dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:thetechsocials@gmail.com">thetechsocials@gmail.com</a></dd></div>
+    </dl>
+  </div>
   <form id="form" novalidate>
-    <label for="f-name">Business name
-      <input id="f-name" name="name" autocomplete="organization" required aria-describedby="f-err">
+    <label for="f-name"><span>Business name</span>
+      <input id="f-name" name="business" type="text" autocomplete="organization" required aria-describedby="f-err">
       <span class="err" id="f-err" role="alert"></span>
     </label>
-    <label for="f-type">Kind of business
-      <select id="f-type" name="type">
-        <option>Restaurant or café</option><option>Salon or barber</option><option>Clinic or vet</option><option>Resort or travel</option><option>Shop</option><option>Events or company</option><option>Something else</option>
+    <label for="f-link"><span>Facebook Page or contact link <small>(optional)</small></span>
+      <input id="f-link" name="link" type="text" inputmode="url" autocomplete="off">
+    </label>
+    <label for="f-need"><span>What you need</span>
+      <select id="f-need" name="need">
+        <option>I would like to see a free sample website</option>
+        <option>I need a website</option>
+        <option>I need a booking, ordering or inquiry system</option>
+        <option>I need help with my Facebook Page</option>
+        <option>I have a different question</option>
       </select>
     </label>
-    <label for="f-page"><span>Facebook page or link <small>(optional)</small></span>
-      <input id="f-page" name="page" inputmode="url" autocomplete="url">
+    <label for="f-more"><span>Anything else we should know <small>(optional)</small></span>
+      <textarea id="f-more" name="context" rows="3"></textarea>
     </label>
     <div class="send">
-      <button class="btn primary" type="submit" data-via="messenger">Send on Messenger</button>
-      <button class="btn" type="submit" data-via="sms">Send by text</button>
+      <button class="btn primary" type="submit" data-via="messenger">Prepare Messenger message</button>
+      <button class="btn" type="submit" data-via="sms">Open text message</button>
     </div>
-    <p class="note">This writes the message for you. In Messenger, paste it and press send.</p>
+    <p class="note">Prepare Messenger message shows your message below and copies it. Open text message opens your phone's text app with the message filled in.</p>
+    <div class="preview" id="preview" hidden>
+      <h3><label for="f-msg" style="font:inherit">Your message</label></h3>
+      <textarea id="f-msg" rows="5"></textarea>
+      <p class="state" id="f-state" role="status" aria-live="polite"></p>
+      <div class="send">
+        <a class="btn primary" id="f-open" href="https://www.messenger.com/t/61596092735265" target="_blank" rel="noopener">Open Messenger</a>
+        <button class="btn" id="f-copy" type="button">Copy message</button>
+      </div>
+      <p class="note">In Messenger, paste the message and press send. We reply in the same chat.</p>
+    </div>
   </form>
 </div></section>
+
 </main>
 
 <footer><div class="wrap">
-  <picture><source srcset="portfolio/logo-white.svg" media="(prefers-color-scheme: dark)"><img src="portfolio/logo.svg" alt="TechSocials. We build digital solutions." width="216" height="54" loading="lazy"></picture>
-  <p>Cebu, Philippines. <a href="#top">Back to top</a></p>
+  <div class="fgrid">
+    <div>
+      <picture><source srcset="portfolio/logo-white.svg" media="(prefers-color-scheme: dark)"><img src="portfolio/logo.svg" alt="TechSocials. We build digital solutions." width="200" height="50" loading="lazy"></picture>
+      <p style="margin-top:12px;max-width:34ch">Websites and practical booking, ordering and inquiry systems for businesses in Cebu.</p>
+    </div>
+    <div><h2>Work</h2><ul>
+      <li><a href="work/tree-rings/">Tree Rings Beach Resort</a></li><li><a href="work/smile-soap/">Smile Soap</a></li><li><a href="work/cebu-express/">Cebu Express</a></li><li><a href="concepts/">Concept library</a></li>
+    </ul></div>
+    <div><h2>TechSocials</h2><ul>
+      <li><a href="#systems">Systems</a></li><li><a href="#services">Services and prices</a></li><li><a href="#about">About</a></li><li><a href="#process">How we work</a></li>
+    </ul></div>
+    <div><h2>Contact</h2><ul>
+      <li><a href="https://www.messenger.com/t/61596092735265" target="_blank" rel="noopener">Messenger</a></li><li><a href="tel:+639989919318">0998 991 9318</a></li><li><a href="mailto:thetechsocials@gmail.com">thetechsocials@gmail.com</a></li><li><a href="https://www.facebook.com/profile.php?id=61596092735265" target="_blank" rel="noopener">Facebook Page</a></li>
+    </ul></div>
+  </div>
+  <p class="fine">TechSocials, Cebu, Philippines. Concept sites in the library were made to show what is possible and are not client work.</p>
 </div></footer>
 <div class="toast" id="toast" role="status"></div>
-
-<script>
-(function(){
-  var NAMES={ food:"Restaurants and cafés", beauty:"Salons and barbers", clinic:"Clinics and vets", stay:"Resorts and travel", retail:"Shops", events:"Events and companies" }, TOTAL=30;
-  var grid=document.getElementById('grid'), cards=[].slice.call(grid.children), filters=document.getElementById('filters'),
-      shead=document.getElementById('shead'), showall=document.getElementById('showall'), toastEl=document.getElementById('toast'), cur='all', tt;
-  function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toastEl.classList.remove('on')},2600)}
-  function apply(f){
-    if(f!=='all'&&!NAMES[f])f='all'; cur=f; var n=0;
-    cards.forEach(function(c){var on=f==='all'||c.dataset.cat===f;c.hidden=!on;if(on)n++});
-    [].forEach.call(filters.children,function(b){b.setAttribute('aria-pressed',b.dataset.f===f?'true':'false')});
-    if(f!=='all')grid.classList.remove('short');
-    showall.hidden=!grid.classList.contains('short');
-    shead.textContent=f==='all'?'All '+TOTAL+' samples':NAMES[f]+': '+n+(n===1?' sample':' samples');
-    var t=document.getElementById('f-type'), map={food:0,beauty:1,clinic:2,stay:3,retail:4,events:5}; if(f in map)t.selectedIndex=map[f];
-  }
-  filters.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;apply(b.dataset.f);
-    history.replaceState(null,'',b.dataset.f==='all'?'#samples':'#for-'+b.dataset.f)});
-  showall.firstElementChild.addEventListener('click',function(){grid.classList.remove('short');showall.hidden=true});
-  function fromHash(scroll){var m=/^#for-([a-z]+)$/.exec(location.hash);if(!m)return;apply(m[1]);
-    if(scroll)document.getElementById('samples').scrollIntoView()}
-  window.addEventListener('hashchange',function(){fromHash(true)});
-  apply('all'); fromHash(true);
-
-  function copy(text,ok){
-    function fb(){var a=document.createElement('textarea');a.value=text;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();
-      try{document.execCommand('copy');toast(ok)}catch(e){toast('Could not copy. Press and hold to copy the address.')}a.remove()}
-    if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(function(){toast(ok)},fb);else fb();
-  }
-  document.getElementById('copy').addEventListener('click',function(){
-    var u=location.origin+location.pathname+(cur==='all'?'#samples':'#for-'+cur);
-    copy(u,cur==='all'?'Link to all samples copied':'Link to '+NAMES[cur].toLowerCase()+' copied')});
-
-  /* systems tabs */
-  var tabs=[].slice.call(document.querySelectorAll('.tabs [role=tab]'));
-  function pick(t,focus){tabs.forEach(function(b){var on=b===t;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;
-      var p=document.getElementById(b.getAttribute('aria-controls'));if(on)p.removeAttribute('data-off');else p.setAttribute('data-off','')});
-    if(focus)t.focus()}
-  tabs.forEach(function(b,i){b.tabIndex=i?-1:0;b.addEventListener('click',function(){pick(b)});
-    b.addEventListener('keydown',function(e){var d=(e.key==='ArrowDown'||e.key==='ArrowRight')?1:(e.key==='ArrowUp'||e.key==='ArrowLeft')?-1:0;
-      if(d){e.preventDefault();pick(tabs[(i+d+tabs.length)%tabs.length],true)}})});
-
-  /* free sample form: writes the message, the visitor sends it */
-  var form=document.getElementById('form'), err=document.getElementById('f-err'), nameEl=document.getElementById('f-name');
-  form.addEventListener('submit',function(e){e.preventDefault();
-    var via=(e.submitter&&e.submitter.dataset.via)||'messenger', name=nameEl.value.trim();
-    if(!name){err.textContent='Please type your business name.';nameEl.setAttribute('aria-invalid','true');nameEl.focus();return}
-    err.textContent='';nameEl.removeAttribute('aria-invalid');
-    var page=document.getElementById('f-page').value.trim();
-    var msg='Hi TechSocials! I would like a free sample website for '+name+' ('+document.getElementById('f-type').value+').'+(page?' Our page: '+page:'');
-    if(via==='sms'){location.href='sms:+639989919318?&body='+encodeURIComponent(msg);return}
-    copy(msg,'Message copied. Paste it in Messenger and send.');
-    window.open('https://www.messenger.com/t/61596092735265','_blank','noopener')});
-  nameEl.addEventListener('input',function(){if(nameEl.value.trim()){err.textContent='';nameEl.removeAttribute('aria-invalid')}});
-})();
-</script>
+<script src="portfolio/site.js" defer></script>
 </body>
 </html>
