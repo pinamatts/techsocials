@@ -26,13 +26,84 @@ window.FADI = {
     { src: 'qa-2', service: 'qa', place: '', date: '2023', note: 'Acceptance check inside the equipment room' },
     { src: 'eng-3', service: 'eng', place: '', date: '2022-06-29', note: 'Route plan on satellite imagery' }
   ],
+  // Map points. x,y are in the map's own space (100 px per degree, from 121.4 E and 12.8 N).
+  // kind: hq = head office; project = place named on FADi's own geotagged field photos; outreach = CSR only (shown in the CSR section, not on the project map)
   places: [
-    { id: 'hq', name: 'Mandaue City, Cebu', what: 'Head office', x: 254, y: 247, hq: true },
-    { id: 'daan', name: 'Daanbantayan, Cebu', what: 'Yearly school outreach', x: 260, y: 155 },
-    { id: 'camiguin', name: 'Mahinog, Camiguin', what: 'Tower site and equipment room work', x: 338, y: 364 },
-    { id: 'dipolog', name: 'Dipolog City, Zamboanga del Norte', what: 'Pole erection, June 2023', x: 194, y: 421 },
-    { id: 'zambo', name: 'Zamboanga City', what: 'Fiber testing and acceptance, 2023', x: 68, y: 589 }
+    { id: 'hq', kind: 'hq', name: 'Mandaue City, Cebu', what: 'Head office, FADi Holdings, 878-B H. Abellana, Canduman', x: 254, y: 247 },
+    { id: 'cebu', kind: 'project', rec: 'test', name: 'Cebu City', what: 'Acceptance testing in an equipment room, 14 April 2023', x: 247, y: 252 },
+    { id: 'sagbayan', kind: 'project', rec: 'bohol', name: 'Sagbayan, Bohol', what: 'Aerial cable work on concrete poles', x: 271, y: 288 },
+    { id: 'mahinog', kind: 'project', rec: 'camiguin', name: 'Mahinog, Camiguin', what: 'Lattice tower site', x: 338, y: 365 },
+    { id: 'nasipit', kind: 'project', rec: 'test', name: 'Nasipit, Agusan del Norte', what: 'Optical power and OTDR readings at a patch panel', x: 394, y: 383 },
+    { id: 'dipolog', kind: 'project', rec: 'dipolog', name: 'Dipolog City, Zamboanga del Norte', what: 'Concrete pole delivery and erection, 6 to 7 June 2023', x: 194, y: 421 },
+    { id: 'zambo', kind: 'project', rec: 'test', name: 'Zamboanga City', what: 'OTDR fiber test, 2023', x: 67, y: 589 },
+    { id: 'daan', kind: 'outreach', name: 'Maya, Daanbantayan, Cebu', what: 'Yearly school outreach since 2022', x: 260, y: 155 }
   ],
+  // Field records: only what FADi's own photos show (map stamps, date stamps, what is visible).
+  // Clients, route lengths and FADi's exact scope are not on the photos, so they are not claimed. FADi to confirm or extend each one.
+  records: [
+    { id: 'bohol', title: 'Aerial cable work on concrete poles', place: 'Sagbayan, Bohol', when: 'Date not stamped', service: 'aerial',
+      scope: 'Crews in harnesses working cable at the top of concrete poles, from paired extension ladders and a service pickup.',
+      known: ['Place from the map stamp on one photo of the set', 'Three views: pole top, causeway through rice fields, roadside below a hill'],
+      photos: [
+        { src: 'f-hero', w: 1374, h: 1150, cap: 'Two linemen at the top of a concrete pole, working from paired extension ladders.' },
+        { src: 'f-bohol-truck', w: 1374, h: 1374, cap: 'A lineman on a ladder against the line beside the service pickup, on a causeway through rice fields. Plate number blurred.' },
+        { src: 'f-bohol-hill', w: 1374, h: 1146, cap: 'Roadside pole below a grassy hill. This photo carries the Sagbayan map stamp, cropped out here.' }
+      ] },
+    { id: 'dipolog', title: 'Concrete pole delivery and erection', place: 'Dipolog City, Zamboanga del Norte', when: '6 to 7 June 2023', service: 'pole',
+      scope: 'Concrete poles delivered and stacked along an unnamed road, unloaded by boom truck the next morning, then raised into position.',
+      known: ['Dates and place from the camera stamps', 'Crew in hard hats and reflective vests throughout'],
+      photos: [
+        { src: 'f-dip-unload', w: 544, h: 440, cap: '7 June 2023, morning. Crew guiding a concrete pole off the boom truck.' },
+        { src: 'f-dip-stack', w: 626, h: 360, cap: '6 June 2023. Poles delivered and stacked at the roadside.' },
+        { src: 'f-dip-raise', w: 435, h: 586, cap: '7 June 2023. A pole lifted into place by the truck-mounted boom.' },
+        { src: 'f-pole-boom1', w: 435, h: 433, cap: 'Boom truck setting a pole. Same photo set; place and date not stamped.' },
+        { src: 'f-pole-boom2', w: 435, h: 436, cap: 'A newly set pole beside existing lines. Same photo set; place and date not stamped.' }
+      ] },
+    { id: 'test', title: 'Fiber testing and acceptance', place: 'Cebu City, Zamboanga City and Nasipit', when: '2023, where stamped', service: 'qa',
+      scope: 'Test readings taken at patch panels and equipment rooms, recorded with geotagged photos.',
+      known: ['Cebu City photo stamped 14 April 2023 and labelled acceptance', 'Zamboanga City OTDR photo stamped 2023', 'Nasipit photos carry no date'],
+      photos: [
+        { src: 'f-cebu-accept', w: 533, h: 660, cap: 'Cebu City, 14 April 2023. Acceptance testing in an equipment room.' },
+        { src: 'f-zam-otdr', w: 533, h: 620, cap: 'Zamboanga City, 2023. An OTDR trace on the test set screen.' },
+        { src: 'f-nas-meter', w: 501, h: 438, cap: 'Nasipit, Agusan del Norte. Optical power meter reading at a patch panel.' },
+        { src: 'f-nas-otdr', w: 502, h: 438, cap: 'Nasipit, Agusan del Norte. OTDR connected at the same patch panel.' },
+        { src: 'f-nas-fdf', w: 501, h: 501, cap: 'A fiber distribution frame in its rack. From the same photo set; place not stamped.' }
+      ] },
+    { id: 'camiguin', title: 'Tower site', place: 'Mahinog, Camiguin', when: 'Date not stamped', service: 'room',
+      scope: 'A lattice tower site photographed from two angles, with equipment racks in a shelter.',
+      known: ['Place from the map stamps', 'FADi\'s task at this site is not shown on the photos and is for FADi to confirm'],
+      photos: [
+        { src: 'f-cam-tower', w: 1027, h: 801, cap: 'Mahinog, Camiguin. The lattice tower and its fenced compound.' },
+        { src: 'f-cam-tower2', w: 501, h: 395, cap: 'Mahinog, Camiguin. The same tower from the road.' },
+        { src: 'f-cam-rack', w: 501, h: 502, cap: 'Equipment racks in a shelter. From the same photo set; place not stamped.' }
+      ] },
+    { id: 'hdd', title: 'Horizontal directional drilling', place: 'Place not recorded', when: 'Date not stamped', service: 'hdd',
+      scope: 'A FADi-branded XCMG drilling rig moved on a boom truck and set up beside a road, with an operator and a spotter.',
+      known: ['No place or date stamps on these photos'],
+      photos: [
+        { src: 'f-hdd-site', w: 450, h: 500, cap: 'The rig working beside a road, cones out, operator in the cab and a spotter alongside.' },
+        { src: 'f-hdd-truck', w: 450, h: 500, cap: 'The FADi-branded XCMG rig loaded on a boom truck.' },
+        { src: 'hdd-2', w: 533, h: 843, cap: 'Drilling at a roadside.' }
+      ] }
+  ],
+  // Service details: a first draft written for FADi to correct. Nothing here is a guarantee.
+  groups: [
+    { id: 'plan', name: 'Plan and prepare', photo: { src: 'eng-1', w: 576, h: 911, cap: 'Planning work at the office.' },
+      line: 'Before a crew mobilises: the route, the drawings and the permissions it needs.', ids: ['eng', 'permits'] },
+    { id: 'build', name: 'Build and connect', photo: { src: 'f-hdd-site', w: 450, h: 500, cap: 'Directional drilling beside a road.' },
+      line: 'The methods are chosen per site. A route may need poles and aerial cable, an underground bore under a road, or both.', ids: ['pole', 'aerial', 'hdd', 'room'] },
+    { id: 'test', name: 'Test and hand over', photo: { src: 'f-nas-meter', w: 501, h: 438, cap: 'Optical power reading at a patch panel, Nasipit.' },
+      line: 'Readings and photo records that show the work was done and works.', ids: ['qa'] }
+  ],
+  detail: {
+    eng: { when: 'You have a route or sites in mind and need them surveyed and drawn up.', does: 'Route surveys, site plans and bills of materials, drawn in CAD and checked against satellite imagery.', gives: 'Drawings and a bill of materials to build from.', send: 'The area or endpoints, and any drawings you already have.' },
+    permits: { when: 'A route crosses public roads, utility corridors or private lots.', does: 'Local government permits, road and utility clearances, and talks with lot owners.', gives: 'The permissions the crew needs on site.', send: 'The municipalities involved and the type of crossing.' },
+    pole: { when: 'A route needs new poles or an underground section by trench.', does: 'Excavation, conduit and backfill; concrete or steel poles set by boom truck.', gives: 'Poles and conduit in place, ready for cable.', send: 'Approximate route, number of poles if known, ground conditions.' },
+    aerial: { when: 'Cable runs on poles, new or existing.', does: 'Messenger wire, cable stringing and lashing, splice closures and drops.', gives: 'Cable installed pole to pole.', send: 'Route, cable type and whether the poles already stand.' },
+    hdd: { when: 'A route must pass under a road, driveway or waterway without digging it up.', does: 'Conduit bored with a directional drilling rig.', gives: 'Conduit under the crossing with the surface left in place.', send: 'Crossing locations and their approximate lengths.' },
+    room: { when: 'Fiber has to be brought into a cell site or equipment room.', does: 'Racks, fiber distribution frames, patching and cable management.', gives: 'Terminated, labelled connections inside the room.', send: 'Site list and the equipment involved.' },
+    qa: { when: 'Work needs testing and records before acceptance.', does: 'Fiber testing with power meters and OTDR, geotagged photo records, punch-list clearing.', gives: 'Test readings and photo records for the acceptance file.', send: 'What needs testing and the acceptance format you use.' }
+  },
   // Hejie's film of this year's outreach (AHS Events), posted 7 Dec 2026. It plays from Facebook until FADi gives us the video file.
   film: { url: 'https://www.facebook.com/reel/1143696891884001', title: 'FADi outreach at Maya Elementary School, 2026', poster: 'maya26-0' },
   updates: [
