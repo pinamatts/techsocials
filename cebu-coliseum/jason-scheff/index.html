@@ -3,416 +3,717 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Jason Scheff of Chicago · Live at Cebu Coliseum · 12 Feb 2027 · Tickets</title>
-<meta name="description" content="Jason Scheff of Chicago, live at Cebu Coliseum on Friday 12 February 2027. Pick your exact seat on the arena map, pay by GCash, Maya or card, and get your phone ticket in a minute.">
+<title>Jason Scheff · Cebu Coliseum · Sample event page</title>
+<meta name="description" content="Sample event page for Jason Scheff, former lead vocalist and bassist of Chicago, at Cebu Coliseum. The event has not been announced and nothing here is on sale.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0a0c1a">
-<meta property="og:title" content="Jason Scheff of Chicago · Live at Cebu Coliseum">
-<meta property="og:description" content="Friday 12 February 2027. Pick your exact seat. Tickets from ₱1,500.">
-<meta property="og:image" content="arena-roof.jpg">
+<meta name="theme-color" content="#0b0d18">
+<meta property="og:title" content="Jason Scheff · Cebu Coliseum · Sample event page">
+<meta property="og:description" content="Sample page. The event has not been announced and nothing here is on sale.">
+<meta property="og:image" content="share.jpg">
 <link rel="icon" href="../img/ccc-mark.png">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"MusicEvent","name":"Jason Scheff of Chicago, Live in Cebu","startDate":"2027-02-12T20:00:00+08:00","doorTime":"2027-02-12T18:30:00+08:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","image":["arena-roof.jpg"],"performer":{"@type":"Person","name":"Jason Scheff"},"location":{"@type":"StadiumOrArena","name":"Cebu Coliseum","address":{"@type":"PostalAddress","streetAddress":"128 Sanciangko St., Pahina Central","addressLocality":"Cebu City","addressCountry":"PH"}},"offers":{"@type":"AggregateOffer","priceCurrency":"PHP","lowPrice":"1500","highPrice":"9500","availability":"https://schema.org/InStock","url":"https://pinamatts.github.io/techsocials/cebu-coliseum/jason-scheff/"}}
-</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="scheff-live-1400.webp" media="(min-width:701px)" fetchpriority="high">
+<link rel="preload" as="image" href="scheff-live-phone.webp" media="(max-width:700px)" fetchpriority="high">
+<!-- No event structured data on purpose: the event has not been announced. Add MusicEvent markup only once the producer confirms it. -->
 <style>
 :root{
-  --bg:#0a0c1a; --bg-2:#0f1226; --card:#151936; --card-2:#1b2042; --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
-  --text:#f5f5f7; --mute:rgba(235,235,245,.62); --faint:rgba(235,235,245,.38);
-  --navy:#1f2547; --gold:#f2a227; --gold-2:#ffb94a; --warn:#fbbf24;
-  --plat:#ff5c8a; --goldt:#f2a227; --silver:#a78bfa; --lower:#2dd4bf; --upper:#60a5fa; --sold:#2a2f52;
-  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  --r:20px;
+  --bg:#0b0d18; --bg-2:#111427; --card:#171b34; --card-2:#1e2342; --line:rgba(255,255,255,.13); --line-2:rgba(255,255,255,.24);
+  --text:#f7f5ef; --mute:rgba(244,241,232,.78); --faint:rgba(244,241,232,.6);
+  --gold:#f2a227; --gold-2:#ffc160; --ink:#14172e;
+  --plat:#ff7aa0; --goldt:#f2a227; --silver:#b79cff; --lower:#2dd4bf; --upper:#6cb1ff; --sold:#30355c;
+  --disp:"Archivo","Arial Narrow",system-ui,sans-serif; --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --r:16px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;background:var(--bg)}
-body{font-family:var(--font);color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;line-height:1.47;overflow-x:hidden}
-img{display:block;max-width:100%}
+html{scroll-behavior:smooth;background:var(--bg);scroll-padding-top:84px}
+body{font-family:var(--sans);font-size:17px;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;line-height:1.55;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 button{font:inherit;cursor:pointer;color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
-.sample{background:#05060f;color:var(--faint);font-size:12px;text-align:center;padding:7px 16px}
-.sample b{color:var(--mute);font-weight:600}
+:focus-visible{outline:3px solid var(--gold-2);outline-offset:3px;border-radius:6px}
+[tabindex="-1"]:focus{outline:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--gold);color:var(--ink);font-weight:700;padding:10px 16px;border-radius:10px;text-decoration:none}
+.skip:focus{top:12px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+[hidden]{display:none!important}
 
-nav{position:sticky;top:0;z-index:30;background:rgba(10,12,26,.78);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:22px;height:56px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.sample{background:#05060f;color:var(--mute);font-size:14px;text-align:center;padding:9px 16px;border-bottom:1px solid var(--line)}
+.sample b{color:var(--gold-2);font-weight:700}
+
+nav.top{position:sticky;top:0;z-index:30;background:rgba(11,13,24,.94);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:22px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px}
 .brand img{height:30px;width:auto;filter:invert(1)}
-.brand span{font-weight:700;font-size:15px;letter-spacing:-.01em;line-height:1.1}
-.brand small{display:block;font-weight:500;font-size:11px;color:var(--mute)}
-nav .links{display:flex;gap:22px;margin-left:auto;font-size:13px}
-nav .links a{text-decoration:none;color:var(--mute)}
-nav .links a:hover,nav .links a.on{color:var(--text)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:980px;background:var(--gold);color:#14172e;font-size:15px;font-weight:600;padding:12px 24px;text-decoration:none;transition:background .2s,transform .1s;white-space:nowrap}
+.brand span{font-weight:700;font-size:15px;line-height:1.15}
+.brand small{display:block;font-weight:500;font-size:12px;color:var(--mute)}
+.links{display:flex;gap:4px;margin-left:auto}
+.links a{text-decoration:none;color:var(--mute);font-size:15px;font-weight:500;padding:11px 12px;border-radius:10px}
+.links a:hover{color:var(--text);background:rgba(255,255,255,.07)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:0;border-radius:999px;background:var(--gold);color:var(--ink);font-size:16px;font-weight:700;padding:12px 26px;text-decoration:none;transition:background .15s;white-space:nowrap}
 .btn:hover{background:var(--gold-2)}
-.btn:active{transform:scale(.98)}
 .btn:disabled{background:#3a3f63;color:var(--faint);cursor:not-allowed}
-.btn.ghost{background:rgba(255,255,255,.08);color:var(--text);box-shadow:inset 0 0 0 1px var(--line-2)}
-.btn.ghost:hover{background:rgba(255,255,255,.14)}
-.btn.small{font-size:13px;padding:7px 16px}
+.btn.ghost{background:transparent;color:var(--text);box-shadow:inset 0 0 0 2px var(--line-2)}
+.btn.ghost:hover{background:rgba(255,255,255,.09)}
+.btn.small{min-height:44px;font-size:15px;padding:9px 18px}
 .btn.wide{width:100%}
+.btn svg{width:18px;height:18px;flex:none}
 
-.hero{position:relative;min-height:min(88vh,780px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
-.hero .bg{position:absolute;inset:0;background:url(arena-roof.jpg) center 30%/cover no-repeat;filter:grayscale(1) contrast(1.1) brightness(.55);transform:scale(1.04);z-index:-2}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
-  radial-gradient(60% 55% at 72% 18%,rgba(242,162,39,.38),transparent 70%),
-  radial-gradient(50% 50% at 18% 30%,rgba(255,92,138,.22),transparent 70%),
-  linear-gradient(180deg,rgba(10,12,26,.15) 0%,rgba(10,12,26,.55) 45%,rgba(10,12,26,.96) 82%,var(--bg) 100%)}
-.hero .wrap{width:100%;padding-bottom:56px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end}
-.hero .wrap>*{min-width:0}
-.date-chip{display:inline-flex;align-items:stretch;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px var(--line-2);backdrop-filter:blur(10px);margin-bottom:22px}
-.date-chip b{background:var(--gold);color:#14172e;padding:8px 12px;text-align:center;line-height:1;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
-.date-chip b span{display:block;font-size:26px;letter-spacing:-.02em;margin-top:2px}
-.date-chip em{font-style:normal;padding:8px 14px;display:flex;flex-direction:column;justify-content:center;font-size:13px;color:var(--mute);line-height:1.35}
-.date-chip em strong{color:var(--text);font-size:15px}
-.hero h1{font-size:clamp(50px,10.5vw,148px);line-height:.88;letter-spacing:-.045em;font-weight:800;text-transform:uppercase}
-.hero h1 small{display:block;font-size:clamp(20px,2.6vw,30px);letter-spacing:-.01em;font-weight:600;text-transform:none;color:var(--gold);margin-top:16px;line-height:1.1}
-.hero .lede{font-size:clamp(17px,1.7vw,20px);color:rgba(245,245,247,.82);max-width:560px;margin:18px 0 26px;line-height:1.45}
-.hero .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.hero .from{font-size:14px;color:var(--mute);margin-left:4px}
-.hero .from b{color:var(--text)}
-.side{display:grid;gap:12px;justify-items:end}
-.count{display:flex;gap:8px}
-.count div{width:72px;padding:12px 0 10px;border-radius:14px;text-align:center;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px var(--line);backdrop-filter:blur(10px)}
-.count b{display:block;font-size:28px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
-.count span{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
-.heat{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:8px}
-.heat i{width:8px;height:8px;border-radius:50%;background:var(--plat);box-shadow:0 0 0 0 rgba(255,92,138,.7);animation:pulse 1.8s infinite;flex:none}
-@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(255,92,138,0)}100%{box-shadow:0 0 0 0 rgba(255,92,138,0)}}
+/* hero: the performer leads, the words stay clear of his face */
+.hero{position:relative;isolation:isolate;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(46% 70% at 6% -8%,rgba(242,162,39,.24),transparent 70%),radial-gradient(40% 50% at 100% 100%,rgba(242,162,39,.10),transparent 70%)}
+.hero .ph{display:block;position:absolute;inset:0 0 0 auto;width:min(54%,800px);z-index:-1}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 3%;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 36%),linear-gradient(0deg,transparent 0,#000 20%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0,#000 36%),linear-gradient(0deg,transparent 0,#000 20%);mask-composite:intersect}
+.hero .wrap{min-height:min(84vh,780px);display:flex;flex-direction:column;justify-content:flex-end;padding-top:44px;padding-bottom:40px}
+.hero .txt{max-width:min(56%,660px)}
+.status{display:inline-flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:14px;font-weight:600;color:var(--gold-2);border:1.5px solid rgba(242,162,39,.6);border-radius:999px;padding:6px 14px;margin-bottom:18px;background:rgba(11,13,24,.6)}
+.status b{color:var(--text)}
+.hero h1{font-family:var(--disp);font-stretch:68%;font-weight:800;font-size:clamp(72px,min(11.6vw,19.5vh),172px);line-height:.84;letter-spacing:-.012em;text-transform:uppercase}
+.hero h1 span{display:block}
+.bill{font-size:clamp(19px,1.9vw,23px);font-weight:600;line-height:1.3;color:var(--gold-2);margin-top:18px}
+.where{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:8px 34px;margin:22px 0 26px}
+.where dt{font-size:13px;font-weight:600;color:var(--faint)}
+.where dd{font-size:18px;font-weight:600;line-height:1.3}
+.where dd small{display:block;font-size:14px;font-weight:500;color:var(--mute)}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.credit{font-size:12.5px;color:var(--faint);line-height:1.4}
+.hero .credit{position:absolute;right:16px;bottom:12px;max-width:min(46%,420px);text-align:right;text-shadow:0 1px 6px #000}
+.credit a{color:var(--mute)}
 
-.trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg-2)}
-.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
-.trust div{padding:18px 16px;font-size:13px;color:var(--mute);border-left:1px solid var(--line)}
-.trust div:first-child{border-left:0;padding-left:0}
-.trust b{display:block;color:var(--text);font-size:14px;margin-bottom:2px}
+section{padding:92px 0}
+.band2{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.head{max-width:780px;margin-bottom:38px}
+.kick{font-size:15px;font-weight:700;color:var(--gold);margin-bottom:10px}
+h2{font-family:var(--disp);font-stretch:78%;font-weight:800;font-size:clamp(36px,4.8vw,60px);line-height:1;letter-spacing:-.012em}
+.head p{font-size:clamp(17px,1.6vw,20px);color:var(--mute);margin-top:14px}
 
-section{padding:88px 0}
-.head{max-width:760px;margin-bottom:34px}
-.eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
-.head h2{font-size:clamp(32px,4.4vw,52px);line-height:1.04;letter-spacing:-.03em;font-weight:800}
-.head p{font-size:clamp(16px,1.6vw,19px);color:var(--mute);margin-top:12px}
+/* the show: facts first, then what is and is not announced */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
+.facts div{padding:26px 22px 26px 0;border-left:1px solid var(--line);padding-left:22px}
+.facts div:first-child{border-left:0;padding-left:0}
+.facts dt{font-size:14px;font-weight:600;color:var(--faint);margin-bottom:6px}
+.facts dd b{display:block;font-family:var(--disp);font-stretch:80%;font-weight:700;font-size:clamp(22px,2.2vw,28px);line-height:1.12}
+.facts dd span{display:block;font-size:15px;color:var(--mute);margin-top:6px}
+.known{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px}
+.known h3{font-size:18px;font-weight:700;margin-bottom:8px}
+.known p{color:var(--mute);font-size:16.5px}
+.known a{color:var(--gold-2)}
 
+/* listening guide */
+.kinds{display:flex;flex-wrap:wrap;gap:10px 22px;margin:-8px 0 26px;font-size:15px;color:var(--mute)}
+.kind{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700}
+.kind i{width:14px;height:14px;border-radius:50%;flex:none;border:2px solid currentColor}
+.kind.k1{color:var(--gold-2)}.kind.k1 i{background:currentColor}
+.kind.k2{color:#ffd9a0}.kind.k2 i{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.kind.k3{color:#c9d3ff}
+.tracks{list-style:none;border-top:1px solid var(--line-2)}
+.trk{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:6px 26px;align-items:start;padding:26px 0;border-bottom:1px solid var(--line)}
+.trk .n{font-family:var(--disp);font-stretch:70%;font-weight:800;font-size:54px;line-height:.9;color:rgba(242,162,39,.75)}
+.trk h3{font-family:var(--disp);font-stretch:82%;font-weight:700;font-size:clamp(24px,2.5vw,32px);line-height:1.1}
+.trk .cr{font-size:15.5px;color:var(--mute);margin:5px 0 8px}
+.trk .ctx{font-size:16.5px;color:var(--mute);margin-top:8px;max-width:56ch}
+.trk .act{display:grid;gap:8px;justify-items:start;min-width:200px}
+.trk .act a{font-size:15px;color:var(--gold-2);padding:8px 2px;min-height:40px;display:inline-flex;align-items:center}
+.trk .act small{font-size:13px;color:var(--faint);max-width:22ch;line-height:1.35}
+.slot{grid-column:2/-1;margin-top:10px}
+.frame{position:relative;aspect-ratio:16/9;background:#000;border-radius:var(--r);overflow:hidden}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.slot p{font-size:14px;color:var(--faint);margin-top:8px}
+.setnote{margin-top:22px;font-size:15.5px;color:var(--mute)}
+
+/* artist story and the one live video */
+.artist{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:56px;align-items:start}
+.artist figure img{width:100%;border-radius:var(--r)}
+.artist figcaption{margin-top:8px}
+.bio{font-size:clamp(18px,1.55vw,20px);line-height:1.6;color:rgba(247,245,239,.92);margin-top:18px}
+.career{list-style:none;display:grid;gap:0;margin:28px 0 24px;border-top:1px solid var(--line-2)}
+.career li{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.career b{font-family:var(--disp);font-stretch:76%;font-weight:800;font-size:28px;line-height:1;color:var(--gold-2)}
+.career span{font-size:16px;color:var(--mute)}
+.offl{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;font-size:15px}
+.offl b{font-weight:600;color:var(--faint);margin-right:4px}
+.offl a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;text-decoration:none;font-weight:600;box-shadow:inset 0 0 0 1.5px var(--line-2)}
+.offl a:hover{background:rgba(255,255,255,.08)}
+.lineup{font-size:15.5px;color:var(--mute);margin-top:18px}
+.watch{margin-top:64px}
+.watch h3{font-family:var(--disp);font-stretch:80%;font-weight:700;font-size:clamp(26px,2.8vw,36px);line-height:1.1;margin-bottom:18px}
+.vplay{position:absolute;inset:0;width:100%;height:100%;border:0;background:#05060f;padding:0;display:block}
+.vplay img{width:100%;height:100%;object-fit:cover}
+.vplay .pb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:92px;height:92px;border-radius:50%;background:var(--gold);display:grid;place-items:center;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.vplay .pb svg{width:38px;height:38px;margin-left:5px;fill:var(--ink)}
+.vplay .pl{position:absolute;left:18px;bottom:16px;background:rgba(5,6,15,.86);color:var(--text);font-size:15px;font-weight:600;padding:8px 14px;border-radius:999px}
+.vplay:hover .pb{background:var(--gold-2)}
+.watch figcaption{font-size:15.5px;color:var(--mute);margin-top:12px;max-width:74ch}
+.watch figcaption a{color:var(--gold-2)}
+
+/* tickets: categories at a glance, then the preview selector */
+.tiers{width:100%;border-collapse:collapse;font-size:16.5px}
+.tiers th{font-size:14px;font-weight:600;color:var(--faint);text-align:left;padding:0 16px 12px 0;border-bottom:1px solid var(--line-2)}
+.tiers td{padding:16px 16px 16px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+.tiers td:first-child{font-weight:700;font-size:18px;white-space:nowrap}
+.tiers td:first-child i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:10px;vertical-align:-1px}
+.tiers .pr{font-family:var(--disp);font-stretch:82%;font-weight:700;font-size:24px;white-space:nowrap}
+.tiers .pr small{display:block;font-family:var(--sans);font-size:12.5px;font-weight:600;color:var(--faint)}
+.tiers td:last-child{padding-right:0;text-align:right}
+.tnote{font-size:15.5px;color:var(--mute);margin-top:18px;max-width:80ch}
+.sel{margin-top:76px}
+.sel h3.big{font-family:var(--disp);font-stretch:80%;font-weight:800;font-size:clamp(28px,3.2vw,40px);line-height:1.05}
+.sel>p{color:var(--mute);margin-top:10px;max-width:74ch}
+.demo{display:flex;gap:12px;align-items:flex-start;margin:22px 0 18px;padding:14px 18px;border-radius:var(--r);border:1.5px dashed rgba(242,162,39,.7);background:rgba(242,162,39,.08);font-size:15.5px;color:var(--text)}
+.demo b{color:var(--gold-2)}
+.steps{list-style:none;display:flex;flex-wrap:wrap;gap:8px 8px;margin:0 0 18px;font-size:15px;font-weight:600;color:var(--faint)}
+.steps li{display:flex;align-items:center;gap:8px;padding:7px 14px 7px 8px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.steps li b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--card-2);font-size:14px}
+.steps li.done{color:var(--mute)}
+.steps li[aria-current]{color:var(--text);box-shadow:inset 0 0 0 2px var(--gold)}
+.steps li[aria-current] b{background:var(--gold);color:var(--ink)}
 .picker{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:20px;align-items:start}
 .panel{background:var(--card);border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--line)}
-.filters{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid var(--line)}
-.qty{display:inline-flex;align-items:center;background:var(--bg-2);border-radius:980px;box-shadow:inset 0 0 0 1px var(--line)}
-.qty button{width:36px;height:36px;border:0;background:none;font-size:18px;border-radius:50%}
-.qty button:hover{background:rgba(255,255,255,.08)}
-.qty b{min-width:86px;text-align:center;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
-.chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{border:0;background:var(--bg-2);box-shadow:inset 0 0 0 1px var(--line);border-radius:980px;padding:8px 13px;font-size:13px;color:var(--mute)}
-.chip[aria-pressed=true]{background:var(--text);color:#14172e;box-shadow:none;font-weight:600}
+.filters{display:flex;gap:12px 16px;align-items:center;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid var(--line)}
+.filters label,.filters .lab2{font-size:14px;font-weight:600;color:var(--mute)}
+.qty{display:inline-flex;align-items:center;background:var(--bg-2);border-radius:999px;box-shadow:inset 0 0 0 1px var(--line-2)}
+.qty button{width:46px;height:46px;border:0;background:none;font-size:24px;line-height:1;border-radius:50%}
+.qty button:hover{background:rgba(255,255,255,.1)}
+.qty b{min-width:92px;text-align:center;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:0;background:var(--bg-2);box-shadow:inset 0 0 0 1px var(--line-2);border-radius:999px;padding:10px 15px;min-height:44px;font-size:15px;font-weight:600;color:var(--mute)}
+.chip[aria-pressed=true]{background:var(--text);color:var(--ink);box-shadow:none}
 .mapbox{position:relative;padding:8px 10px 6px}
 .mapbox svg{width:100%;height:auto;display:block;touch-action:manipulation;user-select:none}
 .sec circle{fill:var(--c);transition:opacity .2s}
-.sec circle.gone{fill:#3a3f63}
-.sec circle.held{fill:none;stroke:#8a8fb0;stroke-width:.9}
+.sec circle.gone{fill:#474d7c}
+.sec circle.held{fill:none;stroke:#9ba0c2;stroke-width:.9}
 .sec.dim circle{opacity:.16}
-.sec.out circle{opacity:.28}
+.sec.out circle{opacity:.3}
 .sec.hot circle:not(.gone):not(.held),.sec.sel circle:not(.gone):not(.held){fill:#fff}
 .sec.sel circle{opacity:1}
-.lab{font-size:15px;font-weight:700;fill:#0a0c1a;pointer-events:none;text-anchor:middle;dominant-baseline:central;letter-spacing:.02em}
-.lab.lt{fill:rgba(255,255,255,.9)}
+.lab{font-size:15px;font-weight:700;fill:#0b0d18;pointer-events:none;text-anchor:middle;dominant-baseline:central;letter-spacing:.02em}
+.lab.lt{fill:rgba(255,255,255,.92)}
 .lab.sm{font-size:12px;letter-spacing:.08em}
 .lab.num{font-size:15px;fill:#fff;paint-order:stroke;stroke:#10132a;stroke-width:4px;stroke-linejoin:round}
-.tip{position:absolute;pointer-events:none;background:#fff;color:#14172e;border-radius:12px;padding:9px 12px;font-size:13px;line-height:1.35;box-shadow:0 12px 30px rgba(0,0,0,.45);transform:translate(-50%,calc(-100% - 14px));opacity:0;transition:opacity .12s;white-space:nowrap;z-index:5}
+.tip{position:absolute;pointer-events:none;background:#fff;color:var(--ink);border-radius:12px;padding:9px 12px;font-size:14px;line-height:1.35;box-shadow:0 12px 30px rgba(0,0,0,.45);transform:translate(-50%,calc(-100% - 14px));opacity:0;transition:opacity .12s;white-space:nowrap;z-index:5}
 .tip.on{opacity:1}
-.tip b{display:block;font-size:14px}
-.tip em{font-style:normal;color:#5b6080}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;padding:4px 16px 16px;font-size:12px;color:var(--mute)}
-.legend span{display:inline-flex;align-items:center;gap:6px}
-.legend i{width:10px;height:10px;border-radius:3px}
+.tip b{display:block;font-size:15px}
+.tip em{font-style:normal;color:#4d5273}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;padding:6px 16px 16px;font-size:14px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:12px;height:12px;border-radius:3px;flex:none}
+.legend i.dot{border-radius:50%}
 .legend b{color:var(--text);font-weight:600}
+.maphelp{padding:0 16px 16px;font-size:14px;color:var(--faint)}
 
-.right{position:sticky;top:72px;display:flex;flex-direction:column;height:min(680px,calc(100vh - 92px));overflow:hidden}
-.rhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
-.rhead h3{font-size:16px;letter-spacing:-.01em}
-.sort{display:inline-flex;background:var(--bg-2);border-radius:980px;padding:3px;box-shadow:inset 0 0 0 1px var(--line)}
-.sort button{border:0;background:none;border-radius:980px;padding:6px 12px;font-size:12px;color:var(--mute)}
-.sort button[aria-pressed=true]{background:var(--card-2);color:var(--text);font-weight:600}
+.right{position:sticky;top:76px;display:flex;flex-direction:column;height:min(740px,calc(100vh - 92px));overflow:hidden}
+.rhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid var(--line)}
+.rhead h4{font-size:17px}
+.seg{display:inline-flex;background:var(--bg-2);border-radius:999px;padding:3px;box-shadow:inset 0 0 0 1px var(--line-2)}
+.seg button{border:0;background:none;border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px;font-weight:600;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--text);color:var(--ink)}
 .list{overflow:auto;flex:1;overscroll-behavior:contain}
-.item{display:grid;grid-template-columns:4px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:14px 16px;border-bottom:1px solid var(--line)}
-.item:hover,.item.hot{background:rgba(255,255,255,.05)}
+.item{display:grid;grid-template-columns:6px 1fr auto;gap:14px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:14px 16px;min-height:64px;border-bottom:1px solid var(--line)}
+.item:hover,.item.hot{background:rgba(255,255,255,.06)}
 .item i{align-self:stretch;border-radius:4px}
-.item b{display:block;font-size:15px;letter-spacing:-.01em}
-.item small{font-size:12px;color:var(--mute)}
+.item b{display:block;font-size:16.5px}
+.item small{font-size:14px;color:var(--mute)}
 .item .p{text-align:right}
-.item .p b{font-size:16px}
-.item .left{color:var(--warn)}
-.badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:6px;background:rgba(242,162,39,.16);color:var(--gold);margin-left:6px;vertical-align:2px}
-.empty{padding:30px 16px;color:var(--mute);font-size:14px;text-align:center}
+.item .p b{font-size:17px}
+.empty{padding:30px 16px;color:var(--mute);font-size:16px;text-align:center}
 
-.listview,.seatview{display:flex;flex-direction:column;flex:1;min-height:0}
-.seatview{display:none}
-.right.seating .seatview{display:flex}
-.right.seating .listview{display:none}
-.back{border:0;background:var(--bg-2);box-shadow:inset 0 0 0 1px var(--line);width:34px;height:34px;border-radius:50%;font-size:16px;flex:none}
-.svhead{display:flex;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
-.svhead div{flex:1;min-width:0}
-.svhead b{display:block;font-size:16px}
-.svhead small{color:var(--mute);font-size:12px}
-.svhead .pr{font-size:18px;font-weight:700}
-.seatscroll{overflow:auto;padding:16px 14px 6px;flex:1;min-height:0}
-.toward{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);text-align:center;margin-bottom:12px}
-.toward::before{content:"";display:block;height:6px;border-radius:6px;background:linear-gradient(90deg,transparent,rgba(242,162,39,.7),transparent);margin:0 12% 8px}
-.seatscroll{overflow:auto}
+.listview,.seatview,.sumview,.doneview{display:flex;flex-direction:column;flex:1;min-height:0}
+.seatview,.sumview,.doneview{display:none}
+.right.seating .seatview,.right.summary .sumview,.right.done .doneview{display:flex}
+.right.seating .listview,.right.summary .listview,.right.done .listview{display:none}
+.back{border:0;background:var(--bg-2);box-shadow:inset 0 0 0 1px var(--line-2);min-height:44px;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600;flex:none}
+.svhead{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line)}
+.svhead div{flex:1;min-width:120px}
+.svhead b{display:block;font-size:17px;line-height:1.2}
+.svhead small{color:var(--mute);font-size:14px}
+.svhead .pr{font-size:19px;font-weight:700}
+.svtools{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line)}
+.zoom{display:inline-flex;gap:6px}
+.zoom button{width:44px;height:44px;border-radius:50%;border:0;background:var(--bg-2);box-shadow:inset 0 0 0 1px var(--line-2);font-size:22px;line-height:1}
+.zoom button:disabled{opacity:.4;cursor:not-allowed}
+.seatscroll{overflow:auto;padding:16px 14px 6px;flex:1;min-height:150px}
+.toward{position:sticky;left:0;font-size:13px;font-weight:600;color:var(--mute);text-align:center;margin-bottom:12px}
+.toward::before{content:"";display:block;height:6px;border-radius:6px;background:linear-gradient(90deg,transparent,rgba(242,162,39,.8),transparent);margin:0 12% 8px}
 .seats{width:max-content;min-width:100%;display:flex;justify-content:center;margin:0 auto}
 .seats svg{display:block}
-.seats .rl{font-size:11px;fill:var(--faint);font-weight:600;text-anchor:middle;dominant-baseline:central}
+.seats .rl{font-size:12px;fill:var(--mute);font-weight:700;text-anchor:middle;dominant-baseline:central}
 .st{cursor:pointer;outline:none}
-.st rect{fill:transparent;stroke:var(--c);stroke-width:1.5;transition:fill .1s}
-.st text{font-size:8.5px;font-weight:600;fill:var(--mute);text-anchor:middle;dominant-baseline:central;pointer-events:none}
-.st:hover rect,.st:focus-visible rect{fill:color-mix(in srgb,var(--c) 35%,transparent)}
-.st.on rect{fill:var(--c);stroke:#fff;stroke-width:2}
-.st.on text{fill:#0a0c1a}
-.st.gone{cursor:not-allowed}.st.gone rect{fill:var(--sold);stroke:none}.st.gone text{fill:rgba(255,255,255,.18)}
-.st.held{cursor:not-allowed}.st.held rect{fill:none;stroke:rgba(255,255,255,.22);stroke-dasharray:2 2}.st.held text{fill:rgba(255,255,255,.22)}
-.skey{display:flex;gap:14px;justify-content:center;font-size:11px;color:var(--mute);padding:12px 0 4px}
-.skey i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.st rect{fill:transparent;stroke:var(--c);stroke-width:1.5}
+.st text{font-size:9px;font-weight:600;fill:var(--text);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.st:hover rect{fill:color-mix(in srgb,var(--c) 35%,transparent)}
+.st:focus-visible rect{stroke:#fff;stroke-width:3.5;fill:color-mix(in srgb,var(--c) 35%,transparent)}
+.st.on rect{fill:var(--c);stroke:#fff;stroke-width:2.6}
+.st.on text{fill:#0b0d18;font-weight:800}
+.st.on:focus-visible rect{stroke-width:4.5}
+.st.gone{cursor:not-allowed}.st.gone rect{fill:var(--sold);stroke:none}.st.gone line{stroke:rgba(255,255,255,.5);stroke-width:1.4;stroke-linecap:round}
+.st.held{cursor:not-allowed}.st.held rect{fill:none;stroke:rgba(255,255,255,.45);stroke-dasharray:2.5 2.5}
+.seatlist{overflow:auto;flex:1;min-height:150px;padding:10px 16px}
+.lrow{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
+.lrow>b{font-size:15px;padding-top:11px}
+.lrow div{display:flex;flex-wrap:wrap;gap:6px}
+.ls{min-width:46px;height:44px;padding:0 8px;border-radius:10px;border:2px solid var(--c);background:none;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.ls.on{background:var(--c);color:#0b0d18;border-color:#fff}
+.ls.gone{border-color:transparent;background:var(--sold);color:var(--faint);text-decoration:line-through;cursor:not-allowed}
+.ls.held{border-style:dashed;border-color:rgba(255,255,255,.45);color:var(--faint);cursor:not-allowed}
+.skey{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:13.5px;color:var(--mute);padding:10px 12px;border-top:1px solid var(--line)}
+.skey span{display:inline-flex;align-items:center;gap:6px}
+.skey svg{width:18px;height:18px;flex:none}
 .cart{border-top:1px solid var(--line);padding:14px 16px 16px;background:var(--bg-2);border-radius:0 0 var(--r) var(--r)}
-.cart .sum{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:4px;font-size:14px;color:var(--mute)}
-.cart .sum b{font-size:22px;letter-spacing:-.02em;color:var(--text)}
-.cart .what{font-size:13px;color:var(--mute);margin-bottom:12px;min-height:19px}
-.cart .what.warn{color:var(--warn)}
-.cart .fine{font-size:11px;color:var(--faint);text-align:center;margin-top:8px}
+.cart .sum{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:4px;font-size:15px;color:var(--mute)}
+.cart .sum b{font-size:23px;color:var(--text)}
+.cart .what{font-size:15px;color:var(--text);margin-bottom:12px;min-height:23px}
+.cart .what.warn{color:var(--gold-2)}
+.cbtns{display:grid;grid-template-columns:auto 1fr;gap:10px}
+.fine{font-size:13.5px;color:var(--faint);margin-top:10px;line-height:1.45}
+.sumbody{overflow:auto;flex:1;padding:18px 16px 20px}
+.osum{display:grid;gap:0;font-size:16px}
+.osum div{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid var(--line)}
+.osum dt{color:var(--mute);flex:none}
+.osum dd{text-align:right;font-weight:600}
+.osum .tot dt,.osum .tot dd{font-size:19px;font-weight:700;color:var(--text)}
+.sumbody .cbtns{margin-top:18px}
+.sumbody h4{font-family:var(--disp);font-stretch:82%;font-size:28px;line-height:1.1;margin-bottom:8px}
+.sumbody p{color:var(--mute);font-size:16px;margin-bottom:12px}
+.sumbody a{color:var(--gold-2)}
+.stub{border:1.5px dashed var(--line-2);border-radius:14px;padding:14px 16px;margin-bottom:10px;display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center}
+.stub small{grid-column:1/-1;font-size:12.5px;font-weight:700;color:var(--gold-2)}
+.stub b{font-size:17px}
+.stub span{font-size:15px;color:var(--mute)}
+.stub em{font-style:normal;font-family:var(--disp);font-stretch:80%;font-weight:800;font-size:26px;grid-row:2/4;grid-column:2}
 
-.know{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.know div{background:var(--card);border-radius:var(--r);padding:22px;box-shadow:inset 0 0 0 1px var(--line)}
-.know small{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:8px}
-.know b{display:block;font-size:20px;letter-spacing:-.01em;margin-bottom:4px}
-.know p{font-size:14px;color:var(--mute)}
+/* plan your visit */
+.plan{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.plan h3{font-family:var(--disp);font-stretch:82%;font-weight:700;font-size:28px;line-height:1.1;margin-bottom:14px}
+.rows{border-top:1px solid var(--line-2)}
+.rows div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
+.rows dt{font-weight:600}
+.rows dd{color:var(--mute)}
+.rows dd.tba{color:var(--gold-2);font-weight:600}
+.rows dd small{display:block;font-size:14px;font-weight:400;color:var(--faint)}
+.plan p.note{font-size:15.5px;color:var(--mute);margin-top:14px}
+.access{margin-top:56px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center;padding:28px 30px;border-radius:var(--r);background:var(--card);box-shadow:inset 0 0 0 1px var(--line-2)}
+.access h3{font-family:var(--disp);font-stretch:82%;font-weight:700;font-size:28px;line-height:1.1;margin-bottom:8px}
+.access p{color:var(--mute);max-width:66ch}
+.access .cta{flex-direction:column;align-items:stretch}
+.venue{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center;margin-top:64px}
+.venue img{border-radius:var(--r);width:100%;aspect-ratio:16/10;object-fit:cover}
+.venue h3{font-family:var(--disp);font-stretch:82%;font-weight:700;font-size:32px;line-height:1.08;margin-bottom:10px}
+.venue p{color:var(--mute);margin-bottom:18px}
 
-.band2{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.artist{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-.artist>*{min-width:0}
-.quote{font-size:clamp(26px,3.2vw,40px);line-height:1.15;letter-spacing:-.025em;font-weight:700}
-.quote em{font-style:normal;color:var(--gold)}
-.artist p.body{color:var(--mute);font-size:17px;margin-top:16px}
-.facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-radius:var(--r);overflow:hidden}
-.facts div{background:var(--card);padding:22px}
-.facts b{display:block;font-size:30px;letter-spacing:-.03em}
-.facts span{font-size:13px;color:var(--mute)}
-
-.visit{display:grid;grid-template-columns:1.1fr 1fr;gap:20px}
-.visit>*{min-width:0}
-.visit img{border-radius:var(--r);width:100%;height:100%;object-fit:cover;min-height:300px}
-.visit dl{background:var(--card);border-radius:var(--r);padding:26px;display:grid;gap:18px;box-shadow:inset 0 0 0 1px var(--line)}
-.visit dt{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:600}
-.visit dd{font-size:16px;margin-top:2px}
-.visit a.more{color:var(--gold);text-decoration:none;font-weight:600}
-
-.faq{max-width:820px}
-details{border-bottom:1px solid var(--line);padding:18px 0}
-summary{font-size:17px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq{max-width:860px}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line-2)}
+summary{font-size:19px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;min-height:56px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--faint);font-weight:400;font-size:22px;line-height:1}
+summary::after{content:"+";color:var(--gold-2);font-weight:500;font-size:28px;line-height:1;flex:none}
 details[open] summary::after{content:"–"}
-details p{color:var(--mute);font-size:16px;margin-top:10px}
+details p{color:var(--mute);font-size:17px;padding:0 0 22px;max-width:70ch}
 
-footer{border-top:1px solid var(--line);font-size:12px;color:var(--faint);padding:30px 0 100px}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.final{text-align:left}
+.final .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start}
+.final h2{font-size:clamp(44px,6.4vw,88px);text-transform:uppercase;font-stretch:68%;line-height:.9}
+.final p{color:var(--mute);margin:16px 0 26px;max-width:46ch}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--faint);padding:30px 0 44px}
+footer .wrap{display:flex;justify-content:space-between;gap:14px 30px;flex-wrap:wrap}
 footer a{color:var(--mute)}
+footer p{max-width:70ch}
 
-.buybar{position:fixed;left:0;right:0;bottom:0;z-index:25;background:rgba(10,12,26,.9);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s;padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
-.buybar.on{transform:none}
-.buybar .wrap{display:flex;align-items:center;gap:14px}
-.buybar div{flex:1;min-width:0;font-size:13px;color:var(--mute);line-height:1.3}
-.buybar b{display:block;color:var(--text);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-.sheet{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(3,4,12,.72);backdrop-filter:blur(6px)}
-.sheet.on{display:flex}
-.box{background:#fff;color:#1d1d1f;border-radius:24px;width:min(480px,100%);max-height:calc(100vh - 40px);overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.5)}
-.box .top{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid #eee;position:sticky;top:0;background:#fff;z-index:1}
-.box .top h3{font-size:18px}
-.x{border:0;background:#f2f2f5;width:32px;height:32px;border-radius:50%;font-size:16px;color:#333}
-.timer{display:flex;align-items:center;gap:8px;margin:16px 22px 0;padding:10px 14px;border-radius:12px;background:#fff6e6;color:#8a5200;font-size:13px}
-.timer b{font-variant-numeric:tabular-nums;font-size:15px}
-.timer.low{background:#fdecec;color:#b42318}
-.osum{margin:14px 22px 0;border-radius:14px;background:#f5f5f7;padding:14px 16px;font-size:14px}
-.osum .r{display:flex;justify-content:space-between;gap:14px;padding:3px 0}
-.osum .r span:first-child{color:#6e6e73;flex:none}
-.osum .r span:last-child{text-align:right}
-.osum .t{border-top:1px solid #e3e3e8;margin-top:8px;padding-top:8px;font-weight:700;font-size:16px}
-.osum .t span:first-child{color:#1d1d1f}
-.form{padding:6px 22px 22px}
-.form label{display:block;font-size:13px;font-weight:600;color:#333;margin:14px 0 6px}
-.form input{width:100%;font:inherit;font-size:16px;border:1px solid #d2d2d7;border-radius:12px;padding:11px 13px;color:#1d1d1f;background:#fff}
-.form input:focus{outline:2px solid var(--navy);outline-offset:1px;border-color:transparent}
-.pay{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.pay button{border:1px solid #d2d2d7;background:#fff;border-radius:12px;padding:12px 6px;font-size:14px;font-weight:600;color:#1d1d1f}
-.pay button[aria-pressed=true]{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy);background:#f3f4fa}
-.form .btn{margin-top:14px}
-.form .fine{font-size:12px;color:#6e6e73;text-align:center;margin-top:10px}
-.err{color:#b42318;font-size:13px;margin-top:8px;min-height:18px}
-
-.wallet{display:none;padding:22px}
-.wallet.on{display:block}
-.wallet h4{font-size:26px;letter-spacing:-.02em}
-.wallet .sub{color:#6e6e73;font-size:14px;margin:4px 0 16px}
-.tix{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
-.tk{flex:0 0 100%;scroll-snap-align:center;border-radius:20px;overflow:hidden;background:#0a0c1a;color:#fff}
-.tk .tt{padding:18px 18px 14px;background:radial-gradient(80% 120% at 85% 0%,rgba(242,162,39,.45),transparent 60%),#14183a}
-.tk .tt small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6)}
-.tk .tt b{display:block;font-size:22px;letter-spacing:-.02em;margin-top:2px}
-.tk .tt span{font-size:13px;color:rgba(255,255,255,.75)}
-.tk .grid3{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;border-top:1px dashed rgba(255,255,255,.2);border-bottom:1px dashed rgba(255,255,255,.2)}
-.tk .grid3 div{padding:12px 4px}
-.tk .grid3 small{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5)}
-.tk .grid3 b{font-size:22px}
-.tk .qrw{padding:18px;display:grid;justify-items:center;gap:10px}
-.tk .qr{background:#fff;padding:12px;border-radius:14px;width:190px;height:190px}
-.tk .qr svg{width:100%;height:100%;display:block}
-.tk .live{font-size:12px;color:rgba(255,255,255,.7);display:flex;align-items:center;gap:8px}
-.tk .live i{width:28px;height:4px;border-radius:4px;background:rgba(255,255,255,.15);overflow:hidden;position:relative}
-.tk .live i::after{content:"";position:absolute;inset:0;background:var(--gold);transform-origin:left;animation:roll 20s linear infinite}
-@keyframes roll{from{transform:scaleX(1)}to{transform:scaleX(0)}}
-.tk .ref{font-size:12px;color:rgba(255,255,255,.55);letter-spacing:.06em}
-.wallet .row{display:flex;gap:10px;margin-top:14px}
-.wallet .row .btn{flex:1}
-.wallet .btn.ghost{background:#f2f2f5;color:#1d1d1f;box-shadow:none}
-
+@media (max-width:1060px){
+  .links a{padding:11px 8px;font-size:14.5px}
+  .brand small{display:none}
+}
 @media (max-width:980px){
   .picker{grid-template-columns:1fr}
   .right{position:relative;top:0;height:auto}
-  .list{max-height:430px}
-  .hero .wrap{grid-template-columns:1fr;gap:26px}
-  .side{justify-items:start}
+  .list{max-height:460px}
+  .seatscroll,.seatlist{max-height:440px}
+  .facts{grid-template-columns:1fr 1fr}
+  .facts div:nth-child(3){border-left:0;padding-left:0}
+  .facts div:nth-child(n+3){border-top:1px solid var(--line)}
+  .artist{grid-template-columns:1fr;gap:34px}
+  .artist figure{max-width:520px}
+  .plan,.final .wrap{grid-template-columns:1fr;gap:44px}
+  .venue{grid-template-columns:1fr;gap:26px}
+  .where{grid-template-columns:1fr;gap:12px}
+  .where div{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:baseline}
 }
 @media (max-width:860px){
-  nav .links{display:none}
-  nav .btn{margin-left:auto}
-  .trust .wrap{grid-template-columns:1fr 1fr}
-  .trust div:nth-child(3){border-left:0;padding-left:0}
-  .trust div:nth-child(n+3){border-top:1px solid var(--line)}
-  .know{grid-template-columns:1fr}
-  .artist,.visit{grid-template-columns:1fr}
-  .artist{gap:28px}
-  section{padding:64px 0}
+  nav.top .wrap{flex-wrap:wrap;gap:0 12px}
+  nav.top .btn{margin-left:auto}
+  .links{order:3;width:100%;margin:0 -8px;justify-content:space-between;border-top:1px solid var(--line)}
+  .links a{padding:11px 8px;min-height:44px}
+  html{scroll-padding-top:120px}
+  section{padding:68px 0}
+  .known{grid-template-columns:1fr;gap:26px}
+  .trk{grid-template-columns:52px minmax(0,1fr)}
+  .trk .n{font-size:40px}
+  .trk .act{grid-column:2;margin-top:8px}
+  .trk .act small{max-width:none}
+  .slot{grid-column:1/-1}
+  .access{grid-template-columns:1fr}
+  .tiers thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .tiers,.tiers tbody,.tiers tr,.tiers td{display:block}
+  .tiers tr{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .tiers tr:first-child{border-top:1px solid var(--line-2)}
+  .tiers td{padding:0;border:0}
+  .tiers td:nth-child(2),.tiers td:nth-child(3){grid-column:1;font-size:15.5px;color:var(--mute)}
+  .tiers td:nth-child(4){grid-column:2;grid-row:1/3;text-align:right}
+  .tiers td:last-child{grid-column:1/-1;text-align:left;margin-top:10px}
+}
+@media (max-width:700px){
+  .sample{font-size:13px;padding:8px 12px}
+  .sample span{display:none}
+  .hero .ph{display:block;position:relative;inset:auto;width:100%;aspect-ratio:1/1.04}
+  .hero .ph img{object-position:50% 0;-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 34%);mask-image:linear-gradient(0deg,transparent 0,#000 34%)}
+  .hero .wrap{min-height:0;padding-top:0;padding-bottom:34px;margin-top:-104px;position:relative}
+  .hero .txt{max-width:none}
+  .hero h1{font-size:clamp(72px,24vw,120px)}
+  .status{font-size:13px;margin-bottom:14px}
+  .hero .credit{position:static;max-width:none;text-align:left;margin-top:22px;text-shadow:none}
+  .cta .btn{flex:1 1 100%}
 }
 @media (max-width:520px){
-  .wrap{padding:0 16px}
-  .brand small{display:none}
-  .count div{width:62px}
-  .count b{font-size:24px}
+  .wrap{padding:0 18px}
+  .facts{grid-template-columns:1fr}
+  .facts div{border-left:0;padding-left:0;border-top:1px solid var(--line)}
+  .facts div:first-child{border-top:0}
   .filters{padding:12px}
-  .qty b{min-width:74px}
   .mapbox{padding:4px 2px}
   .lab{font-size:20px}
   .lab.sm{font-size:16px}
   .lab.num{font-size:26px;stroke-width:6px}
-  .trust div{padding:14px 10px 14px 0}
-  .trust div:nth-child(even){padding-left:10px}
-  .hero .from{width:100%;margin:0}
+  .career li{grid-template-columns:1fr;gap:4px}
+  .rows div{grid-template-columns:1fr;gap:2px}
+  .cbtns{grid-template-columns:1fr}
+  .access{padding:22px 20px}
+  .vplay .pb{width:72px;height:72px}
+  .vplay .pb svg{width:30px;height:30px}
+  .links a{font-size:14px;padding:11px 4px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="sample"><b>Sample ticket page</b> by TechSocials for Cebu Coliseum. Prices, times and policies are samples until the producer confirms them. No payment is taken.</div>
+<a class="skip" href="#main">Skip to the page</a>
+<div class="sample"><b>Sample page.</b> Nothing here is on sale. <span>This concert has not been announced, and the prices, times and seat availability shown are placeholders.</span></div>
 
-<nav>
+<nav class="top" aria-label="Page">
   <div class="wrap">
-    <a class="brand" href="../" aria-label="Cebu Coliseum home">
-      <img src="../img/ccc-mark.png" alt="">
-      <span>Cebu Coliseum<small>Cebu Coliseum Complex, Inc.</small></span>
+    <a class="brand" href="../" aria-label="Back to the Cebu Coliseum home page">
+      <img src="../img/ccc-mark.png" alt="" width="60" height="60">
+      <span>Cebu Coliseum<small>Back to the venue</small></span>
     </a>
     <div class="links">
-      <a href="../#whats-on" class="on">What's on</a>
-      <a href="../#setups">Events</a>
-      <a href="../#venue">The venue</a>
-      <a href="../#visit">Visit</a>
+      <a href="#show">The show</a>
+      <a href="#music">Music</a>
+      <a href="#tickets">Tickets</a>
+      <a href="#visit">Plan your visit</a>
     </div>
-    <a class="btn small" href="#tickets">Buy tickets</a>
+    <a class="btn small" href="#tickets">View tickets</a>
   </div>
 </nav>
 
+<main id="main">
 <header class="hero" id="top">
-  <div class="bg" aria-hidden="true"></div>
+  <picture class="ph">
+    <source media="(max-width:700px)" srcset="scheff-live-phone.webp" width="900" height="1125">
+    <img src="scheff-live-1400.webp" srcset="scheff-live-760.webp 760w, scheff-live-1400.webp 1400w" sizes="(max-width:700px) 100vw, 54vw" width="1400" height="2108" alt="Jason Scheff on stage playing a red bass guitar, wearing a headset microphone" fetchpriority="high">
+  </picture>
   <div class="wrap">
-    <div>
-      <div class="date-chip"><b>Feb<span>12</span></b><em><strong>Friday · 8:00 PM</strong>Cebu Coliseum, Sanciangko St.</em></div>
-      <h1>Jason Scheff<small>of Chicago · Live in Cebu</small></h1>
-      <p class="lede">For 31 years he was the voice of Chicago. On Valentine's weekend he sings the love songs a generation slow-danced to, one night only, in Cebu's own arena.</p>
+    <div class="txt">
+      <p class="status"><b>Sample page</b> Event not yet announced</p>
+      <h1><span>Jason</span><span>Scheff</span></h1>
+      <p class="bill">Former lead vocalist and bassist of Chicago, 1985 to 2016</p>
+      <dl class="where">
+        <div><dt>Date</dt><dd>Friday, 12 February 2027<small>Proposed, not yet confirmed</small></dd></div>
+        <div><dt>Venue</dt><dd>Cebu Coliseum<small>Sanciangko St., Cebu City</small></dd></div>
+        <div><dt>Show time</dt><dd>To be announced<small>Philippine Time</small></dd></div>
+      </dl>
       <div class="cta">
-        <a class="btn" href="#tickets">Get tickets</a>
-        <a class="btn ghost" id="cal1" href="#" download="jason-scheff-cebu.ics">Add to calendar</a>
-        <span class="from">from <b>₱1,500</b> · no booking fee</span>
+        <a class="btn" href="#tickets">View tickets</a>
+        <a class="btn ghost" href="#watch" id="heroWatch"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.1v13.8L19 12z"/></svg>Watch a performance</a>
       </div>
     </div>
-    <div class="side">
-      <div class="count" aria-label="Time until the show">
-        <div><b id="cd-d">--</b><span>Days</span></div>
-        <div><b id="cd-h">--</b><span>Hrs</span></div>
-        <div><b id="cd-m">--</b><span>Min</span></div>
-        <div><b id="cd-s">--</b><span>Sec</span></div>
-      </div>
-      <div class="heat"><i></i><span id="heat">Floor seats are selling fast</span></div>
-    </div>
+    <p class="credit">Photo: Jason Scheff in concert, by <a href="https://commons.wikimedia.org/wiki/File:Jason_Scheff.jpg" target="_blank" rel="noopener">Craigcarreno</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, via Wikimedia Commons. Cropped. An earlier concert, not this event.</p>
   </div>
 </header>
 
-<div class="trust">
-  <div class="wrap">
-    <div><b>Every seat reserved</b>Pick the exact chair you'll sit in.</div>
-    <div><b>No booking fee</b>The price you see is what you pay.</div>
-    <div><b>GCash, Maya or card</b>Paid straight to Cebu Coliseum.</div>
-    <div><b>Ticket on your phone</b>A live QR code. Nothing to print.</div>
-  </div>
-</div>
-
-<section id="tickets">
+<section id="show">
   <div class="wrap">
     <div class="head">
-      <div class="eyebrow">Tickets</div>
-      <h2>Choose your seat.</h2>
-      <p>Every box seat is drawn from the Coliseum's own seating plan, with the row and number printed on the chair. Tap a section to see its seats.</p>
+      <p class="kick">The show</p>
+      <h2>One voice, three decades of Chicago songs.</h2>
+      <p>Jason Scheff performs under his own name. He sang lead and played bass in Chicago from 1985 to 2016, and the band Chicago is not part of this billing.</p>
     </div>
-    <div class="picker">
-      <div class="panel">
-        <div class="filters">
-          <div class="qty" aria-label="Number of tickets">
-            <button id="qMinus" aria-label="One ticket less">−</button><b id="qN" aria-live="polite">2 tickets</b><button id="qPlus" aria-label="One ticket more">+</button>
-          </div>
-          <div class="chips" id="chips" role="group" aria-label="Price range">
-            <button class="chip" data-p="all" aria-pressed="true">All prices</button>
-            <button class="chip" data-p="lo" aria-pressed="false">Under ₱3,000</button>
-            <button class="chip" data-p="mid" aria-pressed="false">₱3,000–₱7,000</button>
-            <button class="chip" data-p="hi" aria-pressed="false">₱7,000+</button>
-          </div>
-        </div>
-        <div class="mapbox" id="mapbox">
-          <svg id="map" viewBox="86 88 928 646" role="img" aria-label="Seat map of Cebu Coliseum: the stage at the north end, floor seats in front of it, and nine groups of box seats around the court. Use the list of sections to choose one."></svg>
-          <div class="tip" id="tip"></div>
-        </div>
-        <div class="legend" id="legend"></div>
+    <dl class="facts">
+      <div><dt>Date</dt><dd><b>Friday, 12 February 2027</b><span>Proposed date. Waiting on the producer.</span></dd></div>
+      <div><dt>Venue</dt><dd><b>Cebu Coliseum</b><span>128 Sanciangko St., Pahina Central, Cebu City</span></dd></div>
+      <div><dt>Doors and show time</dt><dd><b>To be announced</b><span>All times will be Philippine Time, UTC+8.</span></dd></div>
+      <div><dt>On stage</dt><dd><b>Jason Scheff</b><span>Band and guest artists to be announced.</span></dd></div>
+    </dl>
+    <div class="known">
+      <div>
+        <h3>What has been announced</h3>
+        <p>His official tour list shows <a href="https://jasonscheff.com/events-2/" target="_blank" rel="noopener">Jason Scheff Live in Manila</a> on Wednesday, 10 February 2027 at Smart Araneta Coliseum, presented by Ovation Productions with tickets through <a href="https://www.ticketnet.com.ph/event-detail/Jason-Scheff-live-in-Manila" target="_blank" rel="noopener">TicketNet</a>.</p>
       </div>
+      <div>
+        <h3>What has not</h3>
+        <p>A Cebu date, the show time, the promoter, the official ticket seller, prices and any supporting acts. This page is a preview built for Cebu Coliseum and will be updated when the producer confirms them.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-      <div class="panel right" id="right">
-        <div class="listview">
-          <div class="rhead">
-            <h3 id="lcount">Sections</h3>
-            <div class="sort" role="group" aria-label="Sort tickets">
-              <button data-s="price" aria-pressed="true">Lowest price</button>
-              <button data-s="best" aria-pressed="false">Best seats</button>
+<section id="music" class="band2">
+  <div class="wrap">
+    <div class="head">
+      <p class="kick">Get to know the music</p>
+      <h2>You know these songs.</h2>
+      <p>Explore selected recordings and performances. The concert setlist has not been announced.</p>
+    </div>
+    <p class="kinds" aria-label="How each song is connected to Jason Scheff">
+      <span class="kind k1"><i></i>He sings lead on the record</span>
+      <span class="kind k2"><i></i>Re-recorded with his lead vocal</span>
+      <span class="kind k3"><i></i>Chicago classic he performs live</span>
+    </p>
+    <ol class="tracks">
+      <li class="trk">
+        <span class="n" aria-hidden="true">01</span>
+        <div>
+          <h3>Will You Still Love Me?</h3>
+          <p class="cr">Chicago · <cite>Chicago 18</cite> · 1986</p>
+          <p class="kind k1"><i></i>He sings lead on the record</p>
+          <p class="ctx">Jason Scheff sings lead on this one. It reached No. 3 on the US Billboard Hot 100.</p>
+        </div>
+        <div class="act">
+          <button class="btn small play" data-yt="d_l-st8Q1S0" data-t="Will You Still Love Me? Official music video"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.1v13.8L19 12z"/></svg><span>Play here</span></button>
+          <a href="https://www.youtube.com/watch?v=d_l-st8Q1S0" target="_blank" rel="noopener">Open on YouTube ↗<span class="sr"> (opens in a new tab)</span></a>
+          <small>Official music video, Chicago's YouTube channel</small>
+        </div>
+      </li>
+      <li class="trk">
+        <span class="n" aria-hidden="true">02</span>
+        <div>
+          <h3>What Kind of Man Would I Be?</h3>
+          <p class="cr">Chicago · <cite>Chicago 19</cite> · recorded 1988, single 1989</p>
+          <p class="kind k1"><i></i>He sings lead on the record</p>
+          <p class="ctx">He co-wrote it with Chas Sandford and Bobby Caldwell, and sings lead. It reached No. 5 on the Hot 100.</p>
+        </div>
+        <div class="act">
+          <button class="btn small play" data-yt="DCeJMez6onY" data-t="What Kind of Man Would I Be? Official audio"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.1v13.8L19 12z"/></svg><span>Play here</span></button>
+          <a href="https://www.youtube.com/watch?v=DCeJMez6onY" target="_blank" rel="noopener">Open on YouTube ↗<span class="sr"> (opens in a new tab)</span></a>
+          <small>Official audio, provided to YouTube by Rhino/Warner Records</small>
+        </div>
+      </li>
+      <li class="trk">
+        <span class="n" aria-hidden="true">03</span>
+        <div>
+          <h3>If She Would Have Been Faithful...</h3>
+          <p class="cr">Chicago · <cite>Chicago 18</cite> · single 1987</p>
+          <p class="kind k1"><i></i>He sings lead on the record</p>
+          <p class="ctx">Another single from his first album with the band, with his lead vocal. It reached No. 17 on the Hot 100.</p>
+        </div>
+        <div class="act">
+          <button class="btn small play" data-yt="FibqNbXAjFU" data-t="If She Would Have Been Faithful... Official audio"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.1v13.8L19 12z"/></svg><span>Play here</span></button>
+          <a href="https://www.youtube.com/watch?v=FibqNbXAjFU" target="_blank" rel="noopener">Open on YouTube ↗<span class="sr"> (opens in a new tab)</span></a>
+          <small>Official audio, provided to YouTube by Rhino/Warner Records</small>
+        </div>
+      </li>
+      <li class="trk">
+        <span class="n" aria-hidden="true">04</span>
+        <div>
+          <h3>25 or 6 to 4 (1986 version)</h3>
+          <p class="cr">Chicago · <cite>Chicago 18</cite> · 1986</p>
+          <p class="kind k2"><i></i>Re-recorded with his lead vocal</p>
+          <p class="ctx">Chicago first released this song in 1970 with Peter Cetera singing. The band recorded it again in 1986 with Jason Scheff on lead vocals.</p>
+        </div>
+        <div class="act">
+          <button class="btn small play" data-yt="A9YCg1uQ0ow" data-t="25 or 6 to 4, 1986 version. Official music video"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.1v13.8L19 12z"/></svg><span>Play here</span></button>
+          <a href="https://www.youtube.com/watch?v=A9YCg1uQ0ow" target="_blank" rel="noopener">Open on YouTube ↗<span class="sr"> (opens in a new tab)</span></a>
+          <small>Official music video, Rhino's YouTube channel</small>
+        </div>
+      </li>
+      <li class="trk">
+        <span class="n" aria-hidden="true">05</span>
+        <div>
+          <h3>You're the Inspiration</h3>
+          <p class="cr">Live by the Jason Scheff Band · 2022</p>
+          <p class="kind k3"><i></i>Chicago classic he performs live</p>
+          <p class="ctx">Chicago recorded it in 1984 with Peter Cetera singing lead, the year before Scheff joined. Here his own band plays it live. The announcement of his Manila concert names this song.</p>
+        </div>
+        <div class="act">
+          <button class="btn small play" data-yt="yTHLUMHAnuI" data-t="You're the Inspiration, live by the Jason Scheff Band"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.1v13.8L19 12z"/></svg><span>Play here</span></button>
+          <a href="https://www.youtube.com/watch?v=yTHLUMHAnuI" target="_blank" rel="noopener">Open on YouTube ↗<span class="sr"> (opens in a new tab)</span></a>
+          <small>Live video, Jason Scheff's YouTube channel</small>
+        </div>
+      </li>
+      <li class="trk">
+        <span class="n" aria-hidden="true">06</span>
+        <div>
+          <h3>Hard Habit to Break</h3>
+          <p class="cr">Live by the Jason Scheff Band · 2022</p>
+          <p class="kind k3"><i></i>Chicago classic he performs live</p>
+          <p class="ctx">Chicago recorded it in 1984 with Bill Champlin and Peter Cetera sharing the lead vocal. Here his own band plays it live. The Manila announcement names this one too.</p>
+        </div>
+        <div class="act">
+          <button class="btn small play" data-yt="mkahTYk4kj8" data-t="Hard Habit to Break, live by the Jason Scheff Band"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.1v13.8L19 12z"/></svg><span>Play here</span></button>
+          <a href="https://www.youtube.com/watch?v=mkahTYk4kj8" target="_blank" rel="noopener">Open on YouTube ↗<span class="sr"> (opens in a new tab)</span></a>
+          <small>Live video, Jason Scheff's YouTube channel</small>
+        </div>
+      </li>
+    </ol>
+    <p class="setnote">This is a listening guide, not a setlist. Nothing plays until you press Play, and each player loads from YouTube only then.</p>
+  </div>
+</section>
+
+<section id="artist">
+  <div class="wrap">
+    <div class="artist">
+      <figure>
+        <img src="scheff-stage-bw.webp" width="1200" height="1227" loading="lazy" alt="Black and white photo of Jason Scheff singing on stage with his bass guitar under two spotlights">
+        <figcaption class="credit">Photo: Jason Scheff live in concert, by <a href="https://commons.wikimedia.org/wiki/File:Jason_Scheff4.jpg" target="_blank" rel="noopener">Craigcarreno</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, via Wikimedia Commons. Resized.</figcaption>
+      </figure>
+      <div>
+        <p class="kick">The artist</p>
+        <h2>The name behind the voice.</h2>
+        <p class="bio">If you know the songs but not the name: Jason Scheff sang and played bass in Chicago for three decades. Born in San Diego in 1962, the son of Elvis Presley's bassist Jerry Scheff, he joined the band in 1985 after Peter Cetera left, and stayed until 2016. That is his voice on "Will You Still Love Me?" and "If She Would Have Been Faithful...", and he co-wrote and sang "What Kind of Man Would I Be?". All three reached the US Top 20. Today he tours under his own name with the Jason Scheff Band, singing the hits he recorded and the Chicago songs that came before him.</p>
+        <ul class="career">
+          <li><b>1985–2016</b><span>Lead vocals and bass with Chicago</span></li>
+          <li><b>No. 3</b><span>"Will You Still Love Me?" on the US Billboard Hot 100</span></li>
+          <li><b>Songwriter</b><span>Co-wrote "What Kind of Man Would I Be?", a US No. 5 single</span></li>
+        </ul>
+        <p class="offl"><b>Official</b>
+          <a href="https://jasonscheff.com/" target="_blank" rel="noopener">jasonscheff.com</a>
+          <a href="https://www.youtube.com/@jasonscheffofficial" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://www.facebook.com/jasonscheffofficial/" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://www.instagram.com/jasonscheff" target="_blank" rel="noopener">Instagram</a>
+        </p>
+        <p class="lineup">The band and any guest artists for Cebu have not been announced.</p>
+      </div>
+    </div>
+
+    <figure class="watch" id="watch">
+      <h3>Watch a performance</h3>
+      <div class="frame" id="vFrame">
+        <button class="vplay" id="vBtn" data-yt="KRzIDSzCFMI" data-t="What Kind of Man Would I Be, live by the Jason Scheff Band" aria-label="Play video: the Jason Scheff Band performing What Kind of Man Would I Be, 2022. 4 minutes 53 seconds.">
+          <img src="https://i.ytimg.com/vi/KRzIDSzCFMI/maxres2.jpg" width="1280" height="720" loading="lazy" alt="" onerror="this.remove()">
+          <span class="pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.1v13.8L19 12z"/></svg></span>
+          <span class="pl">Play · 4:53</span>
+        </button>
+      </div>
+      <figcaption>The Jason Scheff Band performing "What Kind of Man Would I Be?" on the 70s Rock and Romance Cruise, February 2022. Video from Jason Scheff's YouTube channel. An earlier performance, not footage of the Cebu show. <a href="https://www.youtube.com/watch?v=KRzIDSzCFMI" target="_blank" rel="noopener">Watch it on YouTube ↗<span class="sr"> (opens in a new tab)</span></a></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="tickets" class="band2">
+  <div class="wrap">
+    <div class="head">
+      <p class="kick">Tickets</p>
+      <h2>Five categories, at a glance.</h2>
+      <p>Tickets are not on sale. These categories and prices are placeholders that show how the page will work once the producer sets them.</p>
+    </div>
+    <table class="tiers">
+      <caption class="sr">Sample ticket categories for the Cebu Coliseum concert layout</caption>
+      <thead><tr><th scope="col">Category</th><th scope="col">Where</th><th scope="col">Seating</th><th scope="col">Sample price</th><th scope="col"><span class="sr">See seats</span></th></tr></thead>
+      <tbody id="tierRows"></tbody>
+    </table>
+    <p class="tnote">No inclusions, VIP benefits or view restrictions have been announced, and sightlines have not been checked. Fees, if any, will be set by the official ticket seller.</p>
+
+    <div class="sel" id="seats">
+      <h3 class="big">Preview ticket selection</h3>
+      <p>Try the seat selector: choose how many, pick a category or section, choose seats, then review a summary. It ends at the summary. It does not reserve seats, take payment or issue tickets.</p>
+      <p class="demo" role="note"><span><b>Sample data.</b> Seats shown as taken are made up so you can see how the map behaves. They are not real sales, and nothing you select is held.</span></p>
+      <ol class="steps" id="steps" aria-label="Steps">
+        <li><b>1</b>How many</li><li><b>2</b>Category and section</li><li><b>3</b>Seats</li><li><b>4</b>Summary</li>
+      </ol>
+      <div class="picker">
+        <div class="panel">
+          <div class="filters">
+            <span class="lab2" id="qLab">Tickets</span>
+            <div class="qty" role="group" aria-labelledby="qLab">
+              <button id="qMinus" aria-label="One ticket less">−</button><b id="qN" aria-live="polite">2 tickets</b><button id="qPlus" aria-label="One ticket more">+</button>
+            </div>
+            <div class="chips" id="chips" role="group" aria-label="Category"></div>
+          </div>
+          <div class="mapbox" id="mapbox">
+            <svg id="map" viewBox="86 88 928 646" role="img" aria-label="Seat map of Cebu Coliseum: the stage at one end, a sample floor layout in front of it, and nine groups of box seats around it. The list of sections beside the map offers the same choices."></svg>
+            <div class="tip" id="tip"></div>
+          </div>
+          <div class="legend" id="legend"></div>
+          <p class="maphelp">Tap a section on the map, or choose one from the list. Box seats follow the Coliseum's seating plan dated 6 September 2025. The floor is a sample layout.</p>
+        </div>
+
+        <div class="panel right" id="right">
+          <div class="listview">
+            <div class="rhead">
+              <h4 id="lcount">Sections</h4>
+              <div class="seg" id="sort" role="group" aria-label="Sort sections">
+                <button data-s="price" aria-pressed="true">Lowest price</button>
+                <button data-s="near" aria-pressed="false">Closest to stage</button>
+              </div>
+            </div>
+            <div class="list" id="list"></div>
+          </div>
+
+          <div class="seatview">
+            <div class="svhead">
+              <button class="back" id="back">← Sections</button>
+              <div><b id="svName" tabindex="-1">Section</b><small id="svSub"></small></div>
+              <span class="pr" id="svPrice"></span>
+            </div>
+            <div class="svtools">
+              <div class="seg" id="views" role="group" aria-label="Show seats as">
+                <button data-v="map" aria-pressed="true">Seat map</button>
+                <button data-v="list" aria-pressed="false">Seat list</button>
+              </div>
+              <div class="zoom" id="zoomBox"><button id="zOut" aria-label="Make the seat map smaller">−</button><button id="zIn" aria-label="Make the seat map bigger">+</button></div>
+            </div>
+            <div class="seatscroll" id="seatscroll">
+              <div class="toward" id="toward">Stage</div>
+              <div class="seats" id="seatsSvg" role="group" aria-label="Seats in this section. Use the arrow keys to move between seats, and Enter or Space to choose one."></div>
+            </div>
+            <div class="seatlist" id="seatlist" role="group" aria-label="Seats in this section, listed by row" hidden></div>
+            <div class="skey" aria-label="Seat symbols">
+              <span><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="2" width="14" height="14" rx="4" fill="none" stroke="#f7f5ef" stroke-width="1.6"/></svg>Open</span>
+              <span><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="2.5" y="2.5" width="13" height="13" rx="4" fill="#2dd4bf" stroke="#fff" stroke-width="2.6"/></svg>Your choice (filled, white edge)</span>
+              <span><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="2" width="14" height="14" rx="4" fill="#30355c"/><path d="M5.5 5.5l7 7M12.5 5.5l-7 7" stroke="rgba(255,255,255,.6)" stroke-width="1.5"/></svg>Taken (sample)</span>
+              <span><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="2" width="14" height="14" rx="4" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.6" stroke-dasharray="2.5 2.5"/></svg>Not on sale</span>
+            </div>
+            <div class="cart">
+              <div class="sum"><span id="cQty">2 tickets</span><b id="cTot">₱0</b></div>
+              <div class="what" id="cWhat" aria-live="polite"></div>
+              <div class="cbtns"><button class="btn ghost small" id="clr">Clear</button><button class="btn" id="review">Review selection</button></div>
+              <p class="fine">We suggest the open seats nearest the stage in this section, next to each other. Choose any others on the map or in the list.</p>
             </div>
           </div>
-          <div class="list" id="list"></div>
-        </div>
-        <div class="seatview">
-          <div class="svhead">
-            <button class="back" id="back" aria-label="Back to all sections">←</button>
-            <div><b id="svName">Section</b><small id="svSub">Tap seats to choose</small></div>
-            <span class="pr" id="svPrice"></span>
+
+          <div class="sumview">
+            <div class="svhead">
+              <button class="back" id="back2">← Change seats</button>
+              <div><b id="sumH" tabindex="-1">Preview summary</b><small>Nothing is reserved or charged</small></div>
+            </div>
+            <div class="sumbody">
+              <dl class="osum" id="osum"></dl>
+              <p class="fine">Sample prices. Fees will be set by the official ticket seller. There is no payment step on this page, so please do not enter card or e-wallet details anywhere.</p>
+              <div class="cbtns"><button class="btn ghost small" id="clr2">Clear selection</button><button class="btn" id="finish">Finish preview</button></div>
+            </div>
           </div>
-          <div class="seatscroll">
-            <div class="toward" id="toward">Stage</div>
-            <div class="seats" id="seats"></div>
-            <div class="skey"><span><i style="box-shadow:inset 0 0 0 1.5px var(--text)"></i>Open</span><span><i style="background:var(--text)"></i>Yours</span><span><i style="background:var(--sold)"></i>Taken</span><span><i style="box-shadow:inset 0 0 0 1.5px var(--faint)"></i>Not on sale</span></div>
-          </div>
-          <div class="cart">
-            <div class="sum"><span id="cQty">2 tickets</span><b id="cTot">₱0</b></div>
-            <div class="what" id="cWhat"></div>
-            <button class="btn wide" id="hold">Continue</button>
-            <div class="fine">We picked the best seats together. Tap others to change, and swipe sideways in wide sections. Seats are held 8 minutes while you pay.</div>
+
+          <div class="doneview">
+            <div class="sumbody">
+              <h4 id="doneH" tabindex="-1">Preview complete.</h4>
+              <p>No seat was reserved, no payment was taken and no ticket was issued. This is what a visitor would have chosen:</p>
+              <div id="stubs"></div>
+              <p class="fine">For the demonstration only, this selection is saved in this browser and appears in the <a href="owner/">sample box office page</a> on this device.</p>
+              <div class="cbtns" style="grid-template-columns:1fr"><button class="btn" id="again">Start again</button></div>
+            </div>
           </div>
         </div>
       </div>
@@ -420,104 +721,106 @@ footer a{color:var(--mute)}
   </div>
 </section>
 
-<section id="know" style="padding-top:0">
+<section id="visit">
   <div class="wrap">
-    <div class="head"><div class="eyebrow">Know before you go</div><h2>The night, sorted.</h2></div>
-    <div class="know">
-      <div><small>Gates</small><b>6:30 PM</b><p>Show starts at 8:00 PM. Come early, the jumbotron runs the pre-show.</p></div>
-      <div><small>Your ticket</small><b>On your phone</b><p>Open it at the gate and the QR code is scanned. It refreshes itself, so screenshots won't get anyone in.</p></div>
-      <div><small>Bring</small><b>A valid ID</b><p>Small bags only, checked at entry. No outside food, drinks or professional cameras.</p></div>
-      <div><small>All seats</small><b>Reserved</b><p>Your section, row and seat are on your ticket. Ushers walk you to your seat.</p></div>
-      <div><small>Accessible seating</small><b>Floor level</b><p>Wheelchair spaces are on the floor. Message us after buying and we'll set yours up.</p></div>
-      <div><small>Ages</small><b>All welcome</b><p>Children 3 and up need their own ticket and must sit with an adult.</p></div>
+    <div class="head">
+      <p class="kick">Plan your visit</p>
+      <h2>What we know, and what is still to come.</h2>
+      <p>Entry rules belong to the producer and the venue. Until they confirm them, this page says so instead of guessing.</p>
+    </div>
+    <div class="plan">
+      <div>
+        <h3>Schedule</h3>
+        <dl class="rows">
+          <div><dt>Date</dt><dd>Friday, 12 February 2027<small>Proposed, not yet confirmed</small></dd></div>
+          <div><dt>Doors open</dt><dd class="tba">To be announced</dd></div>
+          <div><dt>Show starts</dt><dd class="tba">To be announced</dd></div>
+          <div><dt>Time zone</dt><dd>Philippine Time (UTC+8)</dd></div>
+          <div><dt>If the date changes</dt><dd>This page will show a postponed, moved or cancelled notice at the top.</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3>Entry information</h3>
+        <dl class="rows">
+          <div><dt>Admission ages</dt><dd class="tba">To be announced</dd></div>
+          <div><dt>Bags and cameras</dt><dd class="tba">To be announced</dd></div>
+          <div><dt>ID at the gate</dt><dd class="tba">To be announced</dd></div>
+          <div><dt>Re-entry</dt><dd class="tba">To be announced</dd></div>
+          <div><dt>Refunds and cancellations</dt><dd class="tba">To be announced</dd></div>
+          <div><dt>Ticket transfers</dt><dd class="tba">To be announced</dd></div>
+          <div><dt>Payment methods and fees</dt><dd class="tba">To be announced<small>Set by the official ticket seller</small></dd></div>
+          <div><dt>How tickets are delivered and checked</dt><dd class="tba">To be announced</dd></div>
+          <div><dt>Help desk and hours</dt><dd class="tba">To be announced</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="access">
+      <div>
+        <h3>Accessible seating</h3>
+        <p>Wheelchair spaces, companion seats and step-free routes have not been confirmed for this event. If you or someone in your group needs them, please ask the venue before buying, so the right places can be set aside. Do not rely on the seat preview above for this.</p>
+      </div>
+      <div class="cta">
+        <a class="btn ghost" href="../#visit">Contact the venue</a>
+      </div>
+    </div>
+
+    <div class="venue">
+      <img src="../img/v2/arena-live.webp" srcset="../img/v2/arena-live-s.webp 800w, ../img/v2/arena-live.webp 1600w" sizes="(max-width:980px) 100vw, 600px" width="1600" height="1200" loading="lazy" alt="Inside Cebu Coliseum during an earlier event, with the lower and upper boxes full under the new roof and screens">
+      <div>
+        <h3>Cebu Coliseum, downtown Cebu City</h3>
+        <p>128 Sanciangko St., Pahina Central, Cebu City. Parking, drop-off points and gate assignments for this event have not been announced.</p>
+        <div class="cta">
+          <a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=10.2967879,123.8954955" target="_blank" rel="noopener">Get directions ↗<span class="sr"> (opens Google Maps in a new tab)</span></a>
+          <a class="btn ghost" href="../">About the venue</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="artist" class="band2">
-  <div class="wrap artist">
+<section id="faq" class="band2">
+  <div class="wrap faq">
+    <div class="head"><p class="kick">Questions</p><h2>Straight answers.</h2></div>
+    <details><summary>Is this concert confirmed?</summary><p>Not publicly. This is a sample page. Jason Scheff's official tour list shows a Manila concert on 10 February 2027. A Cebu date, show time, promoter and ticket seller have not been announced.</p></details>
+    <details><summary>Can I buy tickets on this page?</summary><p>No. The seat selector is a preview. It does not reserve seats, take payment or issue tickets. When tickets go on sale, the official seller will be named here.</p></details>
+    <details><summary>Is the band Chicago performing?</summary><p>No. Jason Scheff was Chicago's lead vocalist and bassist from 1985 to 2016 and now performs under his own name. Chicago is not part of this billing.</p></details>
+    <details><summary>What will he sing?</summary><p>The Cebu setlist has not been announced. The listening guide above is a selection of songs he recorded or performs live. It is not a setlist.</p></details>
+    <details><summary>Are the prices real?</summary><p>No. Every price on this page is a placeholder. The producer has not announced categories, prices or fees for Cebu.</p></details>
+    <details><summary>How accurate is the seat map?</summary><p>The box seats, Groups 1 to 9 and rows A to N, follow the Coliseum's seating plan dated 6 September 2025: 2,727 chairs with the plan's own row letters and seat numbers. Seventy-seven of them are shown as not on sale until the venue confirms how they are used. The floor is a sample layout, because the producer has not issued a floor plan. The venue should check the whole map before it is used to sell seats.</p></details>
+    <details><summary>I need accessible seating. What should I do?</summary><p>Please contact the venue before buying. Accessible places and routes have not been confirmed for this event, and the preview on this page does not show them.</p></details>
+    <details><summary>What about refunds, age limits and bags?</summary><p>Not announced. Those rules come from the producer and the venue, and they will be listed under Plan your visit once confirmed.</p></details>
+  </div>
+</section>
+
+<section class="final" id="go">
+  <div class="wrap">
     <div>
-      <div class="eyebrow">The artist</div>
-      <p class="quote">The voice behind <em>"Will You Still Love Me?"</em> Thirty-one years at the front of Chicago.</p>
-      <p class="body">Jason Scheff joined Chicago in 1985 as lead singer and bassist and stayed until 2016, the band's longest-serving voice after Peter Cetera. Bring the person you'd slow-dance with: it's a night of the ballads your parents played on the radio, and you still know every word.</p>
+      <h2>Find your seat.</h2>
+      <p>Look around the arena, compare the categories and try the selector. Nothing is charged and nothing is held.</p>
+      <a class="btn" href="#tickets">View tickets</a>
     </div>
-    <div class="facts">
-      <div><b>1985–2016</b><span>Lead vocals and bass, Chicago</span></div>
-      <div><b>31 years</b><span>On the road with the band</span></div>
-      <div><b>1 night</b><span>Friday, 12 February 2027</span></div>
-      <div><b>2,727</b><span>Numbered box seats, plus the floor</span></div>
-    </div>
-  </div>
-</section>
-
-<section id="getting-there">
-  <div class="wrap">
-    <div class="head"><div class="eyebrow">Getting there</div><h2>Downtown, off Colon Street.</h2></div>
-    <div class="visit">
-      <img src="../img/facade.jpg" alt="The Cebu Coliseum building on Sanciangko Street" loading="lazy">
-      <dl>
-        <div><dt>Address</dt><dd>128 Sanciangko St., Pahina Central, Cebu City</dd></div>
-        <div><dt>Ride-hail and taxis</dt><dd>Drop-off and pick-up at the front of the building.</dd></div>
-        <div><dt>Jeepneys</dt><dd>Routes to Colon and Carbon pass a short walk away.</dd></div>
-        <div><dt>Questions</dt><dd>Message Cebu Coliseum on Facebook, 9 AM to 6 PM daily.</dd></div>
-        <div><a class="more" href="https://maps.google.com/?q=10.2967879,123.8954955" target="_blank" rel="noopener">Open in Google Maps ›</a></div>
+    <div>
+      <h3 class="sr">Organizer details</h3>
+      <dl class="rows">
+        <div><dt>Venue</dt><dd>Cebu Coliseum Complex, Inc.<small>128 Sanciangko St., Pahina Central, Cebu City</small></dd></div>
+        <div><dt>Promoter</dt><dd class="tba">To be announced</dd></div>
+        <div><dt>Official ticket seller</dt><dd class="tba">To be announced</dd></div>
+        <div><dt>Artist</dt><dd><a href="https://jasonscheff.com/" target="_blank" rel="noopener">jasonscheff.com</a></dd></div>
+        <div><dt>This page</dt><dd>Sample event page by TechSocials</dd></div>
       </dl>
     </div>
   </div>
 </section>
-
-<section id="faq" style="padding-top:0">
-  <div class="wrap faq">
-    <div class="head"><div class="eyebrow">Questions</div><h2>Good to know.</h2></div>
-    <details><summary>How do I get my ticket?</summary><p>Right after you pay, your tickets open on screen, one per seat, and a link is sent to your email and mobile number. Show it at the gate on your phone.</p></details>
-    <details><summary>Can I send a ticket to someone in my group?</summary><p>Yes. Each seat has its own ticket and link, so everyone can walk in on their own phone. Each code lets one person in, once.</p></details>
-    <details><summary>Why can't I just screenshot my ticket?</summary><p>The QR code changes every 20 seconds, so a screenshot or a copied photo won't scan. It keeps your seat safe from fakes and scalpers.</p></details>
-    <details><summary>I lost my ticket. What now?</summary><p>Message us with your order number or the email you used, and we'll send it again. The old link stops working the moment a new one is issued.</p></details>
-    <details><summary>Can I get a refund?</summary><p>Tickets are refunded in full if the show is cancelled, or if it's moved and you can't make the new date.</p></details>
-  </div>
-</section>
+</main>
 
 <footer>
   <div class="wrap">
-    <span>© Cebu Coliseum Complex, Inc. · 128 Sanciangko St., Cebu City</span>
-    <span>Ticketing by <a href="../techsocials-websites-and-systems.pdf">TechSocials</a> · <a href="owner/">Box office</a></span>
+    <p>© Cebu Coliseum Complex, Inc. Artist photographs by Craigcarreno, used under CC BY-SA 4.0 from Wikimedia Commons; they are stand-ins until the producer supplies approved press photos. Music and video play from YouTube.</p>
+    <p><a href="../">Cebu Coliseum home</a> · <a href="owner/">Sample box office</a> · <a href="../techsocials-websites-and-systems.pdf">TechSocials</a></p>
   </div>
 </footer>
 
-<div class="buybar" id="buybar">
-  <div class="wrap">
-    <div><b>Jason Scheff · Fri 12 Feb, 8 PM</b>Reserved seats from ₱1,500</div>
-    <a class="btn" href="#tickets">Get tickets</a>
-  </div>
-</div>
-
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle">
-  <div class="box">
-    <div class="top"><h3 id="shTitle">Checkout</h3><button class="x" id="shX" aria-label="Close">✕</button></div>
-    <div id="payView">
-      <div class="timer" id="timer">⏱ Your seats are held for <b id="tLeft">8:00</b></div>
-      <div class="osum" id="osum"></div>
-      <div class="form">
-        <label for="fName">Full name</label><input id="fName" autocomplete="name" placeholder="As on your ID">
-        <label for="fMob">Mobile number</label><input id="fMob" type="tel" autocomplete="tel" placeholder="09XX XXX XXXX">
-        <label for="fMail">Email</label><input id="fMail" type="email" autocomplete="email" placeholder="you@email.com">
-        <label>Pay with</label>
-        <div class="pay" id="pay"><button aria-pressed="true" data-m="GCash">GCash</button><button aria-pressed="false" data-m="Maya">Maya</button><button aria-pressed="false" data-m="Card">Card</button></div>
-        <div class="err" id="err" role="alert"></div>
-        <button class="btn wide" id="payBtn">Pay</button>
-        <div class="fine">Sample checkout. No money is taken.</div>
-      </div>
-    </div>
-    <div class="wallet" id="wallet">
-      <h4>You're going.</h4>
-      <p class="sub" id="wSub"></p>
-      <div class="tix" id="tix"></div>
-      <div class="row"><a class="btn ghost" id="cal2" href="#" download="jason-scheff-cebu.ics">Add to calendar</a><button class="btn" id="done">Done</button></div>
-    </div>
-  </div>
-</div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="../desk.js"></script>
 <script src="seatplan.js"></script>
 <script>
@@ -526,18 +829,44 @@ const $ = id => document.getElementById(id);
 const peso = n => '₱' + n.toLocaleString('en-PH');
 try { TSKDesk.visit(SITE); } catch (e) {}
 
-/* tiers: sample prices until the producer confirms */
+/* ---------- music and video: nothing from YouTube loads until someone presses Play ---------- */
+const playIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.1v13.8L19 12z"/></svg>';
+const ytFrame = (id, title) => `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="${title.replace(/"/g, '&quot;')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+function closeTracks(){
+  document.querySelectorAll('.trk .slot').forEach(s => s.remove());
+  document.querySelectorAll('.trk .play').forEach(b => { b.setAttribute('aria-expanded', 'false'); b.querySelector('span').textContent = 'Play here'; });
+}
+document.querySelectorAll('.trk .play').forEach(b => {
+  b.setAttribute('aria-expanded', 'false');
+  b.onclick = () => {
+    const open = b.getAttribute('aria-expanded') === 'true';
+    closeTracks(); stopVideo();
+    if (open) return;
+    const slot = document.createElement('div'); slot.className = 'slot';
+    slot.innerHTML = `<div class="frame">${ytFrame(b.dataset.yt, b.dataset.t)}</div><p>Playing from YouTube. If the player stays blank, use the Open on YouTube link.</p>`;
+    b.closest('.trk').appendChild(slot);
+    b.setAttribute('aria-expanded', 'true'); b.querySelector('span').textContent = 'Close player';
+  };
+});
+const vFrame = $('vFrame'), vHTML = vFrame.innerHTML;
+function playVideo(){ const b = $('vBtn'); if (!b) return; closeTracks(); vFrame.innerHTML = ytFrame(b.dataset.yt, b.dataset.t); }
+function stopVideo(){ if ($('vBtn')) return; vFrame.innerHTML = vHTML; $('vBtn').onclick = playVideo; }
+$('vBtn').onclick = playVideo;
+$('heroWatch').onclick = e => { e.preventDefault(); $('watch').scrollIntoView({block:'center'}); history.replaceState(null, '', '#watch'); const b = $('vBtn'); if (b) b.focus({preventScroll:true}); };
+
+/* ---------- tickets ---------- */
+/* categories: every price is a placeholder until the producer sets them */
 const TIERS = {
-  plat:  {name:'Platinum',  price:9500, color:'var(--plat)',   hex:'#ff5c8a', where:'Floor, nearest the stage', rank:1, sold:.55},
-  gold:  {name:'Gold',      price:6800, color:'var(--goldt)',  hex:'#f2a227', where:'Floor, centre',            rank:2, sold:.38},
-  silver:{name:'Silver',    price:4500, color:'var(--silver)', hex:'#a78bfa', where:'Floor, back',              rank:3, sold:.26},
-  lower: {name:'Lower Box', price:2800, color:'var(--lower)',  hex:'#2dd4bf', where:'Rows A–H, closest to the floor', rank:4, sold:.22},
-  upper: {name:'Upper Box', price:1500, color:'var(--upper)',  hex:'#60a5fa', where:'Rows I–N, full view',      rank:5, sold:.12}
+  plat:  {name:'Platinum',  price:9500, color:'var(--plat)',   hex:'#ff7aa0', where:'Floor, nearest the stage', seat:'Reserved seat. Sample floor layout.', demo:.55},
+  gold:  {name:'Gold',      price:6800, color:'var(--goldt)',  hex:'#f2a227', where:'Floor, centre',            seat:'Reserved seat. Sample floor layout.', demo:.38},
+  silver:{name:'Silver',    price:4500, color:'var(--silver)', hex:'#b79cff', where:'Floor, back',              seat:'Reserved seat. Sample floor layout.', demo:.26},
+  lower: {name:'Lower Box', price:2800, color:'var(--lower)',  hex:'#2dd4bf', where:'Box rows A to H, Groups 1 to 9', short:'Rows A to H', seat:'Reserved numbered chair, from the venue plan.', demo:.22},
+  upper: {name:'Upper Box', price:1500, color:'var(--upper)',  hex:'#6cb1ff', where:'Box rows I to N, Groups 1 to 9', short:'Rows I to N', seat:'Reserved numbered chair, from the venue plan.', demo:.12}
 };
 
-/* The map. Box seats come from the Coliseum's own seating plan (seatplan.js): every chair sits where the
-   plan draws it, with the row letter and number printed on it. Nine groups wrap the court; rows A–H are the
-   Lower Box, I–N the Upper Box. The floor blocks are a sample until the producer sends the floor plan. */
+/* The map. Box seats come from the Coliseum's seating plan (seatplan.js): every chair sits where the plan
+   draws it, with the plan's row letter and number. Nine groups wrap the floor; rows A–H are the Lower Box,
+   I–N the Upper Box. The floor blocks are a sample until the producer sends the floor plan. */
 const PLAN = window.CCC_PLAN, STAGE = [552, 140];
 const SECS = [];
 for (const g of Object.keys(PLAN.groups)){
@@ -548,7 +877,6 @@ for (const g of Object.keys(PLAN.groups)){
     SECS.push(s);
   }
 }
-/* sample floor, in front of the stage */
 const floor = (id, tier, side, x0, y0, x1, y1) => {
   const s = {id, tier, floor:true, label:side, name: TIERS[tier].name + ' · ' + side, n:[0,-1], seats:[]};
   const per = Math.floor((x1 - x0) / 7) + 1, rows = Math.floor((y1 - y0) / 11) + 1;
@@ -562,21 +890,21 @@ floor('PL','plat','Left',  412,196,543,251); floor('PR','plat','Right', 561,196,
 floor('GL','gold','Left',  347,286,543,407); floor('GR','gold','Right', 561,286,757,407);
 floor('SL','silver','Left',347,425,543,535); floor('SR','silver','Right',561,425,757,535);
 
-/* seats: sold ones are seeded so the map looks the same for everyone, plus whatever was bought in this browser */
+/* sample availability: "taken" seats are seeded so the map looks the same for everyone, plus anything
+   finished as a preview in this browser. None of it is real sales data. */
 function rng(seed){ let a = 0; for (const c of seed) a = (a * 31 + c.charCodeAt(0)) | 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const HELD = new Set(PLAN.held);
-const bought = () => { try { return TSKDesk.list(SITE).flatMap(o => o.seats || []); } catch (e) { return []; } };
+const saved = () => { try { return TSKDesk.list(SITE).flatMap(o => o.seats || []); } catch (e) { return []; } };
 const rowsOf = s => [...new Set(s.seats.map(x => x.row))];
 function build(){
-  const taken = new Set(bought());
+  const taken = new Set(saved());
   SECS.forEach(s => {
-    const r = rng('js27-' + s.id), base = TIERS[s.tier].sold, R = rowsOf(s);
+    const r = rng('js27-' + s.id), base = TIERS[s.tier].demo, R = rowsOf(s);
     s.seats.forEach(x => {
       x.held = HELD.has(x.id);
       const ri = R.indexOf(x.row), bias = base * (1.5 - ri / Math.max(1, R.length - 1));
       x.sold = !x.held && (taken.has(x.id) || r() < bias);
     });
-    s.cap = s.seats.filter(x => !x.held).length;
     s.left = s.seats.filter(x => !x.held && !x.sold).length;
     s.c = [s.seats.reduce((a, x) => a + x.x, 0) / s.seats.length, s.seats.reduce((a, x) => a + x.y, 0) / s.seats.length];
     s.dist = Math.hypot(s.c[0] - STAGE[0], s.c[1] - STAGE[1]);
@@ -584,34 +912,51 @@ function build(){
 }
 build();
 
-let qty = 2, band_ = 'all', sortBy = 'price', cur = null, picked = [];
-const inBand = t => { const p = TIERS[t].price; return band_ === 'all' || (band_ === 'lo' && p < 3000) || (band_ === 'mid' && p >= 3000 && p <= 7000) || (band_ === 'hi' && p > 7000); };
-const fits = s => inBand(s.tier) && s.left >= qty;
+let qty = 2, cat = 'all', sortBy = 'price', cur = null, picked = [], view = 'map', focusId = null;
+let zoom = matchMedia('(max-width:700px)').matches ? 1.25 : 1;      /* bigger seats to start with on a phone */
+const fits = s => (cat === 'all' || s.tier === cat) && s.left >= qty;
 
-/* draw the map: every chair is a dot, grouped by section */
+/* categories at a glance */
+$('tierRows').innerHTML = Object.entries(TIERS).map(([k, t]) => `<tr>
+  <td><i style="background:${t.color}"></i>${t.name}</td><td>${t.where}</td><td>${t.seat}</td>
+  <td><span class="pr">${peso(t.price)}<small>sample price</small></span></td>
+  <td><button class="btn ghost small" data-tier="${k}">See ${t.name} seats</button></td></tr>`).join('');
+document.querySelectorAll('#tierRows button').forEach(b => b.onclick = () => { setCat(b.dataset.tier); $('seats').scrollIntoView({block:'start'}); });
+$('chips').innerHTML = `<button class="chip" data-c="all" aria-pressed="true">All</button>` + Object.entries(TIERS).map(([k, t]) => `<button class="chip" data-c="${k}" aria-pressed="false">${t.name}</button>`).join('');
+document.querySelectorAll('#chips .chip').forEach(b => b.onclick = () => setCat(b.dataset.c));
+function setCat(c){
+  cat = c; document.querySelectorAll('#chips .chip').forEach(x => x.setAttribute('aria-pressed', x.dataset.c === c));
+  if (cur && !fits(cur)) closeSec(); paint(); drawList();
+}
+
+/* where the visitor is in the four steps */
+function setMode(m){
+  const r = $('right'); r.classList.remove('seating', 'summary', 'done'); if (m) r.classList.add(m);
+  const at = m === 'seating' ? 3 : (m === 'summary' || m === 'done') ? 4 : 2;
+  [...$('steps').children].forEach((li, i) => { li.classList.toggle('done', i + 1 < at); if (i + 1 === at) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
+}
+
+/* draw the overview map: every chair is a dot, grouped by section */
 const NS = 'http://www.w3.org/2000/svg', map = $('map'), tip = $('tip'), mapbox = $('mapbox');
 function el(tag, attrs, parent){ const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); (parent || map).appendChild(e); return e; }
 function drawMap(){
   map.innerHTML = '';
-  el('rect', {x:86, y:88, width:928, height:646, rx:34, fill:'#10132a', stroke:'rgba(255,255,255,.08)'});
-  el('rect', {x:400, y:104, width:304, height:72, rx:8, fill:'#2a2f52'});
+  el('rect', {x:86, y:88, width:928, height:646, rx:34, fill:'#10132a', stroke:'rgba(255,255,255,.1)'});
+  el('rect', {x:400, y:104, width:304, height:72, rx:8, fill:'#30355c'});
   el('text', {x:552, y:141, class:'lab lt sm'}).textContent = 'STAGE';
   SECS.forEach(s => {
     const g = el('g', {class:'sec', 'data-id':s.id});
     s.el = g;
-    s.seats.forEach(x => { x.dot = el('circle', {cx:x.x, cy:x.y, r: s.floor ? 2.5 : 2.6, class: x.held ? 'held' : x.sold ? 'gone' : ''}, g); });
+    s.seats.forEach(x => { el('circle', {cx:x.x, cy:x.y, r: x.sold ? 1.5 : 2.6, class: x.held ? 'held' : x.sold ? 'gone' : ''}, g); });
     g.style.setProperty('--c', TIERS[s.tier].hex);
   });
-  SECS.filter(s => s.box).forEach(s => {
-    const t = el('text', {x:s.c[0], y:s.c[1], class:'lab num'}); t.textContent = s.g;
-  });
-  el('text', {x:552, y:546, class:'lab lt sm', style:'font-size:7px;opacity:.45'}).textContent = 'FLOOR · SAMPLE LAYOUT';
+  SECS.filter(s => s.box).forEach(s => { el('text', {x:s.c[0], y:s.c[1], class:'lab num'}).textContent = s.g; });
+  el('text', {x:552, y:546, class:'lab lt sm', style:'font-size:8px;opacity:.7'}).textContent = 'FLOOR · SAMPLE LAYOUT';
   paint();
 }
 function paint(){
   SECS.forEach(s => { s.el.classList.toggle('dim', !fits(s)); s.el.classList.toggle('sel', cur === s); s.el.classList.toggle('out', !!cur && cur !== s); });
 }
-/* which section is under the pointer: the nearest chair within reach */
 function secAt(e){
   const pt = map.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
   const p = pt.matrixTransform(map.getScreenCTM().inverse()), reach = matchMedia('(hover:none)').matches ? 26 : 14;
@@ -628,104 +973,128 @@ function hover(s, on, e){
   document.querySelectorAll('.item').forEach(i => i.classList.toggle('hot', on && i.dataset.id === s.id));
   if (!on || !e){ tip.classList.remove('on'); return; }
   const r = mapbox.getBoundingClientRect();
-  tip.style.left = Math.min(Math.max(e.clientX - r.left, 110), r.width - 110) + 'px';
+  tip.style.left = Math.min(Math.max(e.clientX - r.left, 120), r.width - 120) + 'px';
   tip.style.top = (e.clientY - r.top) + 'px';
   tip.innerHTML = fits(s)
-    ? `<b>${s.name}</b>${peso(TIERS[s.tier].price)} each · <em>${s.left} seats left</em>`
-    : `<b>${s.name}</b><em>${s.left < qty ? 'Not enough seats left for ' + qty : 'Outside your price range'}</em>`;
+    ? `<b>${s.name}</b>${peso(TIERS[s.tier].price)} each, sample · <em>${s.left} open in this sample</em>`
+    : `<b>${s.name}</b><em>${s.left < qty ? 'Not enough open seats for ' + qty + ' in this sample' : 'Not in the category you chose'}</em>`;
   tip.classList.add('on');
 }
 
-/* the list beside the map */
+/* the list of sections: the same choices as the map, for keyboard and screen reader users too */
 function drawList(){
   const vis = SECS.filter(fits).sort(sortBy === 'price'
     ? (a, b) => TIERS[a.tier].price - TIERS[b.tier].price || a.dist - b.dist
-    : (a, b) => TIERS[a.tier].rank - TIERS[b.tier].rank || a.dist - b.dist);
-  $('lcount').textContent = vis.length + ' section' + (vis.length === 1 ? '' : 's') + ' for ' + qty;
-  $('list').innerHTML = vis.length ? vis.map((s, i) => {
-    const t = TIERS[s.tier], low = s.left <= 25;
-    const badge = i === 0 ? `<span class="badge">${sortBy === 'best' ? 'Best view' : 'Lowest'}</span>` : '';
+    : (a, b) => a.dist - b.dist);
+  $('lcount').textContent = vis.length + ' section' + (vis.length === 1 ? '' : 's') + ' with ' + qty + ' open';
+  $('list').innerHTML = vis.length ? vis.map(s => { const t = TIERS[s.tier];
     return `<button class="item" data-id="${s.id}"><i style="background:${t.color}"></i>
-      <span><b>${s.name}${badge}</b><small>${t.where} · <span class="${low ? 'left' : ''}">${low ? 'Only ' : ''}${s.left} left</span></small></span>
-      <span class="p"><b>${peso(t.price)}</b><small>each</small></span></button>`;
-  }).join('') : '<div class="empty">No sections match. Try fewer tickets or another price range.</div>';
+      <span><b>${s.name}</b><small>${t.short || t.where} · ${s.left} open in this sample</small></span>
+      <span class="p"><b>${peso(t.price)}</b><small>each, sample</small></span></button>`;
+  }).join('') : '<div class="empty">No section has that many open seats in this sample. Try fewer tickets or another category.</div>';
   document.querySelectorAll('.item').forEach(b => {
     const s = SECS.find(x => x.id === b.dataset.id);
-    b.onmouseenter = () => s.el.classList.add('hot');
-    b.onmouseleave = () => s.el.classList.remove('hot');
-    b.onclick = () => openSec(s);
+    b.onmouseenter = () => s.el.classList.add('hot'); b.onfocus = b.onmouseenter;
+    b.onmouseleave = () => s.el.classList.remove('hot'); b.onblur = b.onmouseleave;
+    b.onclick = () => openSec(s, true);
   });
 }
 $('legend').innerHTML = Object.values(TIERS).map(t => `<span><i style="background:${t.color}"></i>${t.name} <b>${peso(t.price)}</b></span>`).join('')
-  + `<span><i style="background:#3a3f63"></i>Taken</span><span><i style="background:transparent;box-shadow:inset 0 0 0 1.5px #8a8fb0"></i>Not on sale</span>`;
+  + `<span><i class="dot" style="background:#474d7c;width:7px;height:7px"></i>Small dot: taken (sample)</span><span><i class="dot" style="background:transparent;box-shadow:inset 0 0 0 1.5px #9ba0c2"></i>Ring: not on sale</span>`;
 
-/* seats inside one section: drawn as the plan has them, turned so the court is at the top */
+/* seats inside one section: drawn as the plan has them, turned so the stage side is at the top */
 const near = (a, b) => Math.hypot(a.x - b.x, a.y - b.y) < 9.5;
 const byNum = (a, b) => a.lab.localeCompare(b.lab, 'en', {numeric:true});
-function bestBlock(s){
+const free = x => !x.sold && !x.held;
+function suggest(s){          /* the open seats nearest the stage, side by side in one row */
   for (const r of rowsOf(s)){
     const line = s.seats.filter(x => x.row === r).sort(byNum);
     let best = null, bd = Infinity;
     for (let i = 0; i + qty <= line.length; i++){
       const blk = line.slice(i, i + qty);
-      if (!blk.every((x, k) => !x.sold && !x.held && (k === 0 || near(x, blk[k - 1])))) continue;
+      if (!blk.every((x, k) => free(x) && (k === 0 || near(x, blk[k - 1])))) continue;
       const cx = blk.reduce((a, x) => a + x.x, 0) / qty, cy = blk.reduce((a, x) => a + x.y, 0) / qty, d = Math.hypot(cx - STAGE[0], cy - STAGE[1]);
       if (d < bd){ bd = d; best = blk; }
     }
     if (best) return best;
   }
-  return s.seats.filter(x => !x.sold && !x.held).slice(0, qty);
+  return s.seats.filter(free).slice(0, qty);
 }
-function openSec(s){
+function openSec(s, viaKeys){
   if (!fits(s)) return;
   tip.classList.remove('on');
-  cur = s; picked = bestBlock(s).map(x => x.id);
-  $('right').classList.add('seating');
+  cur = s; picked = suggest(s).map(x => x.id); focusId = picked[0] || null;
+  setMode('seating');
   $('svName').textContent = s.name;
-  $('svSub').textContent = TIERS[s.tier].where + ' · ' + s.left + ' seats left';
+  $('svSub').textContent = (TIERS[s.tier].short || TIERS[s.tier].where) + ' · ' + s.left + ' open in this sample';
   $('svPrice').textContent = peso(TIERS[s.tier].price);
-  $('toward').textContent = s.floor ? 'Stage' : 'Court and floor';
+  $('toward').textContent = s.floor ? 'Stage this way' : 'Floor and stage this way';
   drawSeats(true); paint();
-  if (matchMedia('(max-width:980px)').matches) $('right').scrollIntoView({behavior:'smooth', block:'start'});
+  if (matchMedia('(max-width:980px)').matches) $('right').scrollIntoView({block:'start'});
+  if (viaKeys) $('svName').focus({preventScroll:true});
+}
+const stateOf = x => x.held ? 'not on sale' : x.sold ? 'taken' : picked.includes(x.id) ? 'selected' : 'open';
+function toggle(id){
+  if (picked.includes(id)) picked = picked.filter(x => x !== id);
+  else { picked.push(id); if (picked.length > qty) picked.shift(); }
+  focusId = id;
+  const sc = $('seatscroll'), keepX = sc.scrollLeft, keepY = sc.scrollTop, l = $('seatlist'), keepL = l.scrollTop;
+  drawSeats(); sc.scrollLeft = keepX; sc.scrollTop = keepY; l.scrollTop = keepL;
+  const n = (view === 'list' ? l : $('seatsSvg')).querySelector(`[data-id="${id}"]`); if (n) n.focus({preventScroll:true});
 }
 function drawSeats(scrollToPick){
-  const s = cur, c = TIERS[s.tier].hex, box = $('seats'), [nx, ny] = s.n;
-  const P = x => [x.x * ny - x.y * nx, x.x * nx + x.y * ny];     /* along the row, away from the court */
+  const s = cur, c = TIERS[s.tier].hex, box = $('seatsSvg'), [nx, ny] = s.n;
+  const P = x => [x.x * ny - x.y * nx, x.x * nx + x.y * ny];     /* along the row, away from the floor */
   const pts = s.seats.map(P), xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
   const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-  const avail = box.parentElement.clientWidth - 28, sc = Math.min(3.8, Math.max(3.1, (avail - 40) / (x1 - x0 + 8)));
+  const avail = (box.parentElement.clientWidth || 360) - 28, sc = Math.min(3.8, Math.max(3.1, (avail - 40) / (x1 - x0 + 8))) * zoom;
   const W = (x1 - x0 + 8) * sc + 40, H = (y1 - y0 + 8) * sc, sz = 6.1 * sc;
   const X = v => 20 + (v - x0 + 4) * sc, Y = v => (v - y0 + 4) * sc;
+  if (!focusId || !s.seats.some(x => x.id === focusId && free(x))) focusId = (s.seats.find(x => picked.includes(x.id)) || s.seats.find(free) || {}).id;
   let h = `<svg width="${W.toFixed(0)}" height="${H.toFixed(0)}" viewBox="0 0 ${W.toFixed(1)} ${H.toFixed(1)}">`;
   for (const r of rowsOf(s)){
     const ps = s.seats.map((x, i) => x.row === r ? pts[i] : null).filter(Boolean);
     const ry = ps.reduce((a, p) => a + p[1], 0) / ps.length, lx = Math.min(...ps.map(p => p[0])), hx = Math.max(...ps.map(p => p[0]));
-    h += `<text class="rl" x="${(X(lx) - sz / 2 - 9).toFixed(1)}" y="${Y(ry).toFixed(1)}">${r}</text><text class="rl" x="${(X(hx) + sz / 2 + 9).toFixed(1)}" y="${Y(ry).toFixed(1)}">${r}</text>`;
+    h += `<text class="rl" aria-hidden="true" x="${(X(lx) - sz / 2 - 9).toFixed(1)}" y="${Y(ry).toFixed(1)}">${r}</text><text class="rl" aria-hidden="true" x="${(X(hx) + sz / 2 + 9).toFixed(1)}" y="${Y(ry).toFixed(1)}">${r}</text>`;
   }
   s.seats.forEach((x, i) => {
     const [px, py] = pts[i], on = picked.includes(x.id), st = x.held ? 'held' : x.sold ? 'gone' : on ? 'on' : '';
-    h += `<g class="st ${st}" data-id="${x.id}" ${x.held || x.sold ? '' : 'tabindex="0" role="button"'} aria-label="Row ${x.row}, seat ${x.lab}${x.held ? ', not on sale' : x.sold ? ', taken' : ''}" aria-pressed="${on}">
-      <rect x="${(X(px) - sz / 2).toFixed(1)}" y="${(Y(py) - sz / 2).toFixed(1)}" width="${sz.toFixed(1)}" height="${sz.toFixed(1)}" rx="${(sz * .32).toFixed(1)}"/>
-      ${sz > 17 ? `<text x="${X(px).toFixed(1)}" y="${Y(py).toFixed(1)}">${x.lab}</text>` : ''}</g>`;
+    const a = X(px) - sz / 2, b = Y(py) - sz / 2, k = sz * .28;
+    h += `<g class="st ${st}" data-id="${x.id}" data-i="${i}" ${free(x) ? `tabindex="${x.id === focusId ? 0 : -1}" role="button" aria-pressed="${on}"` : 'role="img"'} aria-label="Row ${x.row}, seat ${x.lab}, ${stateOf(x)}">
+      <rect x="${a.toFixed(1)}" y="${b.toFixed(1)}" width="${sz.toFixed(1)}" height="${sz.toFixed(1)}" rx="${(sz * .3).toFixed(1)}"/>
+      ${x.sold ? `<line x1="${(a + k).toFixed(1)}" y1="${(b + k).toFixed(1)}" x2="${(a + sz - k).toFixed(1)}" y2="${(b + sz - k).toFixed(1)}"/><line x1="${(a + sz - k).toFixed(1)}" y1="${(b + k).toFixed(1)}" x2="${(a + k).toFixed(1)}" y2="${(b + sz - k).toFixed(1)}"/>` : ''}
+      ${free(x) && sz > 17 ? `<text x="${X(px).toFixed(1)}" y="${Y(py).toFixed(1)}">${x.lab}</text>` : ''}</g>`;
   });
   box.innerHTML = h + '</svg>';
   box.style.setProperty('--c', c);
-  const pick = el => {
-    const id = el.dataset.id;
-    if (picked.includes(id)) picked = picked.filter(x => x !== id);
-    else { picked.push(id); if (picked.length > qty) picked.shift(); }
-    const keep = box.parentElement.scrollLeft; drawSeats(); box.parentElement.scrollLeft = keep;
-  };
-  box.querySelectorAll('.st[tabindex]').forEach(b => {
-    b.onclick = () => pick(b);
-    b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); pick(b); const n = box.querySelector(`[data-id="${b.dataset.id}"]`); if (n) n.focus(); } };
+  box.querySelectorAll('.st[tabindex]').forEach(n => {
+    n.onclick = () => toggle(n.dataset.id);
+    n.onkeydown = e => {
+      if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(n.dataset.id); return; }
+      const d = {ArrowLeft:[-1,0], ArrowRight:[1,0], ArrowUp:[0,-1], ArrowDown:[0,1]}[e.key]; if (!d) return;
+      e.preventDefault();
+      const i = +n.dataset.i, [px, py] = pts[i]; let best = -1, bd = Infinity;
+      s.seats.forEach((y, j) => { if (j === i || !free(y)) return;
+        const dx = pts[j][0] - px, dy = pts[j][1] - py, along = dx * d[0] + dy * d[1], across = Math.abs(dx * d[1]) + Math.abs(dy * d[0]);
+        if (along < 1) return; const score = along + across * 3; if (score < bd){ bd = score; best = j; } });
+      if (best < 0) return;
+      const t = box.querySelector(`[data-i="${best}"]`); n.setAttribute('tabindex', -1); t.setAttribute('tabindex', 0); focusId = t.dataset.id; t.focus();
+    };
   });
+  /* the same seats as a plain list, row by row */
+  const L = $('seatlist'); L.style.setProperty('--c', c);
+  L.innerHTML = rowsOf(s).map(r => `<div class="lrow"><b>Row ${r}</b><div>` + s.seats.filter(x => x.row === r).sort(byNum).map(x => {
+    const on = picked.includes(x.id), st = x.held ? 'held' : x.sold ? 'gone' : on ? 'on' : '';
+    return `<button class="ls ${st}" data-id="${x.id}" ${free(x) ? `aria-pressed="${on}"` : 'disabled'} aria-label="Row ${x.row}, seat ${x.lab}, ${stateOf(x)}">${on ? '✓ ' : ''}${x.lab}</button>`;
+  }).join('') + '</div></div>').join('');
+  L.querySelectorAll('.ls:not([disabled])').forEach(b => b.onclick = () => toggle(b.dataset.id));
   if (scrollToPick){
-    const f = box.querySelector('.st.on');
-    const sc2 = box.parentElement;
+    const f = box.querySelector('.st.on'), sc2 = box.parentElement;
     if (f){ const r = f.getBoundingClientRect(), pr = sc2.getBoundingClientRect(); sc2.scrollLeft += (r.left + r.width / 2) - (pr.left + pr.width / 2); }
     else sc2.scrollLeft = 0;
+    const lf = L.querySelector('.ls.on'); L.scrollTop = lf ? Math.max(0, lf.offsetTop - L.offsetTop - 60) : 0;
   }
+  $('zOut').disabled = zoom <= .75; $('zIn').disabled = zoom >= 1.75;
   drawCart();
 }
 const seatOf = id => cur.seats.find(x => x.id === id);
@@ -739,120 +1108,64 @@ function describe(){
   return rows.map(r => { const ns = ss.filter(x => x.row === r).map(x => x.lab); return 'Row ' + r + ', seat' + (ns.length > 1 ? 's ' + ns.join(', ') : ' ' + ns[0]); }).join(' · ');
 }
 function drawCart(){
-  const t = TIERS[cur.tier], w = $('cWhat');
+  const t = TIERS[cur.tier], w = $('cWhat'), need = qty - picked.length;
   $('cQty').textContent = picked.length + ' of ' + qty + ' seat' + (qty > 1 ? 's' : '') + ' chosen';
   $('cTot').textContent = peso(t.price * picked.length);
-  if (picked.length < qty){ w.textContent = 'Tap ' + (qty - picked.length) + ' more seat' + (qty - picked.length > 1 ? 's' : '') + '.'; w.className = 'what'; }
-  else if (!together()){ w.textContent = describe() + '. Heads up: not side by side.'; w.className = 'what warn'; }
-  else { w.textContent = describe() + (qty > 1 ? ', side by side.' : '.'); w.className = 'what'; }
-  $('hold').disabled = picked.length !== qty;
-  $('hold').textContent = picked.length === qty ? 'Continue · ' + peso(t.price * qty) : 'Choose your seats';
+  if (need > 0){ w.textContent = (picked.length ? describe() + '. ' : '') + 'Choose ' + need + ' more seat' + (need > 1 ? 's' : '') + '.'; w.className = 'what'; }
+  else if (!together()){ w.textContent = describe() + '. These seats are not next to each other.'; w.className = 'what warn'; }
+  else { w.textContent = describe() + (qty > 1 ? ', next to each other.' : '.'); w.className = 'what'; }
+  $('review').disabled = need > 0; $('clr').disabled = !picked.length;
+  $('review').textContent = need > 0 ? 'Choose your seats' : 'Review selection';
 }
-function closeSec(){ cur = null; picked = []; $('right').classList.remove('seating'); paint(); }
-$('back').onclick = closeSec;
+function closeSec(){ cur = null; picked = []; setMode(''); paint(); }
+$('back').onclick = () => { const id = cur && cur.id; closeSec(); const b = id && document.querySelector(`.item[data-id="${id}"]`); if (b) b.focus({preventScroll:true}); };
+$('clr').onclick = () => { picked = []; drawSeats(); };
+document.querySelectorAll('#views button').forEach(b => b.onclick = () => {
+  view = b.dataset.v; document.querySelectorAll('#views button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  $('seatscroll').hidden = view !== 'map'; $('seatlist').hidden = view !== 'list'; $('zoomBox').style.visibility = view === 'map' ? '' : 'hidden';
+  if (cur) drawSeats(true);
+});
+$('zIn').onclick = () => { zoom = Math.min(1.75, zoom + .25); drawSeats(true); };
+$('zOut').onclick = () => { zoom = Math.max(.75, zoom - .25); drawSeats(true); };
 
-/* filters */
 function setQty(n){
   qty = Math.max(1, Math.min(8, n)); $('qN').textContent = qty + ' ticket' + (qty > 1 ? 's' : '');
-  if (cur && !fits(cur)) closeSec(); else if (cur){ picked = bestBlock(cur).map(x => x.id); drawSeats(true); }
+  if (cur && !fits(cur)) closeSec(); else if (cur){ picked = suggest(cur).map(x => x.id); setMode('seating'); drawSeats(true); }
   paint(); drawList();
 }
 $('qMinus').onclick = () => setQty(qty - 1);
 $('qPlus').onclick = () => setQty(qty + 1);
-document.querySelectorAll('#chips .chip').forEach(b => b.onclick = () => {
-  band_ = b.dataset.p; document.querySelectorAll('#chips .chip').forEach(x => x.setAttribute('aria-pressed', x === b));
-  if (cur && !fits(cur)) closeSec(); paint(); drawList();
-});
-document.querySelectorAll('.sort button').forEach(b => b.onclick = () => {
-  sortBy = b.dataset.s; document.querySelectorAll('.sort button').forEach(x => x.setAttribute('aria-pressed', x === b)); drawList();
+document.querySelectorAll('#sort button').forEach(b => b.onclick = () => {
+  sortBy = b.dataset.s; document.querySelectorAll('#sort button').forEach(x => x.setAttribute('aria-pressed', x === b)); drawList();
 });
 
-/* checkout, with the seats held for 8 minutes */
-let holdEnd = 0, holdT = null, qrT = null, method = 'GCash';
-const payLabel = () => 'Pay ' + peso(TIERS[cur.tier].price * qty) + ' with ' + method;
-$('hold').onclick = () => {
+/* step 4: the summary. It ends here. Nothing is held, charged or issued. */
+$('review').onclick = () => {
   const t = TIERS[cur.tier];
-  $('osum').innerHTML = `<div class="r"><span>Event</span><span>Jason Scheff · Fri 12 Feb, 8 PM</span></div>
-    <div class="r"><span>Section</span><span>${cur.name}</span></div>
-    <div class="r"><span>Seats</span><span>${describe()}</span></div>
-    <div class="r"><span>${qty} × ${peso(t.price)}</span><span>${peso(t.price * qty)}</span></div>
-    <div class="r"><span>Booking fee</span><span>₱0</span></div>
-    <div class="r t"><span>Total</span><span>${peso(t.price * qty)}</span></div>`;
-  $('payBtn').textContent = payLabel();
-  $('payView').style.display = ''; $('wallet').classList.remove('on'); $('shTitle').textContent = 'Checkout'; $('err').textContent = '';
-  $('sheet').classList.add('on'); document.body.style.overflow = 'hidden';
-  holdEnd = Date.now() + 8 * 60 * 1000; tick(); clearInterval(holdT); holdT = setInterval(tick, 1000);
+  $('osum').innerHTML = `<div><dt>Event</dt><dd>Jason Scheff · Cebu Coliseum<br>Fri 12 Feb 2027, proposed</dd></div>
+    <div><dt>Category</dt><dd>${t.name}</dd></div>
+    <div><dt>Section</dt><dd>${cur.box ? 'Group ' + cur.g : cur.label + ' block'}</dd></div>
+    <div><dt>Seats</dt><dd>${describe().replace(/ · /g, '<br>')}</dd></div>
+    <div><dt>Quantity</dt><dd>${qty} × ${peso(t.price)}</dd></div>
+    <div><dt>Fees</dt><dd>Not set yet</dd></div>
+    <div class="tot"><dt>Sample total</dt><dd>${peso(t.price * qty)}</dd></div>`;
+  setMode('summary'); $('sumH').focus({preventScroll:true});
+  if (matchMedia('(max-width:980px)').matches) $('right').scrollIntoView({block:'start'});
 };
-function tick(){
-  const ms = Math.max(0, holdEnd - Date.now()), m = Math.floor(ms / 60000), s = Math.floor(ms % 60000 / 1000);
-  $('tLeft').textContent = m + ':' + String(s).padStart(2, '0');
-  $('timer').classList.toggle('low', ms < 60000);
-  if (!ms){ closeSheet(); closeSec(); alert('Your 8 minutes ran out, so the seats went back on sale. Pick again whenever you\'re ready.'); }
-}
-function closeSheet(){ $('sheet').classList.remove('on'); document.body.style.overflow = ''; clearInterval(holdT); clearInterval(qrT); }
-$('shX').onclick = closeSheet;
-$('sheet').addEventListener('click', e => { if (e.target === $('sheet')) closeSheet(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('sheet').classList.contains('on')) closeSheet(); });
-document.querySelectorAll('#pay button').forEach(b => b.onclick = () => {
-  method = b.dataset.m; document.querySelectorAll('#pay button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('payBtn').textContent = payLabel();
-});
-$('payBtn').onclick = () => {
-  const nm = $('fName').value.trim(), mb = $('fMob').value.trim(), em = $('fMail').value.trim();
-  if (nm.length < 3) return $('err').textContent = 'Please enter your full name.';
-  if (mb.replace(/\D/g, '').length < 10) return $('err').textContent = 'Please enter a mobile number we can text.';
-  if (!/^\S+@\S+\.\S+$/.test(em)) return $('err').textContent = 'Please enter a valid email.';
-  clearInterval(holdT);
-  const t = TIERS[cur.tier], seats = [...picked], sec = cur;
-  let o;
-  try { o = TSKDesk.add(SITE, 'JS', {name:nm, mobile:mb, email:em, tier:sec.tier, tierName:t.name, section:sec.name, seats, seatText:describe(), qty, amount:t.price * qty, method, status:'paid'}); }
-  catch (e) { o = {id: 'JS-' + (1041 + Math.floor(Math.random() * 900))}; }
-  showWallet(o, nm, sec, seats);
-  cur = null; picked = []; $('right').classList.remove('seating');
-  build(); drawMap(); drawList(); heat();
+$('back2').onclick = () => { setMode('seating'); drawSeats(true); $('svName').focus({preventScroll:true}); };
+$('clr2').onclick = () => { closeSec(); drawList(); $('qMinus').focus({preventScroll:true}); };
+$('finish').onclick = () => {
+  const t = TIERS[cur.tier], seats = [...picked], sec = cur, text = describe();
+  try { TSKDesk.add(SITE, 'JS', {name:'Preview visitor', tier:sec.tier, tierName:t.name, section:sec.name, seats, seatText:text, qty, amount:t.price * qty, method:'Preview only', status:'paid'}); } catch (e) {}
+  $('stubs').innerHTML = seats.map((id, i) => { const x = sec.seats.find(q => q.id === id); return `<div class="stub">
+    <small>SAMPLE · NOT A TICKET · ${i + 1} of ${seats.length}</small><b>${t.name} · ${sec.box ? 'Group ' + sec.g : sec.label + ' block'}</b><em>${x.row}${x.lab}</em><span>Row ${x.row}, seat ${x.lab} · ${peso(t.price)} sample price</span></div>`; }).join('');
+  cur = null; picked = []; setMode('done');
+  build(); drawMap(); drawList(); $('doneH').focus({preventScroll:true});
 };
+$('again').onclick = () => { setMode(''); paint(); $('qMinus').focus({preventScroll:true}); };
 
-/* the phone ticket: one per seat, with a QR that changes every 20 seconds */
-function showWallet(o, nm, s, seats){
-  $('payView').style.display = 'none'; $('wallet').classList.add('on'); $('shTitle').textContent = 'Your tickets';
-  $('wSub').textContent = 'Order ' + o.id + ' · ' + seats.length + ' ticket' + (seats.length > 1 ? 's' : '') + ', also sent to your email and phone.' + (seats.length > 1 ? ' Swipe to see each seat.' : '');
-  $('tix').innerHTML = seats.map((id, i) => { const x = s.seats.find(q => q.id === id) || {row:'', lab:''}; return `<div class="tk">
-    <div class="tt"><small>Admit one · ${i + 1} of ${seats.length} · ${s.box ? TIERS[s.tier].name : 'Floor'}</small><b>Jason Scheff of Chicago</b><span>Fri 12 Feb 2027 · Gates 6:30 PM · Cebu Coliseum</span></div>
-    <div class="grid3"><div><small>${s.box ? 'Group' : 'Section'}</small><b>${s.box ? s.g : TIERS[s.tier].name.slice(0, 4).toUpperCase() + ' ' + s.label[0]}</b></div><div><small>Row</small><b>${x.row}</b></div><div><small>Seat</small><b>${x.lab}</b></div></div>
-    <div class="qrw"><div class="qr" data-seat="${id}"></div><div class="live"><i></i>Live code · changes every 20 s</div><div class="ref">${o.id}-${i + 1} · ${nm.toUpperCase()}</div></div></div>`; }).join('');
-  const draw = () => document.querySelectorAll('.qr[data-seat]').forEach(q => {
-    try { const c = qrcode(0, 'M'); c.addData('CCC|JS27|' + o.id + '|' + q.dataset.seat + '|' + Math.floor(Date.now() / 20000).toString(36)); c.make(); q.innerHTML = c.createSvgTag({cellSize:4, margin:0, scalable:true}); } catch (e) {}
-  });
-  draw(); clearInterval(qrT); qrT = setInterval(draw, 20000);
-}
-$('done').onclick = closeSheet;
 
-/* calendar file */
-const ics = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Cebu Coliseum//Tickets//EN','BEGIN:VEVENT','UID:jason-scheff-2027@cebucoliseum','DTSTAMP:20261111T000000Z','DTSTART:20270212T120000Z','DTEND:20270212T150000Z','SUMMARY:Jason Scheff of Chicago · Cebu Coliseum','LOCATION:Cebu Coliseum, 128 Sanciangko St., Cebu City','DESCRIPTION:Gates 6:30 PM, show 8:00 PM. Bring your phone ticket and a valid ID.','END:VEVENT','END:VCALENDAR'].join('\r\n'));
-$('cal1').href = ics; $('cal2').href = ics;
-
-/* countdown, and how fast the floor is going */
-const SHOW = new Date('2027-02-12T20:00:00+08:00');
-function count(){
-  let ms = Math.max(0, SHOW - Date.now());
-  const d = Math.floor(ms / 864e5); ms -= d * 864e5; const h = Math.floor(ms / 36e5); ms -= h * 36e5; const m = Math.floor(ms / 6e4), s = Math.floor(ms % 6e4 / 1000);
-  $('cd-d').textContent = d; $('cd-h').textContent = String(h).padStart(2, '0'); $('cd-m').textContent = String(m).padStart(2, '0'); $('cd-s').textContent = String(s).padStart(2, '0');
-}
-count(); setInterval(count, 1000);
-function heat(){
-  const fl = SECS.filter(s => s.floor), cap = fl.reduce((a, s) => a + s.cap, 0), left = fl.reduce((a, s) => a + s.left, 0);
-  const pl = SECS.filter(s => s.tier === 'plat').reduce((a, s) => a + s.left, 0);
-  $('heat').textContent = Math.round(100 * (cap - left) / cap) + '% of floor seats sold · ' + pl + ' Platinum left';
-}
-
-/* sticky buy bar once the hero is gone and the picker isn't on screen */
-const bar = $('buybar'); let heroOut = false, tixIn = false;
-new IntersectionObserver(es => es.forEach(e => {
-  if (e.target.id === 'top') heroOut = !e.isIntersecting; else tixIn = e.isIntersecting;
-  bar.classList.toggle('on', heroOut && !tixIn);
-})).observe($('top'));
-new IntersectionObserver(es => es.forEach(e => { tixIn = e.isIntersecting; bar.classList.toggle('on', heroOut && !tixIn); })).observe($('tickets'));
-
-drawMap(); drawList(); heat();
+drawMap(); drawList(); setMode('');
 </script>
 </body>
 </html>

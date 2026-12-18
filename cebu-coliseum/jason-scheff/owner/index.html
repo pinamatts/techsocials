@@ -196,7 +196,7 @@ function render(){
   $('orders').innerHTML = list.slice(0,8).map(o => `<tr>
     <td><b>${o.id}</b></td><td>${esc(o.name)}</td><td class="hide-s">${o.section ? esc(o.section) + '<br><small>' + esc(o.seatText || '') + '</small>' : o.qty + ' × ' + o.tierName}</td>
     <td class="r">${peso(o.amount)}</td><td class="hide-s">${esc(o.source||'Direct')}</td>
-    <td><span class="pill ${o.status==='in'?'in':''}">${o.status==='in'?'Checked in':'Paid'}</span>${o.live?' <span class="pill new">New</span>':''}</td></tr>`).join('');
+    <td><span class="pill ${o.status==='in'?'in':''}">${o.status==='in'?'Checked in':(o.method==='Preview only'?'Preview, not paid':'Paid')}</span>${o.live?' <span class="pill new">New</span>':''}</td></tr>`).join('');
 }
 function esc(s){ const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
 
