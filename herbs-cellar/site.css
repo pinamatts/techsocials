@@ -121,8 +121,12 @@ h1 em{font-style:italic;color:var(--gold);display:block;line-height:1.08;padding
 @media (max-width:560px){.dish,.dish:nth-child(n){grid-column:span 12}}
 
 /* wine */
-.wine-photo{width:100%;aspect-ratio:21/9;object-fit:cover;object-position:50% 30%;border-radius:var(--r)}
-.wine-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);margin-top:clamp(32px,5vw,60px);align-items:start}
+.wine-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(28px,5vw,80px);row-gap:clamp(28px,4vw,52px);align-items:start}
+.wine-head{align-self:end}
+.wine-photo{margin:0;max-width:594px}
+.wine-photo img{display:block;width:100%;height:auto;border-radius:var(--r)}
+.wine-photo figcaption{margin-top:10px;font-size:13px;color:var(--on-dark-2)}
+.wine-ctrl .tabs{margin-top:0}
 .tabs{display:inline-flex;margin-top:28px;border:1px solid var(--line-d);border-radius:var(--r);padding:3px;gap:3px}
 .tabs button{background:none;border:0;border-radius:2px;min-height:40px;padding:8px 14px;font-weight:600;font-size:15px;color:var(--on-dark-2);cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--on-dark);color:var(--forest)}
@@ -136,7 +140,7 @@ h1 em{font-style:italic;color:var(--gold);display:block;line-height:1.08;padding
 .pairing .btn{margin-top:22px}
 .pairing .small{margin-top:18px;max-width:50ch}
 .said{margin-top:12px;font-size:15px;color:var(--sage)}
-@media (max-width:860px){.wine-grid{grid-template-columns:1fr}.wine-photo{aspect-ratio:16/10}}
+@media (max-width:860px){.wine-grid{grid-template-columns:1fr}}
 
 /* private dining */
 .cellar-story{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
