@@ -1,2 +1,8 @@
 User-agent: *
+Allow: /$
+Allow: /work/
+Allow: /concepts/
+Allow: /portfolio/
 Disallow: /
+
+Sitemap: https://thetechsocials.com/sitemap.xml
