@@ -4,255 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Herbs & Cellar owner desk</title>
+<meta name="theme-color" content="#14261b">
+<title>Owner desk | Herbs & Cellar</title>
 <link rel="icon" href="../img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#f3efe4;--card:#fffdf7;--ink:#18201a;--mute:#5b6352;--line:#ddd5c0;--green:#24402c;--gold:#b8851f;--ok:#1d6b3a;--okbg:#e2f1e3;--warn:#8a5300;--warnbg:#fbedc8;--bad:#a3271a;--badbg:#f7e0db;
-  --disp:"Bodoni Moda",Didot,serif;--body:"Hanken Grotesk",system-ui,sans-serif}
-*{box-sizing:border-box;margin:0;padding:0}
-[hidden]{display:none!important}
-body{font-family:var(--body);background:var(--bg);color:var(--ink);font-size:16.5px;line-height:1.5}
-::selection{background:var(--green);color:#fff}
-button,input,select,textarea{font:inherit;color:inherit}
-:focus-visible{outline:2.5px solid var(--green);outline-offset:2px;border-radius:6px}
-a{color:var(--green)}
-h1,h2{font-family:var(--disp);font-weight:500;letter-spacing:-.02em;line-height:1.1}
-h2{font-size:27px}
-h3{font-size:17.5px;font-weight:700}
-.wrap{max-width:1080px;margin:auto;padding:0 clamp(16px,4vw,32px)}
-.note{background:var(--warnbg);color:var(--warn);font-size:14.5px;padding:10px 0}
-header{background:var(--green);color:#f3efe4;position:sticky;top:0;z-index:10}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:66px}
-header .l{display:flex;align-items:center;gap:12px}
-header img{width:40px;height:40px;border-radius:50%}
-header b{font-family:var(--disp);font-weight:500;font-size:22px}
-.tabs{display:flex;gap:4px;overflow-x:auto;padding-top:16px;scrollbar-width:none;border-bottom:1px solid var(--line)}
-.tabs button{flex:none;border:0;background:none;padding:12px 16px;font-weight:700;color:var(--mute);border-bottom:3px solid transparent;cursor:pointer;margin-bottom:-1px}
-.tabs button[aria-selected=true]{color:var(--green);border-color:var(--green)}
-.tabs .n{background:var(--bad);color:#fff;border-radius:999px;font-size:12.5px;padding:1px 8px;margin-left:6px}
-main{padding:26px 0 80px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,3vw,26px);margin-bottom:18px}
-.card>p.sub{color:var(--mute);margin:4px 0 18px}
-.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;padding:10px 18px;border-radius:999px;border:1.5px solid var(--green);background:var(--green);color:#fff;cursor:pointer;text-decoration:none;font-size:15.5px}
-.btn:hover{background:#19301f}
-.btn.line{background:transparent;color:var(--green)}
-.btn.line:hover{background:rgba(36,64,44,.08)}
-.btn.sm{padding:7px 13px;font-size:14.5px}
-.btn.quiet{border-color:var(--line);background:#fff;color:var(--ink)}
-.btn.quiet:hover{background:#f4f0e4}
-.pill{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--warnbg);color:var(--warn)}
-.pill.confirmed{background:var(--okbg);color:var(--ok)}.pill.declined{background:var(--badbg);color:var(--bad)}.pill.plain{background:#ece6d4;color:var(--mute)}
-.bk{border-top:1px solid var(--line);padding:18px 0;display:grid;grid-template-columns:1fr auto;gap:14px}
-.bk:first-of-type{border-top:0}
-.bk>*{min-width:0}
-.bk h3{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.bk .when{font-family:var(--disp);font-size:22px;margin-top:2px}
-.bk ul{list-style:none;margin-top:8px;color:var(--mute);font-size:15.5px}
-.bk li b{color:var(--ink);font-weight:600}
-.bk .acts{display:flex;flex-direction:column;gap:8px;align-items:stretch;min-width:170px}
-.empty{color:var(--mute);padding:14px 0}
-.stats{display:flex;gap:28px;flex-wrap:wrap;margin-bottom:6px}
-.stats div b{font-family:var(--disp);font-size:30px;font-weight:500;display:block;line-height:1.1}
-.stats div span{color:var(--mute);font-size:14.5px}
-label.f{display:block;font-weight:600;font-size:15px;margin-bottom:14px}
-label.f span{display:block;margin-bottom:6px}
-input[type=text],input[type=number],input[type=date],input:not([type]),select,textarea{width:100%;border:1.5px solid #cfc6ae;border-radius:10px;padding:10px 12px;background:#fff;font-size:16px}
-textarea{min-height:84px;resize:vertical}
-input:focus,select:focus,textarea:focus{outline:0;border-color:var(--green);box-shadow:0 0 0 3px rgba(36,64,44,.14)}
-.grid3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:0 14px}
-.grid3>*{min-width:0}
-.mi{display:grid;grid-template-columns:56px 1fr 120px auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
-.mi>*{min-width:0}
-.mi.off{opacity:.55}
-.mi img,.mi .ph{width:56px;height:56px;border-radius:8px;object-fit:cover;background:#e6dfcb}
-.mi small{color:var(--mute);display:block}
-.mi .p{display:flex;align-items:center;gap:6px;font-weight:700}
-.mi .p input{padding:8px 10px}
-.mi .t{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.sw{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;cursor:pointer;border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;background:#fff}
-.sw input{accent-color:var(--bad);width:16px;height:16px}
-.msg{font-weight:600;min-height:1.4em;margin-top:8px;color:var(--ok)}
-.drop{border:2px dashed #c8bd9d;border-radius:10px;padding:14px;text-align:center;color:var(--mute);cursor:pointer;background:#f7f2e4;margin-bottom:14px}
-.drop input{position:absolute;opacity:0;width:1px;height:1px}
-.drop img{width:90px;height:70px;object-fit:cover;border-radius:6px;margin:0 auto 6px}
-.dates{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.dates span{background:var(--badbg);color:var(--bad);font-weight:700;border-radius:999px;padding:5px 6px 5px 12px;display:inline-flex;gap:6px;align-items:center;font-size:14.5px}
-.dates button{border:0;background:rgba(163,39,26,.15);color:var(--bad);border-radius:50%;width:22px;height:22px;cursor:pointer;font-weight:700;line-height:1}
-.gs{border-top:1px solid var(--line);padding:14px 0;display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
-.gs small{color:var(--mute);display:block}
-.src{display:grid;grid-template-columns:120px 1fr 40px;gap:10px;align-items:center;margin-top:8px;font-size:15px}
-.src i{display:block;height:10px;border-radius:5px;background:var(--green)}
-@media (max-width:680px){.bk{grid-template-columns:1fr}.bk .acts{flex-direction:row;flex-wrap:wrap}.grid3{grid-template-columns:1fr}.mi{grid-template-columns:48px 1fr}.mi img,.mi .ph{width:48px;height:48px}.mi .p,.mi .t{grid-column:1/-1;justify-content:flex-start}.mi .p input{max-width:140px}}
-</style>
+<link rel="stylesheet" href="desk.css">
 </head>
 <body>
-<div class="note"><div class="wrap"><b>Sample mode.</b> Bookings and edits stay in this browser, so open the sample site in another tab and try it. When the site goes live the desk saves for everyone, behind your own login, on any phone.</div></div>
-<header><div class="wrap"><div class="l"><img src="../img/logo-320.webp" alt=""><b>Owner desk</b></div><a class="btn sm" style="background:#f3efe4;color:var(--green);border-color:#f3efe4" href="../" target="hc-site">View the site</a></div></header>
-
-<div class="wrap"><div class="tabs" role="tablist" aria-label="Desk sections">
-  <button role="tab" aria-selected="true" data-t="book">Bookings<span class="n" id="newN" hidden></span></button>
-  <button role="tab" aria-selected="false" data-t="menu">Menu and prices</button>
-  <button role="tab" aria-selected="false" data-t="site">Notice and closed days</button>
-  <button role="tab" aria-selected="false" data-t="guests">Guests</button>
-</div></div>
-
-<main class="wrap">
-  <section data-p="book">
-    <div class="card">
-      <div class="stats" id="stats"></div>
-    </div>
-    <div class="card">
-      <h2>Table requests</h2>
-      <p class="sub">Each request from the website lands here with what the guest wants ready. One tap opens a text to them with the reply already written.</p>
-      <div id="bookings"></div>
-      <p style="margin-top:14px"><button class="btn quiet sm" id="demo" type="button">Add three sample bookings</button></p>
-    </div>
-    <div class="card"><h2>Where bookings come from</h2><p class="sub">Counted from the link each guest used. Put ?src=fb, ?src=ig or ?src=qr on the links you share.</p><div id="sources"></div></div>
-  </section>
-
-  <section data-p="menu" hidden>
-    <div class="card">
-      <h2>Menu and prices</h2>
-      <p class="sub">Type a price and it shows on the site. Tick "sold out" during service and guests see it at once. No developer needed.</p>
-      <div id="menuList"></div>
-      <p class="msg" id="mMsg" role="status"></p>
-    </div>
-    <div class="card">
-      <h2>Add a dish</h2>
-      <form id="addDish" novalidate style="margin-top:14px">
-        <div class="drop" id="dDrop" tabindex="0" role="button" aria-label="Add a photo of the dish"><input type="file" id="dFile" accept="image/*"><span id="dLab">Add a photo (optional). Dishes with a photo get a big tile.</span></div>
-        <div class="grid3">
-          <label class="f"><span>Dish name</span><input name="name" required maxlength="50"></label>
-          <label class="f"><span>Section</span><select name="cat"><option value="share">To share</option><option value="mains">Mains</option><option value="sweet">Sweet</option></select></label>
-          <label class="f"><span>Price (₱)</span><input name="price" type="number" min="0" step="5" inputmode="numeric"></label>
-        </div>
-        <label class="f"><span>One line about it</span><input name="desc" maxlength="110"></label>
-        <label class="sw" style="margin-bottom:16px"><input type="checkbox" name="veg" style="accent-color:var(--ok)">Vegetarian</label><br>
-        <button class="btn" type="submit">Add to the menu</button>
-      </form>
-    </div>
-  </section>
-
-  <section data-p="site" hidden>
-    <div class="card">
-      <h2>The gold notice bar</h2>
-      <p class="sub">One line across the top of the site. Use it for a promo, a holiday schedule or a new dish.</p>
-      <label class="f"><span>What it says</span><textarea id="nText" maxlength="160"></textarea></label>
-      <label class="sw" style="margin-bottom:16px"><input type="checkbox" id="nOn" style="accent-color:var(--ok)">Show the bar on the site</label><br>
-      <button class="btn" id="nSave" type="button">Save the notice</button>
-      <p class="msg" id="nMsg" role="status"></p>
-    </div>
-    <div class="card">
-      <h2>Closed days and private events</h2>
-      <p class="sub">Pick a date and guests can no longer book it online.</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><input type="date" id="cDate" style="max-width:200px"><button class="btn" id="cAdd" type="button">Close this date</button></div>
-      <div class="dates" id="cList"></div>
-    </div>
-  </section>
-
-  <section data-p="guests" hidden>
-    <div class="card">
-      <h2>Dates to invite back</h2>
-      <p class="sub">Guests who ticked "remember this date" when they booked a birthday or an anniversary. Text them two weeks before it comes round again.</p>
-      <div id="dates"></div>
-    </div>
-    <div class="card">
-      <h2>Your guests</h2>
-      <p class="sub">Built from bookings, so you know who is coming back.</p>
-      <div id="guests"></div>
-    </div>
-  </section>
-</main>
-
-<script src="../desk.js"></script>
-<script src="../cms.js"></script>
+<a class="sr" href="#main">Skip to the desk</a>
+<header class="head">
+  <div class="wrap">
+    <a class="brand" href="../">Herbs & Cellar</a>
+    <span class="date" id="clock"></span>
+    <span class="mode"><b>Sample data</b><span>Saved in this browser only. No sign-in, no other devices.</span><a href="../" target="_blank" rel="noopener">Open the guest site</a></span>
+  </div>
+</header>
+<nav class="nav" aria-label="Desk sections">
+  <div class="wrap" id="nav">
+    <button type="button" data-view="today">Today</button>
+    <button type="button" data-view="reservations">Reservations</button>
+    <button type="button" data-view="private" aria-label="Private dining"><span class="long">Private dining</span><span class="short">Private</span></button>
+    <button type="button" data-view="menu">Menu</button>
+    <button type="button" data-view="settings">Settings</button>
+  </div>
+</nav>
+<main id="main"><div class="wrap" id="view"></div></main>
+<dialog class="drawer" id="drawer" aria-labelledby="drawerTitle"></dialog>
+<dialog class="sheet" id="sheet" aria-labelledby="sheetTitle"></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
 <script src="../data.js"></script>
-<script>
-(async () => {
-  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-  const SITE = 'herbs', D = window.HC;
-  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const DL = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  const nice = s => { if (!s) return ''; const x = new Date(s + 'T00:00'); return `${DL[x.getDay()]}, ${MN[x.getMonth()]} ${x.getDate()}`; };
-  const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-  const first = n => String(n || '').trim().split(' ')[0];
-  const sms = (to, body) => 'sms:' + String(to).replace(/[^0-9+]/g, '') + '?&body=' + encodeURIComponent(body);
-  const src = m => /^(data:|https?:)/.test(m.img) ? m.img : `../img/${m.img}-600.webp`;
-
-  $$('.tabs button').forEach(b => b.onclick = () => { $$('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b)); $$('main section').forEach(p => p.hidden = p.dataset.p !== b.dataset.t); });
-
-  // ---------- bookings ----------
-  function drawB() {
-    const all = TSKDesk.list(SITE), today = ymd(new Date());
-    const fresh = all.filter(b => b.status === 'new').length; $('#newN').hidden = !fresh; $('#newN').textContent = fresh;
-    const upcoming = all.filter(b => b.date >= today && b.status !== 'declined');
-    $('#stats').innerHTML = `<div><b>${fresh}</b><span>waiting for your reply</span></div><div><b>${upcoming.length}</b><span>tables coming up</span></div><div><b>${upcoming.reduce((n, b) => n + (+b.pax || 0), 0)}</b><span>guests expected</span></div><div><b>${all.filter(b => (b.preorder || []).length).length}</b><span>with food ordered ahead</span></div>`;
-    $('#bookings').innerHTML = all.map(b => {
-      const yes = `Hi ${first(b.name)}! This is Herbs & Cellar. Your table is confirmed: ${nice(b.date)} at ${b.time}, ${b.pax} ${b.pax == 1 ? 'guest' : 'guests'}, ${b.seat}. Ref ${b.id}.${(b.preorder || []).length ? ' We will have your ' + b.preorder.join(', ') + ' ready.' : ''} See you!`;
-      const no = `Hi ${first(b.name)}! This is Herbs & Cellar. So sorry, we are full on ${nice(b.date)} at ${b.time}. Would another time or day work for you? Ref ${b.id}.`;
-      const rev = `Hi ${first(b.name)}! Thank you for dining at Herbs & Cellar. If you enjoyed it, a short Google review would mean a lot to our team: https://www.google.com/maps/search/?api=1&query=Herbs+and+Cellar+SM+City+Cebu`;
-      return `<article class="bk"><div><h3>${esc(b.id)} · ${esc(b.name)} <span class="pill ${esc(b.status)}">${b.status === 'new' ? 'needs a reply' : esc(b.status)}</span></h3>
-        <p class="when">${esc(nice(b.date))}, ${esc(b.time)} · ${esc(b.pax)} ${b.pax == 1 ? 'guest' : 'guests'}</p>
-        <ul><li><b>${esc(b.seat)}</b>${b.occasion && b.occasion !== 'Just dinner' ? ' · ' + esc(b.occasion) : ''} · ${esc(b.mobile)}</li>
-        ${b.plan ? `<li><b>Cellar plan:</b> ${esc(b.plan)}</li>` : ''}${(b.preorder || []).length ? `<li><b>Have ready:</b> ${esc(b.preorder.join(', '))}</li>` : ''}${b.wine ? `<li><b>Wine:</b> ${esc(b.wine)}</li>` : ''}${b.outBy ? `<li><b>Out by ${esc(b.outBy)}.</b> Pace the kitchen.</li>` : ''}${b.notes ? `<li><b>Note:</b> ${esc(b.notes)}</li>` : ''}
-        <li>Came from ${esc(b.source || 'Direct')}, sent by ${esc(b.channel || 'Website')}</li></ul></div>
-        <div class="acts">${b.status !== 'confirmed' ? `<a class="btn sm" href="${sms(b.mobile, yes)}" data-id="${b.id}" data-s="confirmed">Confirm by text</a>` : `<a class="btn line sm" href="${sms(b.mobile, rev)}">Ask for a review</a>`}${b.status === 'new' ? `<a class="btn quiet sm" href="${sms(b.mobile, no)}" data-id="${b.id}" data-s="declined">Offer another time</a>` : `<button class="btn quiet sm" data-id="${b.id}" data-s="new">Reopen</button>`}</div></article>`;
-    }).join('') || '<p class="empty">No requests yet. Book a table on the sample site and it appears here.</p>';
-    const by = {}; all.forEach(b => by[b.source || 'Direct'] = (by[b.source || 'Direct'] || 0) + 1); const max = Math.max(1, ...Object.values(by));
-    $('#sources').innerHTML = Object.entries(by).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div class="src"><span>${esc(k)}</span><i style="width:${Math.round(v / max * 100)}%"></i><b>${v}</b></div>`).join('') || '<p class="empty">Nothing to count yet.</p>';
-    drawG(all);
-  }
-  $('#bookings').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; TSKDesk.update(SITE, b.dataset.id, { status: b.dataset.s }); setTimeout(drawB, 50); });
-  $('#demo').onclick = () => {
-    const d = n => { const x = new Date(); x.setDate(x.getDate() + n); return ymd(x); };
-    TSKDesk.add(SITE, 'HC', { name: 'Carla Uy', mobile: '0917 555 0142', date: d(1), time: '7 pm', pax: 2, seat: 'Garden dining room', occasion: 'Anniversary', preorder: ['Paella Negra', 'Garden Salad'], wine: 'Albariño or Sauvignon Blanc with the Paella Negra', remember: true, channel: 'Text', source: 'Instagram' });
-    TSKDesk.add(SITE, 'HC', { name: 'Miguel Tan', mobile: '0918 555 0177', date: d(3), time: '6:30 pm', pax: 14, seat: 'The Cellar room', occasion: 'Birthday', plan: 'Birthday, sharing feast, about ₱1,250 a head. We are bringing a cake; A bottle open when we sit', remember: true, channel: 'Messenger', source: 'Facebook' });
-    TSKDesk.add(SITE, 'HC', { name: 'Joy Lim', mobile: '0920 555 0113', date: d(0), time: '5:30 pm', pax: 4, seat: 'Garden dining room', occasion: 'Just dinner', outBy: '6:45 pm', preorder: ['Steak', 'Carbonara'], notes: 'Movie at 7', channel: 'Text', source: 'Google' });
-    drawB();
-  };
-
-  // ---------- guests ----------
-  function drawG(all) {
-    const by = {};
-    all.forEach(b => { const k = String(b.mobile).replace(/\D/g, ''); (by[k] = by[k] || { name: b.name, mobile: b.mobile, n: 0, last: '', rooms: new Set() }); by[k].n++; by[k].rooms.add(b.seat); if (b.date > by[k].last) by[k].last = b.date; });
-    $('#guests').innerHTML = Object.values(by).sort((a, b) => b.n - a.n).map(g => `<div class="gs"><div><b>${esc(g.name)}</b> ${g.n > 1 ? '<span class="pill confirmed">returning</span>' : ''}<small>${g.n} ${g.n === 1 ? 'booking' : 'bookings'} · last ${esc(nice(g.last))} · ${esc([...g.rooms].join(', '))}</small></div><a class="btn quiet sm" href="${sms(g.mobile, `Hi ${first(g.name)}! This is Herbs & Cellar. `)}">Text ${esc(first(g.name))}</a></div>`).join('') || '<p class="empty">Your guest list builds itself as bookings come in.</p>';
-    const rem = all.filter(b => b.remember);
-    $('#dates').innerHTML = rem.map(b => { const x = new Date(b.date + 'T00:00'); const inv = `Hi ${first(b.name)}! This is Herbs & Cellar. Your ${String(b.occasion).toLowerCase()} is coming up again on ${MN[x.getMonth()]} ${x.getDate()}. Shall we save your table? Just reply with the time and number of guests.`; return `<div class="gs"><div><b>${esc(b.name)}</b> · ${esc(b.occasion)}<small>Every ${MN[x.getMonth()]} ${x.getDate()} · last celebrated in the ${esc(b.seat)}</small></div><a class="btn sm" href="${sms(b.mobile, inv)}">Send the invitation</a></div>`; }).join('') || '<p class="empty">None yet. They appear when a guest books a birthday or an anniversary and asks to be reminded.</p>';
-  }
-
-  // ---------- menu ----------
-  let menu = (await TSKCMS.get(SITE, 'menu', null)) || D.menu.map(m => ({ ...m }));
-  const saveM = async t => { await TSKCMS.set(SITE, 'menu', menu); $('#mMsg').textContent = t || 'Saved. The site shows it now.'; };
-  const catName = c => (D.cats.find(x => x[0] === c) || [, c])[1];
-  function drawM() {
-    $('#menuList').innerHTML = menu.map(m => `<div class="mi${m.hidden ? ' off' : ''}" data-id="${m.id}">${m.img ? `<img src="${src(m)}" alt="">` : '<span class="ph"></span>'}<div><b>${esc(m.name)}</b><small>${esc(catName(m.cat))}${m.veg ? ' · vegetarian' : ''}${m.hidden ? ' · hidden from the site' : ''}</small></div>
-      <label class="p" aria-label="Price of ${esc(m.name)} in pesos">₱<input type="number" min="0" step="5" inputmode="numeric" value="${m.price || ''}" placeholder="price" data-a="price"></label>
-      <div class="t"><label class="sw"><input type="checkbox" data-a="out" ${m.out ? 'checked' : ''}>Sold out</label><button class="btn quiet sm" data-a="hide" type="button">${m.hidden ? 'Show' : 'Hide'}</button></div></div>`).join('');
-  }
-  $('#menuList').addEventListener('change', async e => { const row = e.target.closest('.mi'); if (!row) return; const m = menu.find(x => x.id === row.dataset.id); if (e.target.dataset.a === 'price') { m.price = +e.target.value || 0; await saveM(m.price ? `${m.name} now shows ₱${m.price.toLocaleString('en-PH')} on the site.` : `${m.name} shows no price.`); } if (e.target.dataset.a === 'out') { m.out = e.target.checked; await saveM(m.out ? `${m.name} is marked sold out on the site.` : `${m.name} is back on.`); } });
-  $('#menuList').addEventListener('click', async e => { const b = e.target.closest('[data-a=hide]'); if (!b) return; const m = menu.find(x => x.id === b.closest('.mi').dataset.id); m.hidden = !m.hidden; await saveM(m.hidden ? `${m.name} is hidden from the site.` : `${m.name} is showing again.`); drawM(); });
-  let newPhoto = '';
-  const dDrop = $('#dDrop'), dFile = $('#dFile');
-  dDrop.onclick = e => { if (e.target !== dFile) dFile.click(); }; dDrop.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); dFile.click(); } };
-  dFile.onchange = async () => { if (!dFile.files[0]) return; try { newPhoto = await TSKCMS.photo(dFile.files[0], 1200); $('#dLab').innerHTML = `<img src="${newPhoto}" alt="">Photo added. Tap to change it.`; } catch (e) {} dFile.value = ''; };
-  $('#addDish').onsubmit = async e => { e.preventDefault(); const f = e.target; if (!f.name.value.trim()) { f.name.focus(); return; } menu.unshift({ id: 'd-' + Date.now(), cat: f.cat.value, name: f.name.value.trim(), desc: f.desc.value.trim(), price: +f.price.value || 0, veg: f.veg.checked, img: newPhoto || undefined }); await saveM(`${f.name.value.trim()} is on the menu.`); f.reset(); newPhoto = ''; $('#dLab').textContent = 'Add a photo (optional). Dishes with a photo get a big tile.'; drawM(); $('#menuList').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
-  drawM();
-
-  // ---------- notice + closed days ----------
-  let notice = (await TSKCMS.get(SITE, 'notice', null)) || { ...D.notice }, closed = (await TSKCMS.get(SITE, 'closed', [])) || [];
-  $('#nText').value = notice.text; $('#nOn').checked = !!notice.on;
-  $('#nSave').onclick = async () => { notice = { text: $('#nText').value.trim(), on: $('#nOn').checked }; await TSKCMS.set(SITE, 'notice', notice); $('#nMsg').textContent = notice.on && notice.text ? 'Saved. The bar on the site says this now.' : 'Saved. The bar is hidden.'; };
-  const drawC = () => { $('#cList').innerHTML = closed.sort().map(d => `<span>${esc(nice(d))}<button type="button" data-d="${d}" aria-label="Reopen ${esc(nice(d))}">×</button></span>`).join('') || '<span style="background:none;color:var(--mute);font-weight:500;padding-left:0">No closed dates. Guests can book any day.</span>'; };
-  $('#cAdd').onclick = async () => { const d = $('#cDate').value; if (!d) { $('#cDate').focus(); return; } if (!closed.includes(d)) closed.push(d); await TSKCMS.set(SITE, 'closed', closed); $('#cDate').value = ''; drawC(); };
-  $('#cList').onclick = async e => { const b = e.target.closest('button'); if (!b) return; closed = closed.filter(x => x !== b.dataset.d); await TSKCMS.set(SITE, 'closed', closed); drawC(); };
-  drawC();
-
-  addEventListener('storage', drawB); addEventListener('focus', drawB);
-  drawB();
-})();
-</script>
+<script src="../store.js"></script>
+<script src="desk.js"></script>
 </body>
 </html>
