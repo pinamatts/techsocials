@@ -50,7 +50,21 @@
   </figure>
 </div></section>
 
-<section id="work" style="padding-top:0"><div class="wrap">
+<section id="industries" class="inds"><div class="wrap">
+  <div class="ihead"><h2>Industries we have built for</h2><p>Live work is in use by a real business or group. Concepts are samples we built to show what is possible, not client work.</p></div>
+  <ul class="ilist">
+    <li><h3>Food and drinks</h3><p><b>Live</b> <a href="#sys-drinks">5ft Cebu</a></p><p><b>Concepts</b> <a href="concepts/#for-food">13 concepts<span class="vh"> for restaurants and cafés</span></a></p></li>
+    <li><h3>Resorts and travel</h3><p><b>Live</b> <a href="work/tree-rings/">Tree Rings Beach Resort</a></p><p><b>Concepts</b> <a href="concepts/#for-stay">2 concepts<span class="vh"> for resorts and travel</span></a></p></li>
+    <li><h3>Salons and barbers</h3><p><b>Concepts</b> <a href="concepts/#for-beauty">6 concepts<span class="vh"> for salons and barbers</span></a></p></li>
+    <li><h3>Clinics and vets</h3><p><b>Concepts</b> <a href="concepts/#for-clinic">4 concepts<span class="vh"> for clinics and vets</span></a></p></li>
+    <li><h3>Shops and online stores</h3><p><b>Live</b> <a href="https://morningmartph.com/" target="_blank" rel="noopener">Morning Mart PH</a></p><p><b>Concepts</b> <a href="concepts/#for-retail">2 concepts<span class="vh"> for shops</span></a></p></li>
+    <li><h3>Events and venues</h3><p><b>Live</b> <a href="#sys-register">JCI Cebu 79th Induction</a></p><p><b>Concepts</b> <a href="concepts/#for-events">3 concepts<span class="vh"> for events and companies</span></a></p></li>
+    <li><h3>Shipping and logistics</h3><p><b>Live</b> <a href="work/cebu-express/">Cebu Express</a></p></li>
+    <li><h3>Community groups</h3><p><b>Live</b> <a href="work/smile-soap/">Smile Soap</a>, <a href="https://jcip4visayas.com/" target="_blank" rel="noopener">JCI Visayas Area 4</a></p></li>
+  </ul>
+</div></section>
+
+<section id="work" style="padding-top:clamp(44px,6vw,80px)"><div class="wrap">
   <h2>Selected work</h2>
   <p class="lead">Explore live projects, interactive demos, and business website concepts. These three are live and in use. Each has a case study with the problem, our role and what we built.</p>
   <div class="feat">
@@ -93,6 +107,7 @@
   <div class="tabs" role="tablist" aria-label="Kinds of system">
     <button type="button" role="tab" id="tab-booking" aria-controls="sys-booking" aria-selected="true">Booking requests</button>
     <button type="button" role="tab" id="tab-register" aria-controls="sys-register" aria-selected="false">Event registration</button>
+    <button type="button" role="tab" id="tab-drinks" aria-controls="sys-drinks" aria-selected="false">Event drink orders</button>
     <button type="button" role="tab" id="tab-desk" aria-controls="sys-desk" aria-selected="false">Owner front desk</button>
     <button type="button" role="tab" id="tab-tickets" aria-controls="sys-tickets" aria-selected="false">Seat map ticketing</button>
   </div>
@@ -109,6 +124,13 @@
         <img src="portfolio/shots/first79.jpg" srcset="portfolio/shots/first79-600.jpg 600w, portfolio/shots/first79.jpg 1200w" sizes="(max-width: 980px) 92vw, 580px" width="1200" height="750" alt="Registration site for the JCI Cebu 79th Induction" loading="lazy" decoding="async">
       </div>
       <dl class="flow"><div><dt>What the customer does</dt><dd>Chooses a rate, fills in their details and uploads proof of payment.</dd></div><div><dt>What the owner receives</dt><dd>Every registration and its proof of payment on one dashboard, behind a password.</dd></div><div><dt>What is automatic</dt><dd>Which rate applies on which date, including one-day sale prices that open and close on schedule, and the count for limited seats.</dd></div><div><dt>What still needs a person</dt><dd>Checking each proof of payment and confirming the guest. Payments go to the organisation&#x27;s own accounts. The site does not process them.</dd></div></dl>
+    </div>
+    <div class="panel" role="tabpanel" id="sys-drinks" aria-labelledby="tab-drinks" tabindex="0" data-off>
+      <div class="phead">
+        <div><span class="status">Live for 5ft Cebu</span><h3>From a drink order to &quot;ready for pickup&quot;</h3><p>A mobile bar brings a set number of cups to an event. Guests want to know what is left and when their drink is ready, and hosts want a date and a price before they book.</p><p class="small" style="margin-top:12px">5ft Cebu is a drinks and mobile-bar brand in Cebu, working with JCI Cebu: 5% of its profit goes to JCI Cebu&#x27;s community projects, and JCI chapters get 5% off bookings.</p><div class="acts" style="margin-top:14px"><a class="go out" href="https://pinamatts.github.io/5ft-cebu/" target="_blank" rel="noopener">Visit live site</a><a class="go out" href="https://pinamatts.github.io/5ft-cebu/#book" target="_blank" rel="noopener">See the booking page</a></div></div>
+        <img src="portfolio/shots/5ft-book.jpg" srcset="portfolio/shots/5ft-book-600.jpg 600w, portfolio/shots/5ft-book.jpg 1200w" sizes="(max-width: 980px) 92vw, 580px" width="1200" height="750" alt="Booking page for the 5ft Cebu mobile bar, with cup packages, the JCI Cebu collaboration and a date picker" loading="lazy" decoding="async">
+      </div>
+      <dl class="flow"><div><dt>What the customer does</dt><dd>At the event, picks a drink from that event&#x27;s menu, places one order at a time, and follows it by order number. A host picks a free date and time, sees an estimate and sends a booking request.</dd></div><div><dt>What the owner receives</dt><dd>Every order, by number, on the bar staff screen, and every booking request with its date, time, cups and estimate. Staff and the owner sign in with their own passcodes.</dd></div><div><dt>What is automatic</dt><dd>Order numbers, and the count of cups left on every phone, with ordering closed when the cups run out. Times already booked are greyed out, and the estimate takes 5% off for JCI chapters.</dd></div><div><dt>What still needs a person</dt><dd>Making each drink and marking it received, preparing, ready and done. Confirming each booking and its final price, which depends on the request and transport.</dd></div></dl>
     </div>
     <div class="panel" role="tabpanel" id="sys-desk" aria-labelledby="tab-desk" tabindex="0" data-off>
       <div class="phead">
@@ -141,6 +163,10 @@
       <a class="m" href="https://first79.jcicebu.org/" target="_blank" rel="noopener">
         <img src="portfolio/shots/first79.jpg" srcset="portfolio/shots/first79-600.jpg 600w, portfolio/shots/first79.jpg 1200w" sizes="132px" width="1200" height="750" alt="JCI Cebu 79th Induction website" loading="lazy" decoding="async">
         <span><b>JCI Cebu 79th Induction</b><span>Event registration with dated rates, proof of payment and an organiser dashboard.</span><i>Visit live site at first79.jcicebu.org</i></span>
+      </a>
+      <a class="m" href="https://pinamatts.github.io/5ft-cebu/" target="_blank" rel="noopener">
+        <img src="portfolio/shots/5ft-cebu.jpg" srcset="portfolio/shots/5ft-cebu-600.jpg 600w, portfolio/shots/5ft-cebu.jpg 1200w" sizes="132px" width="1200" height="750" alt="5ft Cebu website" loading="lazy" decoding="async">
+        <span><b>5ft Cebu</b><span>A drinks and mobile-bar brand in Cebu, working with JCI Cebu. Guests order drinks at events, and hosts can book the bar.</span><i>Visit live site at pinamatts.github.io/5ft-cebu</i></span>
       </a>
   </div>
 </div></section>

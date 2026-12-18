@@ -45,6 +45,15 @@
       if (to === null) return; e.preventDefault(); pick(tabs[(to + tabs.length) % tabs.length], true);
     });
   });
+  /* links like #sys-drinks open that system's tab */
+  var sysHash = function () {
+    var m = /^#sys-([a-z0-9-]+)$/.exec(location.hash), t = m && $('tab-' + m[1]);
+    if (!t) return; pick(t); t.parentNode.scrollIntoView({ block: 'start' });
+  };
+  if (tabs.length) {
+    window.addEventListener('hashchange', sysHash); sysHash();
+    if (document.readyState !== 'complete') window.addEventListener('load', sysHash);
+  }
 
   /* contact: the page writes a message. The visitor sends it from their own Messenger or text app. */
   var form = $('form');
