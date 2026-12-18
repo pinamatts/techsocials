@@ -3,6 +3,7 @@ Allow: /$
 Allow: /work/
 Allow: /concepts/
 Allow: /portfolio/
+Allow: /roxas-sinadya/
 Disallow: /
 
 Sitemap: https://thetechsocials.com/sitemap.xml
