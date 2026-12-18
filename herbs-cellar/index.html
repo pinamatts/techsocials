@@ -13,7 +13,7 @@
 <link rel="icon" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/icon-192.png">
 <link rel="preload" as="font" type="font/woff2" href="fonts/cormorant-garamond-normal.woff2" crossorigin>
-<link rel="preload" as="image" href="img/hero-plate-1180.webp" imagesrcset="img/hero-plate-640.webp 640w, img/hero-plate-1180.webp 1180w" imagesizes="(max-width:860px) 100vw, 46vw" fetchpriority="high">
+<link rel="preload" as="image" href="video/hero-2.webp" fetchpriority="high">
 <link rel="stylesheet" href="site.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"Herbs & Cellar","servesCuisine":["European fusion","Wine bar"],"telephone":"+639176300603","email":"herbsandcellarcebu@gmail.com","address":{"@type":"PostalAddress","streetAddress":"SM City Cebu, North Wing, Level 2, Kaohsiung Rd, Mabolo","addressLocality":"Cebu City","postalCode":"6000","addressCountry":"PH"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"11:00","closes":"21:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday"],"opens":"10:00","closes":"21:00"}]}
@@ -38,8 +38,13 @@
 
 <main id="main">
 <section class="hero dark" aria-labelledby="h1">
+  <div class="reelwall" role="img" aria-label="Video from the restaurant's reels: the dining room by the window, an 800g porterhouse, a sushi roll torched at the bar in front of the wine racks, chocolate and ice cream under the cellar lamps, and a fish paella">
+    <video class="rw rw-1" muted playsinline loop preload="none" poster="video/hero-1.webp" data-src="video/hero-1.mp4"></video>
+    <video class="rw rw-2" muted playsinline loop preload="none" poster="video/hero-2.webp" data-src="video/hero-2.mp4"></video>
+    <video class="rw rw-3" muted playsinline loop preload="none" poster="video/hero-3.webp" data-src="video/hero-3.mp4"></video>
+  </div>
   <div class="wrap">
-    <div>
+    <div class="hero-copy">
       <p class="where"><b>SM City Cebu, North Wing, Level 2</b><span id="openState"></span></p>
       <h1 id="h1">Garden to table. <em>Cellar to glass.</em></h1>
       <p class="lede">A table for everyday dinners and special evenings at SM City Cebu.</p>
@@ -48,15 +53,41 @@
         <a class="btn line" href="menu/">Explore the menu</a>
       </div>
     </div>
-    <figure class="hero-art">
-      <img class="main" src="img/hero-plate-1180.webp" srcset="img/hero-plate-640.webp 640w, img/hero-plate-1180.webp 1180w" sizes="(max-width:860px) 100vw, 46vw" width="1180" height="1419" alt="A plated dish on the long wooden table in the Cellar room, with the wine wall behind it" fetchpriority="high">
-      <img class="side" src="img/table-spread-600.webp" width="600" height="768" alt="A table with pesto pasta, salmon on risotto, a salad and a coffee" loading="lazy">
-      <figcaption>A plate on the Cellar table</figcaption>
-    </figure>
   </div>
+  <button class="btn vidctl" type="button" id="vidToggle" aria-pressed="false">Pause the videos</button>
 </section>
 
 <div class="notice" id="notice" hidden><div class="wrap"><span id="noticeText"></span><a href="#private">See the Cellar room</a></div></div>
+
+<div class="marquee" aria-hidden="true">
+  <div class="mq-track">
+    <span>800g Porterhouse</span><span>Paella Negra</span><span>Purple Witch</span><span>Mushroom Truffle Pasta</span><span>Blueberry Cheesecake</span><span>Nasi Goreng</span><span>Fish Paella</span>
+    <span>800g Porterhouse</span><span>Paella Negra</span><span>Purple Witch</span><span>Mushroom Truffle Pasta</span><span>Blueberry Cheesecake</span><span>Nasi Goreng</span><span>Fish Paella</span>
+  </div>
+</div>
+
+<section class="dark reels" id="reels" aria-labelledby="reels-h">
+  <div class="wrap reels-head">
+    <div>
+      <h2 id="reels-h">Watch it leave the kitchen.</h2>
+      <p class="lede">Short reels the restaurant posts on Facebook. Tap one to watch it there in full.</p>
+    </div>
+    <div class="rail-ctl">
+      <button class="btn line" type="button" data-rail="-1">Back</button>
+      <button class="btn line" type="button" data-rail="1">More reels</button>
+    </div>
+  </div>
+  <ul class="rail" id="rail">
+    <li><a class="reel" href="https://www.facebook.com/reel/1020785260852413/" target="_blank" rel="noopener"><span class="reel-v"><video muted playsinline loop preload="none" poster="video/reel-porterhouse.webp" data-src="video/reel-porterhouse.mp4" aria-hidden="true"></video></span><span class="reel-t">800g Porterhouse</span><span class="reel-go">Watch on Facebook</span></a></li>
+    <li><a class="reel" href="https://www.facebook.com/reel/1571066674369395/" target="_blank" rel="noopener"><span class="reel-v"><video muted playsinline loop preload="none" poster="video/reel-paella-negra.webp" data-src="video/reel-paella-negra.mp4" aria-hidden="true"></video></span><span class="reel-t">Paella Negra</span><span class="reel-go">Watch on Facebook</span></a></li>
+    <li><a class="reel" href="https://www.facebook.com/reel/1695728895025064/" target="_blank" rel="noopener"><span class="reel-v"><video muted playsinline loop preload="none" poster="video/reel-purple-witch.webp" data-src="video/reel-purple-witch.mp4" aria-hidden="true"></video></span><span class="reel-t">Purple Witch</span><span class="reel-go">Watch on Facebook</span></a></li>
+    <li><a class="reel" href="https://www.facebook.com/reel/1363180862566099/" target="_blank" rel="noopener"><span class="reel-v"><video muted playsinline loop preload="none" poster="video/reel-truffle-pasta.webp" data-src="video/reel-truffle-pasta.mp4" aria-hidden="true"></video></span><span class="reel-t">Mushroom Truffle Pasta</span><span class="reel-go">Watch on Facebook</span></a></li>
+    <li><a class="reel" href="https://www.facebook.com/reel/1007283118798395/" target="_blank" rel="noopener"><span class="reel-v"><video muted playsinline loop preload="none" poster="video/reel-cheesecake.webp" data-src="video/reel-cheesecake.mp4" aria-hidden="true"></video></span><span class="reel-t">Blueberry Cheesecake</span><span class="reel-go">Watch on Facebook</span></a></li>
+    <li><a class="reel" href="https://www.facebook.com/reel/1762395101451756/" target="_blank" rel="noopener"><span class="reel-v"><video muted playsinline loop preload="none" poster="video/reel-nasi-goreng.webp" data-src="video/reel-nasi-goreng.mp4" aria-hidden="true"></video></span><span class="reel-t">Nasi Goreng</span><span class="reel-go">Watch on Facebook</span></a></li>
+    <li><a class="reel" href="https://www.facebook.com/reel/1057004970311917/" target="_blank" rel="noopener"><span class="reel-v"><video muted playsinline loop preload="none" poster="video/reel-fish-paella.webp" data-src="video/reel-fish-paella.mp4" aria-hidden="true"></video></span><span class="reel-t">Fish Paella</span><span class="reel-go">Watch on Facebook</span></a></li>
+    <li><a class="reel" href="https://www.facebook.com/reel/1694102351815268/" target="_blank" rel="noopener"><span class="reel-v"><video muted playsinline loop preload="none" poster="video/reel-the-room.webp" data-src="video/reel-the-room.mp4" aria-hidden="true"></video></span><span class="reel-t">The dining room</span><span class="reel-go">Watch on Facebook</span></a></li>
+  </ul>
+</section>
 
 <section class="cream" id="dishes" aria-labelledby="dishes-h">
   <div class="wrap">
@@ -68,6 +99,22 @@
     <div class="sig-foot">
       <a class="btn forest" href="menu/">See the complete menu</a>
       <p class="small" id="savedCount" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="story" aria-labelledby="story-h">
+  <div class="wrap story-grid">
+    <div class="pour"><canvas id="pourCanvas" aria-hidden="true"></canvas></div>
+    <div class="steps">
+      <div class="step step-intro">
+        <h2 id="story-h">How it came to Cebu.</h2>
+        <p class="lede">Keep scrolling and the glass fills as the story goes.</p>
+      </div>
+      <article class="step"><p class="when">Ormoc, Leyte</p><h3>It started as Ormoc Herbs.</h3><p>A restaurant in Ormoc, known for its hobbit-hole entrance.</p></article>
+      <article class="step"><p class="when">Across Leyte</p><h3>Then four branches.</h3><p>The kitchen grew to four branches around Leyte.</p></article>
+      <article class="step"><p class="when">4 December 2025</p><h3>Then Cebu.</h3><p>Herbs &amp; Cellar opened at SM City Cebu, the first branch inside an SM mall.</p></article>
+      <article class="step step-last"><p class="when">Today</p><h3>A glass is poured for you.</h3><p>Founded by chef Jin Ho Yoo. Garden to table in the kitchen, cellar to glass at the bar.</p><p class="cta"><a class="btn gold" href="#reserve">Reserve a table</a></p></article>
     </div>
   </div>
 </section>
@@ -239,5 +286,6 @@
 <script src="data.js"></script>
 <script src="store.js"></script>
 <script src="site.js"></script>
+<script src="motion.js"></script>
 </body>
 </html>
