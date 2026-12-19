@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karaoke Night · online demo by TechSocials</title>
+<meta name="description" content="A YouTube karaoke for parties: a TV screen, a song queue with play-next, themes and a score. Online demo by TechSocials.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+/* THEMES: each block sets the whole look. Add a new one here and in THEMES (script). */
+:root,[data-theme=neon]{--bg:#0e0b22;--panel:#18143a;--panel2:#221d4a;--line:#322b66;--text:#f6f4ff;--muted:#aaa3d6;--pink:#ff3d8b;--yellow:#ffd23f;--cyan:#3de0ff;--green:#3dffa2;--red:#ff5a5a;--soft:var(--soft);--glass:var(--glass);--onA:#fff;--fd:Bungee,sans-serif;--fw:400;--tsh:0 .06em 0 #ff3d8b,0 0 60px rgba(255,61,139,.4);--sbg:radial-gradient(80vw 60vh at 50% 40%,#2a1d6b 0%,#0e0b22 70%);--g1:rgba(255,61,139,.18);--g2:rgba(61,224,255,.12)}
+[data-theme=sixty]{--bg:#0b0906;--panel:#17130c;--panel2:#221b10;--line:#3d311a;--text:#fbf6ea;--muted:#b9a98a;--pink:#d4af37;--yellow:#f3d27a;--cyan:#e9d9b0;--green:#9be3b0;--red:#e0674f;--soft:#eadfc4;--glass:rgba(11,9,6,.84);--onA:#1a1408;--fd:"Playfair Display",Georgia,serif;--fw:900;--tsh:0 4px 0 rgba(0,0,0,.35),0 0 50px rgba(212,175,55,.35);--sbg:radial-gradient(80vw 65vh at 50% 38%,#3b2b0f 0%,#140f07 55%,#0b0906 80%);--g1:rgba(212,175,55,.16);--g2:rgba(243,210,122,.08)}
+[data-theme=xmas]{--bg:#08180f;--panel:#10261b;--panel2:#163224;--line:#24503a;--text:#f7fff9;--muted:#9cc2ad;--pink:#e63946;--yellow:#ffd166;--cyan:#8fe3c0;--green:#8fe3c0;--red:#ff6b6b;--soft:#d8efe2;--glass:rgba(8,24,15,.84);--onA:#fff;--fd:"Playfair Display",Georgia,serif;--fw:900;--tsh:0 .05em 0 #e63946,0 0 50px rgba(255,209,102,.3);--sbg:radial-gradient(80vw 60vh at 50% 40%,#1f4a33 0%,#08180f 72%);--g1:rgba(230,57,70,.16);--g2:rgba(143,227,192,.1)}
+[data-theme=fiesta]{--bg:#1a0b14;--panel:#2a1320;--panel2:#361a2a;--line:#52283f;--text:#fff7f0;--muted:#d6a9bd;--pink:#ff6b35;--yellow:#ffd23f;--cyan:#2ec4b6;--green:#7be0a0;--red:#ff5a5a;--soft:#f3dce6;--glass:rgba(26,11,20,.84);--onA:#fff;--fd:Bungee,sans-serif;--fw:400;--tsh:0 .06em 0 #ff6b35,0 0 60px rgba(255,107,53,.35);--sbg:radial-gradient(80vw 60vh at 50% 40%,#5a1d3c 0%,#1a0b14 72%);--g1:rgba(255,107,53,.18);--g2:rgba(46,196,182,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--text);font-family:"Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+[data-role=dash] #stage{display:none}
+[data-role=stage] #dash,[data-role=stage] #drawerBtn,[data-role=stage] #toast{display:none}
+[data-role=stage] body{overflow:hidden;background:#000}
+
+/* ---------- dashboard ---------- */
+#dash{min-height:100%;padding:18px 22px 40px;background:radial-gradient(1200px 600px at 85% -10%,var(--g1),transparent 60%),radial-gradient(900px 500px at -10% 110%,var(--g2),transparent 60%)}
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:12px;flex:1;min-width:280px}
+.logo{font-family:var(--fd);font-size:22px;color:var(--yellow);white-space:nowrap}
+.brand input{flex:1;min-width:160px;background:transparent;border:1.5px dashed transparent;border-radius:10px;padding:6px 10px;font-weight:800;font-size:22px}
+.brand input:hover,.brand input:focus{border-color:var(--line);outline:none;background:rgba(255,255,255,.03)}
+.screen-btns{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.status{font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--muted)}
+.status.on{color:var(--green);border-color:rgba(61,255,162,.45)}
+.status.warn{color:var(--yellow);border-color:rgba(255,210,63,.45)}
+.btn{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-weight:700;font-size:15px;white-space:nowrap}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--pink);border-color:var(--pink);color:var(--onA)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);gap:18px;align-items:start}
+.col{display:flex;flex-direction:column;gap:18px;min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
+.label{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.nowbox{display:flex;gap:14px;align-items:center;min-height:86px}
+.nowbox img{width:150px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;flex:none;background:#000}
+.nowbox .who{font-size:13px;font-weight:800;color:var(--yellow);text-transform:uppercase;letter-spacing:.1em}
+.nowbox .t{font-size:19px;font-weight:800;line-height:1.25;margin-top:4px}
+.nowbox.empty{color:var(--muted);font-weight:600}
+.progress{height:6px;background:var(--panel2);border-radius:99px;margin:14px 0 6px;overflow:hidden}
+#prog{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--yellow));transition:width .9s linear}
+.times{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;min-height:16px;margin-bottom:8px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.controls .btn{padding:9px 14px}
+.vol{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:14px;color:var(--muted)}
+.vol input{accent-color:var(--pink);width:120px}
+.field{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;font-weight:600}
+.field:focus{outline:2px solid var(--cyan);outline-offset:1px}
+.sform{display:flex;gap:8px;margin-top:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.chip{background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;color:var(--muted);letter-spacing:0;text-transform:none}
+.chip:hover{color:var(--text);border-color:var(--muted)}
+.chip.hb{color:var(--yellow);border-color:rgba(255,210,63,.55)}
+.results{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:12px}
+.res{background:var(--panel2);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.res .th{position:relative}
+.res img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000}
+.res .d{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.8);font-size:12px;font-weight:700;padding:2px 6px;border-radius:6px}
+.res .d.long{background:var(--red)}
+.res .b{padding:10px 10px 12px;display:flex;flex-direction:column;gap:8px;flex:1}
+.res .tt{font-size:14px;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.res .ch{font-size:12px;color:var(--muted)}
+.res .acts{display:flex;gap:6px;margin-top:auto}
+.res .acts button{flex:1;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-weight:800;font-size:13px}
+.res .acts .add{background:var(--pink);border-color:var(--pink);color:var(--onA)}
+.msg{color:var(--muted);font-weight:600;padding:18px 4px;grid-column:1/-1}
+#queue{list-style:none;display:flex;flex-direction:column;gap:8px;max-height:60vh;overflow:auto}
+#queue li{display:flex;gap:10px;align-items:center;background:var(--panel2);border-radius:12px;padding:8px}
+#queue li.empty-q{background:none;color:var(--muted);font-weight:600;font-size:14px;padding:6px 2px}
+#queue .n{font-family:var(--fd);color:var(--muted);width:22px;text-align:center;flex:none}
+#queue img{width:72px;aspect-ratio:16/9;object-fit:cover;border-radius:6px;flex:none;background:#000}
+#queue .info{flex:1;min-width:0}
+#queue .sg{font-size:12px;font-weight:800;color:var(--yellow);text-transform:uppercase;letter-spacing:.08em;cursor:pointer;background:none;border:none;padding:0}
+#queue .sg.none{color:var(--muted)}
+#queue .tt{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#queue .qa{display:flex;gap:4px;flex:none}
+#queue .qa button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--panel);font-size:13px}
+.opts{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;font-size:13.5px;color:var(--muted);flex-wrap:wrap}
+.opts label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.link{background:none;border:none;color:var(--muted);text-decoration:underline;font-size:13px}
+.help ol{padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.45;color:var(--soft)}
+.help b{color:var(--text)}
+.keys{margin-top:12px;font-size:12.5px;color:var(--muted)}
+kbd{background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-family:inherit;font-size:12px;color:var(--text)}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(30px);opacity:0;background:#fff;color:#111;padding:12px 18px;border-radius:12px;font-weight:700;font-size:14.5px;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:.25s;z-index:50;max-width:min(620px,90vw);text-align:center;pointer-events:none}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.only-one{display:none}
+/* one-screen mode: the video fills the screen, this page becomes a drawer */
+#embedStage{position:fixed;top:0;left:0;bottom:0;width:100%;height:100%;border:0;z-index:1;background:#000;transition:width .25s ease}
+/* with the song list open, the video sits beside it instead of under it, so nothing is cut off */
+body.onescreen.drawer-open #embedStage{width:calc(100% - min(560px,94vw))}
+@media (max-width:900px){body.onescreen.drawer-open #embedStage{width:100%}}
+body.onescreen #dash{position:fixed;top:0;right:0;bottom:0;width:min(560px,94vw);min-height:0;z-index:5;overflow:auto;background:var(--bg);border-left:1px solid var(--line);transform:translateX(100%);transition:transform .25s ease;padding:16px}
+body.onescreen.drawer-open #dash{transform:none}
+body.onescreen .grid{grid-template-columns:1fr}
+body.onescreen .only-one{display:inline-block}
+body.onescreen .no-one{display:none}
+#drawerBtn{position:fixed;right:16px;bottom:16px;z-index:4;display:none;opacity:.35;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px}
+#drawerBtn:hover{opacity:1}
+body.onescreen:not(.drawer-open) #drawerBtn{display:block}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+
+/* ---------- TV stage ---------- */
+#stage{position:fixed;inset:0;background:#000;overflow:hidden}
+#stage.hidecursor{cursor:none}
+#player{position:absolute;inset:0;width:100%;height:100%;border:0}
+#catch{position:absolute;inset:0;z-index:2}
+.layer{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s;padding:5vh 6vw}
+.layer.show{opacity:1;visibility:visible}
+.layer>:not(.confetti){position:relative}
+#idle,#inter,#score{background:var(--sbg)}
+.kicker{font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--cyan);font-size:clamp(14px,2vw,30px)}
+#sTitle{font-family:var(--fd);font-weight:400;font-size:clamp(40px,8vw,150px);line-height:1.02;color:var(--yellow);text-shadow:var(--tsh);margin:2vh 0 3vh;max-width:90vw;overflow-wrap:anywhere}
+.sub{font-size:clamp(16px,2vw,34px);font-weight:700;color:var(--soft);line-height:1.4}
+#sNext{margin-top:5vh;display:flex;flex-direction:column;gap:1vh;font-size:clamp(14px,1.7vw,28px);font-weight:700;color:var(--soft)}
+#sNext b{color:var(--yellow)}
+#iSinger{font-family:var(--fd);font-size:clamp(48px,10vw,190px);line-height:1;color:var(--yellow);text-shadow:var(--tsh);margin:2vh 0;max-width:92vw;overflow-wrap:anywhere}
+#iSong{font-size:clamp(18px,2.6vw,46px);font-weight:800;max-width:80vw}
+#iCount{margin-top:4vh;font-family:var(--fd);font-size:clamp(30px,5vw,90px);color:var(--cyan)}
+#scNum{font-family:var(--fd);font-size:clamp(120px,26vw,460px);line-height:.9;color:var(--yellow);text-shadow:var(--tsh)}
+#scMsg{font-family:var(--fd);font-size:clamp(30px,5vw,96px);color:#fff;margin-top:1vh;min-height:1.1em}
+#scSinger{font-size:clamp(16px,2.2vw,38px);font-weight:700;color:var(--soft);margin-top:1.5vh;max-width:80vw}
+.tag{position:absolute;left:3vw;top:4vh;z-index:3;background:var(--glass);border-left:.4vw solid var(--pink);padding:1.2vh 1.6vw;border-radius:0 1vw 1vw 0;opacity:0;transform:translateX(-30px);transition:.5s;max-width:60vw}
+.tag.show{opacity:1;transform:none}
+.tag b{display:block;font-family:var(--fd);font-weight:400;color:var(--yellow);font-size:clamp(18px,2.6vw,48px);line-height:1.05}
+.tag span{display:block;font-weight:700;font-size:clamp(12px,1.3vw,24px);color:var(--soft);margin-top:.4vh;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.upnext{position:absolute;right:3vw;top:4vh;z-index:3;background:var(--glass);padding:1vh 1.4vw;border-radius:1vw;font-weight:700;font-size:clamp(12px,1.4vw,26px);opacity:0;transition:.5s;max-width:40vw}
+.upnext.show{opacity:1}
+.upnext b{color:var(--yellow)}
+#startOv{z-index:10;background:var(--bg);cursor:pointer}
+#startOv .big{font-family:var(--fd);font-size:clamp(40px,7vw,130px);color:var(--yellow);margin:2vh 0}
+.confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.confetti i{position:absolute;top:-6vh;width:1vw;height:1.6vw;min-width:8px;min-height:12px;opacity:.85;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(118vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){.confetti{display:none}}
+/* theme picker, big number, start modal */
+.themesel{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted)}
+.themesel select,.badgein{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-weight:700;font-size:14px;color:var(--text)}
+.badgein{width:62px;text-align:center}
+.badgeBig{font-family:var(--fd);font-weight:var(--fw);font-size:clamp(110px,22vw,400px);line-height:.85;background:linear-gradient(180deg,#fff6d0 0%,var(--yellow) 35%,var(--pink) 70%,#7a5a10 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 30px rgba(0,0,0,.45));margin-bottom:1vh}
+.badgeBig:empty{display:none}
+[data-theme=sixty] #sTitle{font-style:italic}
+[data-theme=sixty] .confetti i{border-radius:50%;width:.7vw;height:.7vw;min-width:6px;min-height:6px;box-shadow:0 0 12px currentColor}
+.logo,#sTitle,#iSinger,#iCount,#scNum,#scMsg,.tag b,#startOv .big,#queue .n{font-weight:var(--fw)}
+.modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.72)}
+.modal.show{display:flex}
+.mbox{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px;max-width:760px;width:100%;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.mbox h2{font-family:var(--fd);font-weight:var(--fw);font-size:30px;line-height:1.15;color:var(--yellow);margin:4px 0 8px}
+.mbox p{color:var(--soft);font-size:15px;line-height:1.45;min-height:20px}
+.mchoices{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 14px}
+.mcard{text-align:left;background:var(--panel2);border:2px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.mcard:hover{border-color:var(--muted)}
+.mcard.rec{border-color:var(--pink)}
+.mcard b{font-size:20px}
+.mcard span{font-size:14px;line-height:1.45;color:var(--soft)}
+.mcard em{font-style:normal;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--pink);display:none}
+.mcard.rec em{display:block}
+@media (max-width:640px){.mchoices{grid-template-columns:1fr}}
+/* guests' phones */
+.gbox{display:flex;gap:14px;align-items:center}
+.gbox .qr{width:132px;height:132px;image-rendering:pixelated;background:#fff;border-radius:10px;padding:6px;flex:none}
+.gbox p{font-size:13.5px;line-height:1.45;color:var(--soft)}
+.gurl{font-weight:800;font-size:15px;margin:6px 0;word-break:break-all;color:var(--yellow)}
+.gbox p.gmsg{color:var(--muted);font-size:12.5px}
+.tog{display:flex;gap:6px;align-items:center;letter-spacing:0;text-transform:none;font-size:13px;cursor:pointer;color:var(--text)}
+/* TV: big QR on the right, celebration on the left */
+#idle.withqr{padding-right:40vw}
+#idle.withqr #sTitle{font-size:clamp(36px,6.2vw,130px)}
+#idle.withqr .badgeBig{font-size:clamp(100px,17vw,320px)}
+#idle>.sqr{position:absolute;right:4vw;top:50%;transform:translateY(-50%);width:32vw;display:flex;flex-direction:column;align-items:center;gap:1.6vh;background:var(--glass);padding:3vh 2vw;border-radius:2vw;border:2px solid var(--pink);text-align:center;box-shadow:0 2vh 6vh rgba(0,0,0,.5)}
+.sqr img{width:min(26vw,58vh);height:auto;image-rendering:pixelated;background:#fff;border-radius:1vw;padding:1vw;display:block}
+.sqr b{display:block;font-family:var(--fd);font-weight:var(--fw);font-size:clamp(22px,2.8vw,56px);color:var(--yellow);line-height:1.1}
+.sqr small{display:block;font-size:clamp(14px,1.5vw,30px);font-weight:700;color:var(--text)}
+.sqr span{display:block;font-size:clamp(12px,1.1vw,22px);color:var(--soft);word-break:break-all}
+#idle>.sqr.hide{display:none}
+/* small QR in the top-right corner while songs play (idle, countdown and score screens cover it) */
+.cqr{position:absolute;right:2.5vw;top:3.5vh;z-index:3;background:var(--glass);border:1px solid var(--line);border-radius:1vw;padding:.7vw .7vw .5vw;text-align:center;opacity:.93}
+.cqr img{display:block;width:min(12vw,22vh);height:auto;image-rendering:pixelated;background:#fff;border-radius:.5vw;padding:.4vw}
+.cqr span{display:block;margin-top:.5vh;font-weight:800;font-size:clamp(11px,1.1vw,22px);color:var(--yellow);white-space:nowrap}
+.cqr.hide{display:none}
+#stage.cornerqr .upnext{top:calc(3.5vh + min(12vw,22vh) + 5.5vw)}
+.tsc{font-size:12px;opacity:.75;color:inherit;text-decoration:none;margin:0 10px;white-space:nowrap}.tsc:hover{opacity:1;text-decoration:underline}
+</style>
+</head>
+<body>
+
+<div id="dash">
+  <header class="top">
+    <div class="brand"><span class="logo">🎤 Karaoke</span><a class="tsc" href="https://thetechsocials.com/" target="_blank" rel="noopener">Demo by TechSocials</a><input id="partyTitle" maxlength="60" aria-label="Title shown on the TV" title="Click to change what the TV shows"></div>
+    <div class="screen-btns">
+      <label class="themesel no-one" title="Change the look on the laptop and the TV">🎨 <select id="theme" aria-label="Theme"></select></label><input id="badge" class="badgein no-one" maxlength="3" placeholder="60" title="Big number on the TV (leave blank for none)" aria-label="Big number on the TV">
+      <span id="stageStatus" class="status">TV screen not open</span>
+      <button id="openTv" class="btn primary no-one">📺 Open TV screen</button>
+      <button id="oneBtn" class="btn no-one">🖥 One-screen mode</button>
+      <button id="hideBtn" class="btn only-one">Hide list (Q)</button>
+      <button id="exitOne" class="btn ghost only-one">Exit one-screen</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="col">
+      <div class="card">
+        <div class="label"><span>Now singing</span><button id="hbNow" class="chip hb">🎂 Sing Happy Birthday now</button></div>
+        <div id="nowBox" class="nowbox empty"></div>
+        <div class="progress"><div id="prog"></div></div>
+        <div id="times" class="times"></div>
+        <div class="controls">
+          <button id="bPlay" class="btn">▶ Play</button>
+          <button id="bRestart" class="btn">⟲ Restart</button>
+          <button id="bSkip" class="btn">⏭ Next song</button>
+          <button id="bStop" class="btn" title="Stop this song and show the party screen. The queue waits.">■ Stop</button>
+          <label class="vol">🔊 <input id="vol" type="range" min="0" max="100" aria-label="Volume"></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="label"><span>Add a song</span></div>
+        <input id="singer" class="field" placeholder="Who's singing? (optional, shows on the TV)" maxlength="40" autocomplete="off">
+        <form id="sForm" class="sform"><input id="q" class="field" placeholder="Song or artist, or paste any YouTube link" autocomplete="off"><button class="btn primary">Search</button></form>
+        <div class="chips"><button class="chip" data-q="#OPM">OPM</button><button class="chip" data-q="#Bisaya">Bisaya</button><button class="chip" data-q="#Party classics">Party classics</button><button class="chip" data-q="#Love songs">Love songs</button><button class="chip" data-q="#Christmas">Christmas</button><button class="chip" data-q="#all">All songs</button></div>
+        <div id="results" class="results"></div>
+      </div>
+    </section>
+
+    <section class="col">
+      <div class="card">
+        <div class="label"><span>Up next</span><span id="qCount"></span></div>
+        <ol id="queue"></ol>
+        <div class="opts"><label><input type="checkbox" id="optScore"> Show a score after each song</label><button id="clearQ" class="link">Clear queue</button></div>
+      </div>
+      <div class="card">
+        <div class="label"><span>📱 Guests add songs</span><label class="tog"><input type="checkbox" id="optGuests"> On</label></div>
+        <div id="guestBox" class="gbox"></div>
+      </div>
+      <div class="card help no-one">
+        <div class="label"><span>How to use</span></div>
+        <ol>
+          <li><b>Plug in the TV</b> (HDMI). Best setup: the TV as its <b>own screen</b>, not mirrored. (System Settings → Displays → the TV → Use as: Extended display.)</li>
+          <li>Click <b>Open TV screen</b>. If Chrome asks to <b>manage windows</b>, click Allow, then click the button again.</li>
+          <li><b>Click once on the TV</b> to go full screen with sound. Run everything from this laptop.</li>
+          <li>TV mirroring your laptop instead? Use <b>One-screen mode</b>, and press <kbd>Q</kbd> to show or hide this list.</li>
+        </ol>
+        <div class="keys"><kbd>Space</kbd> pause or play · <kbd>N</kbd> next song · <kbd>Q</kbd> song list (one-screen)</div>
+      </div>
+    </section>
+  </main>
+</div>
+<button id="drawerBtn">☰ Songs (Q)</button>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="startModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="mbox">
+    <div class="label"><span>Start the karaoke</span></div>
+    <h2 id="mTitle">How is the TV showing your Mac?</h2>
+    <p id="detect"></p>
+    <div class="mchoices">
+      <button id="mExt" class="mcard"><em>Recommended</em><b>📺 Extended</b><span>The TV is its own screen. Guests see only the video and lyrics; you keep the song list on the laptop.</span></button>
+      <button id="mMir" class="mcard"><em>Detected</em><b>🪞 Mirrored</b><span>The TV shows the same picture as the laptop. The video fills the screen; press Q to show or hide the song list.</span></button>
+    </div>
+    <button id="mSkip" class="link">Add songs first, choose later</button>
+  </div>
+</div>
+
+<div id="stage">
+  <div id="player"></div>
+  <div id="catch"></div>
+  <div id="cQr" class="cqr hide"><img alt="QR code to add songs"><span>📱 Add a song</span></div>
+  <div id="idle" class="layer show"><div class="confetti"></div><div id="badgeBig" class="badgeBig"></div><div class="kicker" id="sKick">Karaoke night</div><h1 id="sTitle">Happy Birthday!</h1><div class="sub">Pick your song on the laptop 🎤</div><div id="sNext"></div><div id="sQr" class="sqr hide"><b>📱 Add your song!</b><img alt="QR code to add songs"><small>Point your phone camera here</small><span></span></div></div>
+  <div id="inter" class="layer"><div class="kicker" id="iKick">Next singer</div><div id="iSinger"></div><div id="iSong"></div><div id="iCount"></div></div>
+  <div id="score" class="layer"><div class="confetti"></div><div class="kicker">Your score</div><div id="scNum">0</div><div id="scMsg"></div><div id="scSinger"></div></div>
+  <div id="tag" class="tag"><b id="tSinger"></b><span id="tSong"></span></div>
+  <div id="upnext" class="upnext"></div>
+  <div id="startOv" class="layer show"><div class="kicker">TV screen ready</div><div class="big">Click to start</div><div class="sub">One click here turns on full screen and sound.<br>Then run everything from the laptop.</div></div>
+</div>
+
+<script>
+const HASH = location.hash;
+const ROLE = HASH.startsWith('#stage') ? 'stage' : 'dash';
+const ONLINE = true; let SONGBOOK = [];
+fetch('songbook.json').then(r => r.json()).then(j => { SONGBOOK = j; }).catch(() => {});
+const EMBED = HASH === '#stage-embedded';
+document.documentElement.dataset.role = ROLE;
+document.title = ROLE === 'stage' ? 'Karaoke · TV' : 'Karaoke Night';
+const ch = new BroadcastChannel('karaoke');
+const send = (type, data = {}) => ch.postMessage({ from: ROLE, type, ...data });
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = t => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+
+const THEMES = {
+  sixty:  { name: '60th Birthday · gold', title: 'Happy 60th Birthday!', badge: '60', kicker: n => n ? `Celebrating ${n} wonderful years` : 'Karaoke night', conf: ['#d4af37', '#f3d27a', '#fff6d8', '#b8860b', '#ffffff'] },
+  neon:   { name: 'Karaoke Night · neon', title: 'Karaoke Night!', badge: '', kicker: () => 'Karaoke night', conf: ['#ff3d8b', '#ffd23f', '#3de0ff', '#3dffa2', '#ffffff'] },
+  xmas:   { name: 'Christmas Party', title: 'Merry Christmas!', badge: '', kicker: () => 'Christmas karaoke', conf: ['#e63946', '#ffd166', '#ffffff', '#2a9d8f', '#8fe3c0'] },
+  fiesta: { name: 'Fiesta', title: 'Fiesta Karaoke!', badge: '', kicker: () => 'Sing it loud', conf: ['#ff6b35', '#ffd23f', '#2ec4b6', '#ff3d8b', '#ffffff'] },
+};
+let curTheme = null;
+function setTheme(id) {
+  if (!THEMES[id]) id = 'sixty';
+  document.documentElement.dataset.theme = id;
+  if (curTheme === id) return;
+  curTheme = id;
+  const cols = THEMES[id].conf;
+  document.querySelectorAll('.confetti').forEach(el => {
+    let h = '';
+    for (let i = 0; i < 40; i++) h += `<i style="left:${(Math.random() * 100).toFixed(1)}%;background:${cols[i % 5]};color:${cols[i % 5]};animation-duration:${(6 + Math.random() * 7).toFixed(1)}s;animation-delay:${(-Math.random() * 12).toFixed(1)}s"></i>`;
+    el.innerHTML = h;
+  });
+}
+setTheme('sixty');
+const qrCache = {};
+function qrSrc(text) {
+  if (qrCache[text]) return qrCache[text];
+  try { const q = qrcode(0, 'H'); q.addData(text); q.make(); return (qrCache[text] = q.createDataURL(8, 2)); } catch (e) { return null; }
+}
+
+if (ROLE === 'stage') initStage(); else initDash();
+
+/* ================= DASHBOARD ================= */
+function initDash() {
+  const KEY = 'karaoke-online-v1';
+  const S = { guestsOpen: true, reqBoot: '', reqSince: 0, theme: 'neon', badge: '', title: 'Karaoke Night!', queue: [], now: null, showScore: true, vol: 100, lastTime: 0 };
+  try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  if (!THEMES[S.theme]) S.theme = 'sixty';
+  if (S.title === 'Happy Birthday!') S.title = THEMES[S.theme].title;
+  setTheme(S.theme);
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+  setInterval(save, 5000);
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  let stageSeen = 0, stageUnlocked = false, stageEmbedded = false, playing = false;
+  let screens = null, embed = null, onescreen = false, lastResults = [];
+
+  const partyTitle = $('#partyTitle');
+  partyTitle.value = S.title;
+  partyTitle.addEventListener('input', () => { S.title = partyTitle.value; save(); sendMeta(); });
+  $('#optScore').checked = S.showScore;
+  $('#optScore').onchange = e => { S.showScore = e.target.checked; save(); sendMeta(); };
+  $('#vol').value = S.vol;
+  $('#vol').oninput = e => { S.vol = +e.target.value; save(); send('volume', { v: S.vol }); };
+
+  const upnext = () => S.queue.slice(0, 3).map(q => ({ singer: q.singer, title: q.title }));
+  let guestUrl = null;
+  const meta = () => ({ title: S.title, upnext: upnext(), showScore: S.showScore, vol: S.vol, theme: S.theme, badge: S.badge, guestUrl, guestsOpen: S.guestsOpen });
+  const sel = $('#theme'), badgeIn = $('#badge');
+  sel.innerHTML = Object.entries(THEMES).map(([k, t]) => `<option value="${k}">${esc(t.name)}</option>`).join('');
+  sel.value = S.theme; badgeIn.value = S.badge;
+  sel.onchange = () => {
+    const isDefault = !S.title.trim() || Object.values(THEMES).some(t => t.title === S.title);
+    S.theme = sel.value; const t = THEMES[S.theme];
+    if (isDefault) { S.title = t.title; partyTitle.value = S.title; }
+    S.badge = t.badge; badgeIn.value = S.badge;
+    setTheme(S.theme); save(); sendMeta();
+  };
+  badgeIn.addEventListener('input', () => { S.badge = badgeIn.value.trim(); save(); sendMeta(); });
+  const sendMeta = () => { send('meta', meta()); pushState(); };
+  const alive = () => Date.now() - stageSeen < 6000;
+
+  function playNow(item, start = 0) {
+    S.now = item; S.lastTime = start; playing = false; save();
+    send('load', { item, start, ...meta() });
+    render();
+  }
+  function next() {
+    const it = S.queue.shift();
+    if (it) playNow(it);
+    else { S.now = null; S.lastTime = 0; playing = false; save(); send('stop'); sendMeta(); render(); }
+  }
+  function enqueue(item, front, quiet) {
+    if (!S.now) { playNow(item); sendMeta(); if (!quiet) toast(alive() ? `Playing now: ${item.title}` : `Ready to play. Open the TV screen to start.`); return; }
+    front ? S.queue.unshift(item) : S.queue.push(item);
+    save(); render(); sendMeta();
+    if (!quiet) toast(front ? `Plays next: ${item.title}` : `Added to the queue (#${S.queue.length})`);
+  }
+  function add(r, front) {
+    const singer = $('#singer').value.trim();
+    enqueue({ id: uid(), vid: r.vid, title: r.title, channel: r.channel || '', dur: r.dur || '', thumb: r.thumb || `https://i.ytimg.com/vi/${r.vid}/mqdefault.jpg`, singer }, front);
+    $('#singer').value = '';
+  }
+
+  function updPlay() { $('#bPlay').textContent = (S.now && playing) ? '⏸ Pause' : '▶ Play'; }
+  function render() {
+    const nb = $('#nowBox');
+    if (S.now) {
+      nb.className = 'nowbox';
+      nb.innerHTML = `<img src="${esc(S.now.thumb)}" alt=""><div><div class="who">🎤 ${S.now.singer ? esc(S.now.singer) : 'Now playing'}</div><div class="t">${esc(S.now.title)}</div></div>`;
+    } else {
+      nb.className = 'nowbox empty';
+      nb.textContent = 'Nothing playing. Search a song below and press Add.';
+      $('#prog').style.width = '0'; $('#times').textContent = '';
+    }
+    updPlay();
+    const ol = $('#queue'), n = S.queue.length;
+    $('#qCount').textContent = n ? n + (n > 1 ? ' songs' : ' song') : '';
+    ol.innerHTML = n ? S.queue.map((q, i) => `<li data-i="${i}"><span class="n">${i + 1}</span><img src="${esc(q.thumb)}" alt=""><div class="info"><button class="sg ${q.singer ? '' : 'none'}" data-act="name" title="Change the singer">${q.singer ? esc(q.singer) : '+ add singer'}</button><div class="tt" title="${esc(q.title)}">${esc(q.title)}</div></div><div class="qa"><button data-act="now" title="Play now">▶</button><button data-act="up" title="Move up">↑</button><button data-act="down" title="Move down">↓</button><button data-act="del" title="Remove">✕</button></div></li>`).join('')
+      : '<li class="empty-q">No songs waiting. Add some!</li>';
+    pushState();
+  }
+
+  $('#queue').addEventListener('click', e => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const i = +b.closest('li').dataset.i, q = S.queue;
+    switch (b.dataset.act) {
+      case 'up': if (i > 0) [q[i - 1], q[i]] = [q[i], q[i - 1]]; break;
+      case 'down': if (i < q.length - 1) [q[i + 1], q[i]] = [q[i], q[i + 1]]; break;
+      case 'del': q.splice(i, 1); break;
+      case 'now': { const [it] = q.splice(i, 1); playNow(it); sendMeta(); return; }
+      case 'name': { const v = prompt('Who is singing this one?', q[i].singer || ''); if (v === null) return; q[i].singer = v.trim(); break; }
+    }
+    save(); render(); sendMeta();
+  });
+  $('#clearQ').onclick = () => { if (S.queue.length && confirm('Clear all songs waiting in the queue?')) { S.queue = []; save(); render(); sendMeta(); } };
+
+  $('#bPlay').onclick = () => { if (!S.now) { if (S.queue.length) next(); else toast('Add a song first.'); return; } send(playing ? 'pause' : 'play'); };
+  $('#bRestart').onclick = () => { if (S.now) send('restart'); };
+  $('#bSkip').onclick = () => next();
+  $('#bStop').onclick = () => { S.now = null; S.lastTime = 0; playing = false; save(); send('stop'); sendMeta(); render(); };
+
+  const HB = { vid: 'Qohv5RF3WaE', title: 'Happy Birthday to You (Karaoke)', channel: 'RyScape Studio', dur: '1:21', thumb: 'https://i.ytimg.com/vi/Qohv5RF3WaE/mqdefault.jpg' };
+  $('#hbNow').onclick = () => {
+    if (S.now && S.now.vid !== HB.vid) {
+      if (!confirm('Stop this song and sing Happy Birthday now? This song goes back to the top of the queue.')) return;
+      S.queue.unshift(S.now);
+    }
+    playNow({ ...HB, id: uid(), singer: 'Everyone!' }); sendMeta();
+  };
+
+  // search
+  const ytId = s => { const m = s.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/); return m ? m[1] : null; };
+  const durSec = d => d ? d.split(':').reduce((a, b) => a * 60 + (+b || 0), 0) : 0;
+  let ctrl = null;
+  async function search(q) {
+    q = q.trim(); if (!q) return;
+    const id = ytId(q), box = $('#results');
+    box.innerHTML = '<div class="msg">Looking…</div>';
+    ctrl?.abort(); ctrl = new AbortController();
+    try {
+      if (!SONGBOOK.length) SONGBOOK = await (await fetch('songbook.json', { signal: ctrl.signal })).json();
+      const norm = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ');
+      const words = norm(q.replace(/^#/, '')).split(/\s+/).filter(Boolean);
+      const book = SONGBOOK.map(x => ({ ...x, title: x.song + ' · ' + x.artist }));
+      let res = id ? [] : q === '#all' ? book : q.startsWith('#') ? book.filter(x => x.group === q.slice(1))
+        : book.filter(x => { const h = norm(x.song + ' ' + x.artist + ' ' + x.group); return words.every(w => h.includes(w)); });
+      if (id) { const hit = res.find(x => x.vid === id); res = [hit || { vid: id, title: 'YouTube video', channel: '', dur: '', thumb: `https://i.ytimg.com/vi/${id}/mqdefault.jpg` }]; }
+      lastResults = res;
+      if (!res.length) { box.innerHTML = '<div class="msg">That song is not in this demo song book. Paste a YouTube link to any karaoke video instead. At a real party the app searches all of YouTube.</div>'; return; }
+      box.innerHTML = res.map((x, i) => {
+        const long = durSec(x.dur) > 900;
+        return `<div class="res"><div class="th"><img loading="lazy" src="${esc(x.thumb)}" alt="">${x.dur ? `<span class="d ${long ? 'long' : ''}">${esc(x.dur)}</span>` : ''}</div><div class="b"><div class="tt" title="${esc(x.title)}">${esc(x.title)}</div><div class="ch">${esc(x.channel)}${long ? ' · long mix' : ''}</div><div class="acts"><button class="add" data-i="${i}" data-m="add">+ Add</button><button data-i="${i}" data-m="next">Play next</button></div></div></div>`;
+      }).join('');
+    } catch (e) {
+      if (e.name === 'AbortError') return;
+      box.innerHTML = `<div class="msg">Couldn't reach YouTube (${esc(e.message)}). Check the Wi-Fi and that the Karaoke window is still open, then try again.</div>`;
+    }
+  }
+  $('#results').addEventListener('click', e => { const b = e.target.closest('button[data-m]'); if (b) add(lastResults[+b.dataset.i], b.dataset.m === 'next'); });
+  $('#sForm').addEventListener('submit', e => { e.preventDefault(); search($('#q').value); });
+  document.querySelectorAll('.chip[data-q]').forEach(c => c.onclick = () => { $('#q').value = c.dataset.q; search(c.dataset.q); });
+
+  // messages from the TV
+  ch.onmessage = ({ data: m }) => {
+    if (m.from !== 'stage') return;
+    stageSeen = Date.now();
+    if ('unlocked' in m) stageUnlocked = !!m.unlocked;
+    if ('embedded' in m) stageEmbedded = !!m.embedded;
+    switch (m.type) {
+      case 'hello':
+        sendMeta();
+        if (S.now) send('load', { item: S.now, start: S.lastTime || 0, ...meta() });
+        break;
+      case 'time':
+        if (S.now && m.vid === S.now.vid) {
+          S.lastTime = m.cur;
+          if (m.dur > 0) { $('#prog').style.width = Math.min(100, m.cur / m.dur * 100).toFixed(2) + '%'; $('#times').textContent = fmt(m.cur) + ' / ' + fmt(m.dur); }
+        }
+        break;
+      case 'playing': playing = true; updPlay(); break;
+      case 'paused': playing = false; updPlay(); break;
+      case 'ended': if (S.now && m.vid === S.now.vid) next(); break;
+      case 'error':
+        if (S.now && m.vid === S.now.vid) {
+          toast(m.code == 101 || m.code == 150 ? `"${S.now.title}" only plays on YouTube itself. Skipping to the next song — pick another version.` : `That video wouldn't play (error ${m.code}). Skipping.`, 6000);
+          next();
+        }
+        break;
+    }
+    updStatus();
+  };
+  function updStatus() {
+    const el = $('#stageStatus');
+    if (!alive()) { el.className = 'status'; el.textContent = 'TV screen not open'; }
+    else if (stageEmbedded) { el.className = 'status on'; el.textContent = 'One-screen mode'; }
+    else if (!stageUnlocked) { el.className = 'status warn'; el.textContent = 'TV open · click it once to start'; }
+    else { el.className = 'status on'; el.textContent = 'TV connected ✓'; }
+  }
+  setInterval(updStatus, 1000);
+
+  // open the TV window on the second screen
+  async function getScreens() {
+    if (screens) return screens;
+    if (!('getScreenDetails' in window)) return null;
+    try { screens = await window.getScreenDetails(); } catch (e) { screens = null; }
+    return screens;
+  }
+  try { navigator.permissions.query({ name: 'window-management' }).then(p => { if (p.state === 'granted') getScreens(); }).catch(() => {}); } catch (e) {}
+  function tvFeatures(sd) {
+    if (!sd || sd.screens.length < 2) return null;
+    const ext = sd.screens.find(s => s !== sd.currentScreen && !s.isInternal) || sd.screens.find(s => s !== sd.currentScreen);
+    return ext ? `popup,left=${ext.availLeft},top=${ext.availTop},width=${ext.availWidth},height=${ext.availHeight}` : null;
+  }
+  async function openTv() {
+    if (window.screen.isExtended === false) { toast('Only one screen found. If the TV is mirroring your laptop, use One-screen mode.', 6000); return; }
+    const sd = screens || await getScreens();
+    const f = tvFeatures(sd);
+    const w = window.open(location.pathname + '#stage', 'karaoke-tv', f || 'popup,width=1280,height=720');
+    if (!w) { toast('Chrome held the window back. Click "Open TV screen" once more.', 5000); return; }
+    try { w.focus(); } catch (e) {}
+    toast(f ? 'TV screen opened. Click once on the TV for full screen and sound.' : 'Drag the new window onto the TV, then click it once for full screen and sound.', 7000);
+  }
+  $('#openTv').onclick = openTv;
+
+  // one-screen (mirrored) mode
+  function enterOne() {
+    send('close');
+    onescreen = true;
+    document.body.classList.add('onescreen', 'drawer-open');
+    if (!embed) {
+      embed = document.createElement('iframe');
+      embed.id = 'embedStage'; embed.allow = 'autoplay; fullscreen; encrypted-media';
+      embed.src = location.pathname + '#stage-embedded';
+      document.body.prepend(embed);
+    }
+    document.documentElement.requestFullscreen?.().catch(() => {});
+    toast('Press Q to show or hide the song list.', 5000);
+  }
+  function exitOne() {
+    onescreen = false;
+    document.body.classList.remove('onescreen', 'drawer-open');
+    embed?.remove(); embed = null; stageSeen = 0; playing = false; updPlay();
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  }
+  const toggleDrawer = force => { if (onescreen) document.body.classList.toggle('drawer-open', force); };
+  $('#oneBtn').onclick = enterOne;
+  $('#exitOne').onclick = exitOne;
+  $('#hideBtn').onclick = () => toggleDrawer(false);
+  $('#drawerBtn').onclick = () => toggleDrawer(true);
+  window.addEventListener('message', e => { if (e.origin === location.origin && e.data === 'karaoke:toggle') toggleDrawer(); });
+
+  document.addEventListener('keydown', e => {
+    if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || modalOpen()) return;
+    if (e.key === 'q' || e.key === 'Q') { toggleDrawer(); e.preventDefault(); }
+    else if (e.key === ' ') { e.preventDefault(); $('#bPlay').click(); }
+    else if (e.key === 'n' || e.key === 'N') next();
+  });
+
+  let tt;
+  function toast(t, ms = 3500) { const el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('show'), ms); }
+
+  // ---- guests add songs from their phones ----
+  var pushT;
+  function pushState() {
+    if (ONLINE) return;
+    clearTimeout(pushT);
+    pushT = setTimeout(() => {
+      fetch('/api/state', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+        title: S.title, theme: S.theme, badge: S.badge, open: S.guestsOpen,
+        now: S.now ? { singer: S.now.singer, title: S.now.title } : null,
+        queue: S.queue.slice(0, 40).map(q => ({ singer: q.singer, title: q.title })) }) }).catch(() => {});
+    }, 300);
+  }
+  function renderGuest() {
+    const box = $('#guestBox');
+    if (ONLINE) { box.innerHTML = '<p class="gmsg">At a party, the host runs this app on a laptop and a QR code shows here and on the TV. Guests on the same Wi-Fi scan it, search for a song on their phone and it joins the queue. This online demo has no party laptop, so phone requests are switched off.</p>'; return; }
+    if (!guestUrl) { box.innerHTML = '<p class="gmsg">Connect the Mac to Wi-Fi so guests can add songs from their phones.</p>'; return; }
+    if (!S.guestsOpen) { box.innerHTML = '<p class="gmsg">Phone requests are paused. Tick “On” to open them again.</p>'; return; }
+    const src = qrSrc(guestUrl);
+    box.innerHTML = `${src ? `<img class="qr" src="${src}" alt="QR code to add songs">` : ''}<div><p>Guests on the <b>same Wi-Fi</b> scan this (it's on the TV too), or type:</p><div class="gurl">${esc(guestUrl)}</div><p class="gmsg">Their songs join the end of the queue. Remove any with ✕.</p></div>`;
+  }
+  async function loadInfo() {
+    if (ONLINE) return;
+    try { const j = await (await fetch('/api/info', { cache: 'no-store' })).json(); if (j.guest_url !== guestUrl) { guestUrl = j.guest_url; renderGuest(); sendMeta(); } } catch (e) {}
+  }
+  $('#optGuests').checked = S.guestsOpen;
+  $('#optGuests').onchange = e => { S.guestsOpen = e.target.checked; save(); renderGuest(); sendMeta(); };
+  async function pollRequests() {
+    if (ONLINE) return;
+    try {
+      const j = await (await fetch('/api/requests?since=' + S.reqSince, { cache: 'no-store' })).json();
+      if (j.boot !== S.reqBoot) { S.reqBoot = j.boot; S.reqSince = 0; save(); return; }
+      for (const r of j.items || []) {
+        S.reqSince = Math.max(S.reqSince, r.rid);
+        if (!S.guestsOpen) continue;
+        enqueue({ id: uid(), vid: r.vid, title: r.title, channel: r.channel, dur: r.dur, thumb: r.thumb, singer: r.singer, guest: true }, false, true);
+        toast(`📱 ${r.singer || 'A guest'} added: ${r.title}`, 5000);
+      }
+      save();
+    } catch (e) {}
+  }
+  renderGuest(); loadInfo();
+  setInterval(loadInfo, 15000);
+  setInterval(pollRequests, 2000);
+
+  // start screen: choose extended or mirrored every time the app opens
+  const modal = $('#startModal');
+  const modalOpen = () => modal.classList.contains('show');
+  function detect() {
+    const ext = window.screen.isExtended;
+    $('#mExt').classList.toggle('rec', ext !== false);
+    $('#mMir').classList.toggle('rec', ext === false);
+    $('#detect').textContent = ext === true ? '✓ Your Mac sees the TV as a second screen, so Extended will work.'
+      : ext === false ? 'Your Mac sees only one screen: the TV is mirroring, or it is not plugged in yet. Pick Mirrored, or press ⌘ + F1 on the Mac to switch the TV to Extended.'
+      : 'Pick how the TV is set up.';
+  }
+  detect();
+  try { window.screen.addEventListener('change', detect); } catch (e) {}
+  const hideModal = () => modal.classList.remove('show');
+  $('#mExt').onclick = () => { hideModal(); openTv(); };
+  $('#mMir').onclick = () => { hideModal(); enterOne(); };
+  $('#mSkip').onclick = hideModal;
+  modal.classList.add('show');
+
+  render(); send('ping'); updStatus();
+}
+
+/* ================= TV STAGE ================= */
+function initStage() {
+  let player = null, ready = false, pending = null, cur = null, scoring = false, unlocked = EMBED;
+  let title = 'Happy 60th Birthday!', upnext = [], showScore = true, vol = 100, theme = 'sixty', badge = '60', guestUrl = null, guestsOpen = true;
+  let interT, countT, scoreT, tagT;
+  const tag = $('#tag'), up = $('#upnext');
+  const show = (sel, on) => $(sel).classList.toggle('show', on);
+  if (EMBED) show('#startOv', false); else $('#stage').classList.add('hidecursor');
+
+  function setIdle() {
+    $('#sTitle').textContent = title || 'Karaoke Night';
+    $('#badgeBig').textContent = badge || '';
+    $('#sKick').textContent = (THEMES[theme] || THEMES.sixty).kicker(badge);
+    updQr();
+    $('#sNext').innerHTML = upnext.length ? '<div class="kicker" style="margin-bottom:1vh">Up next</div>' + upnext.map(u => `<div>${u.singer ? `<b>${esc(u.singer)}</b> · ` : ''}${esc(u.title)}</div>`).join('') : '';
+  }
+  function updQr() {
+    const qbox = $('#sQr'), corner = $('#cQr'), src = guestUrl && guestsOpen ? qrSrc(guestUrl) : null;
+    if (src) {
+      qbox.querySelector('img').src = src; corner.querySelector('img').src = src;
+      qbox.querySelector('span').textContent = 'Same Wi-Fi as the laptop · ' + guestUrl.replace('http://', '');
+    }
+    qbox.classList.toggle('hide', !src); corner.classList.toggle('hide', !src);
+    $('#idle').classList.toggle('withqr', !!src);
+    $('#stage').classList.toggle('cornerqr', !!src);
+  }
+  function clearAll() { clearTimeout(interT); clearInterval(countT); clearTimeout(scoreT); clearTimeout(tagT); scoring = false; }
+  function goIdle() {
+    cur = null; pending = null; clearAll();
+    try { player && player.stopVideo(); } catch (e) {}
+    setIdle(); show('#idle', true); show('#inter', false); show('#score', false);
+    tag.classList.remove('show'); up.classList.remove('show');
+  }
+  function applyMeta(m) {
+    if (m.title !== undefined) title = m.title;
+    if (m.upnext) upnext = m.upnext;
+    if (m.showScore !== undefined) showScore = m.showScore;
+    if (m.theme) { theme = m.theme; setTheme(theme); }
+    if (m.badge !== undefined) badge = m.badge;
+    if (m.guestUrl !== undefined) guestUrl = m.guestUrl;
+    if (m.guestsOpen !== undefined) guestsOpen = m.guestsOpen;
+    updQr();
+    if (m.vol != null) { vol = m.vol; try { player && ready && player.setVolume(vol); } catch (e) {} }
+  }
+  function showTag() {
+    if (!cur) return;
+    $('#tSinger').textContent = cur.singer || 'Now singing';
+    $('#tSong').textContent = cur.title;
+    tag.classList.add('show'); clearTimeout(tagT);
+    tagT = setTimeout(() => tag.classList.remove('show'), 9000);
+  }
+  function playIt() { try { player.playVideo(); } catch (e) {} showTag(); }
+  function doLoad(m) {
+    applyMeta(m);
+    if (!ready) { pending = m; cur = m.item; return; }
+    clearAll(); cur = m.item;
+    show('#score', false); show('#idle', false); tag.classList.remove('show'); up.classList.remove('show');
+    const start = Math.max(0, Math.floor(m.start || 0));
+    try { player.setVolume(vol); player.cueVideoById({ videoId: cur.vid, startSeconds: start }); } catch (e) {}
+    if (start > 3) { show('#inter', false); playIt(); return; }
+    $('#iKick').textContent = cur.singer ? 'Next singer' : 'Next song';
+    $('#iSinger').textContent = cur.singer || 'Get ready!';
+    $('#iSong').textContent = cur.title;
+    show('#inter', true);
+    let n = 4; $('#iCount').textContent = n;
+    countT = setInterval(() => { n--; $('#iCount').textContent = n > 0 ? n : '🎤'; }, 1000);
+    interT = setTimeout(() => { clearInterval(countT); show('#inter', false); playIt(); }, 4200);
+  }
+  function ended() {
+    const it = cur; if (!it || scoring) return;
+    tag.classList.remove('show'); up.classList.remove('show');
+    if (!showScore) { send('ended', { vid: it.vid }); return; }
+    scoring = true;
+    const final = 88 + Math.floor(Math.random() * 13);
+    $('#scSinger').textContent = it.singer ? `${it.singer} · ${it.title}` : it.title;
+    $('#scMsg').textContent = ''; $('#scNum').textContent = '0'; show('#score', true);
+    const t0 = performance.now();
+    const step = now => {
+      const p = Math.min(1, (now - t0) / 1600);
+      $('#scNum').textContent = Math.round(final * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+      else $('#scMsg').textContent = final === 100 ? 'PERFECT!' : final >= 97 ? 'SUPERSTAR!' : final >= 93 ? 'Amazing!' : 'Great job!';
+    };
+    requestAnimationFrame(step);
+    scoreT = setTimeout(() => { scoring = false; send('ended', { vid: it.vid }); }, 6000);
+  }
+
+  window.onYouTubeIframeAPIReady = () => {
+    player = new YT.Player('player', {
+      width: '100%', height: '100%',
+      playerVars: { autoplay: 0, controls: 0, rel: 0, playsinline: 1, iv_load_policy: 3, modestbranding: 1, fs: 0, disablekb: 1, origin: location.origin },
+      events: {
+        onReady: () => { ready = true; try { player.setVolume(vol); } catch (e) {} if (pending) { const p = pending; pending = null; doLoad(p); } },
+        onStateChange: e => {
+          if (!cur) return;
+          if (e.data === 1) send('playing', { vid: cur.vid });
+          else if (e.data === 2) send('paused', { vid: cur.vid });
+          else if (e.data === 0) ended();
+        },
+        onError: e => { if (cur) send('error', { vid: cur.vid, code: e.data }); }
+      }
+    });
+  };
+  const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
+
+  setInterval(() => {
+    if (!ready || !cur || scoring) return;
+    let c = 0, d = 0;
+    try { c = player.getCurrentTime() || 0; d = player.getDuration() || 0; } catch (e) {}
+    send('time', { vid: cur.vid, cur: c, dur: d });
+    const near = d > 0 && d - c < 25 && d - c > 0 && upnext.length > 0 && !$('#inter').classList.contains('show');
+    if (upnext.length) up.innerHTML = `Up next: ${upnext[0].singer ? `<b>${esc(upnext[0].singer)}</b> · ` : ''}${esc(upnext[0].title)}`;
+    up.classList.toggle('show', near);
+  }, 1000);
+
+  const beat = type => send(type, { unlocked, embedded: EMBED });
+  ch.onmessage = ({ data: m }) => {
+    if (m.from !== 'dash') return;
+    switch (m.type) {
+      case 'load': doLoad(m); break;
+      case 'pause': try { player.pauseVideo(); } catch (e) {} break;
+      case 'play': try { player.playVideo(); } catch (e) {} break;
+      case 'restart': try { player.seekTo(0, true); player.playVideo(); } catch (e) {} break;
+      case 'stop': goIdle(); break;
+      case 'meta': applyMeta(m); if (!cur) setIdle(); break;
+      case 'volume': vol = m.v; try { player.setVolume(vol); } catch (e) {} break;
+      case 'ping': beat('alive'); break;
+      case 'close': if (!EMBED) window.close(); break;
+    }
+  };
+  setIdle();
+  beat('hello');
+  setInterval(() => beat('alive'), 2000);
+
+  $('#startOv').addEventListener('click', () => {
+    unlocked = true; show('#startOv', false);
+    document.documentElement.requestFullscreen?.().catch(() => {});
+    beat('alive');
+    if (cur && ready && !$('#inter').classList.contains('show')) try { player.playVideo(); } catch (e) {}
+  });
+  $('#stage').addEventListener('click', e => { if (EMBED && !e.target.closest('#startOv')) parent.postMessage('karaoke:toggle', location.origin); });
+  $('#catch').addEventListener('dblclick', () => { if (!EMBED) document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); });
+  document.addEventListener('keydown', e => {
+    if (EMBED && (e.key === 'q' || e.key === 'Q')) parent.postMessage('karaoke:toggle', location.origin);
+    if (!EMBED && (e.key === 'f' || e.key === 'F')) document.documentElement.requestFullscreen().catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
