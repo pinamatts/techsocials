@@ -627,7 +627,7 @@ function initDash() {
   $('#mExt').onclick = () => { hideModal(); openTv(); };
   $('#mMir').onclick = () => { hideModal(); enterOne(); };
   $('#mSkip').onclick = hideModal;
-  modal.classList.add('show');
+  if (!ONLINE) modal.classList.add('show');
 
   render(); send('ping'); updStatus();
 }
