@@ -6,18 +6,24 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0a1a3f">
 <title>Cebu Coliseum · Cebu's downtown arena, renewed</title>
-<meta name="description" content="Cebu Coliseum on Sanciangko Street: concerts, graduations, games and company events since 1962, renewed in 2025. See every seat, preview a sample event page, or check a date for your event.">
+<meta name="description" content="Cebu Coliseum on Sanciangko Street: concerts, graduations, games and company events since 1962, renewed in 2025. See every seat and check a date for your event.">
 <meta property="og:title" content="Cebu Coliseum · Cebu's downtown arena, renewed">
 <meta property="og:description" content="Concerts, graduations, games and company events since 1962. Renewed in 2025. Check a date for your event.">
-<meta property="og:image" content="img/v2/og.jpg">
-<link rel="icon" href="img/ccc-mark.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Geist+Mono:wght@400;500&family=Public+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thetechsocials.com/cebu-coliseum/">
+<meta property="og:image" content="https://thetechsocials.com/cebu-coliseum/img/v2/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preload" as="font" type="font/woff2" href="fonts/archivo-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/public-sans-latin.woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="preload" as="image" href="img/v2/arena-live.webp" fetchpriority="high">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"StadiumOrArena","name":"Cebu Coliseum","legalName":"Cebu Coliseum Complex, Inc.","address":{"@type":"PostalAddress","streetAddress":"128 Sanciangko St., Pahina Central","addressLocality":"Cebu City","addressCountry":"PH"},"email":"cebucoliseumcomplex@gmail.com","geo":{"@type":"GeoCoordinates","latitude":10.2967879,"longitude":123.8954955},"sameAs":["https://www.facebook.com/cebucoliseum"],"event":{"@type":"MusicEvent","name":"Jason Scheff of Chicago, Live in Cebu","startDate":"2027-02-12T20:00:00+08:00","url":"https://pinamatts.github.io/techsocials/cebu-coliseum/jason-scheff/"}}
+{"@context":"https://schema.org","@type":"StadiumOrArena","name":"Cebu Coliseum","legalName":"Cebu Coliseum Complex, Inc.","address":{"@type":"PostalAddress","streetAddress":"128 Sanciangko St., Pahina Central","addressLocality":"Cebu City","addressCountry":"PH"},"email":"cebucoliseumcomplex@gmail.com","geo":{"@type":"GeoCoordinates","latitude":10.2967879,"longitude":123.8954955},"sameAs":["https://www.facebook.com/cebucoliseum"]}
 </script>
 <style>
 /* Cebu Coliseum v2: the structure and motion of the reference (jcimarikinasapatos.com), in the Coliseum's navy and gold.
@@ -225,8 +231,8 @@ input[type=range]{width:100%;accent-color:var(--navy)}
 .fit{font-size:14px;color:#2f6b3b;margin-top:4px}
 .fit.warn{color:#7a5200}
 .needs{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;font-size:15px}
-.needs label{display:flex;gap:8px;align-items:center;cursor:pointer}
-.needs input{accent-color:var(--navy);width:17px;height:17px}
+.needs label{display:flex;gap:10px;align-items:center;cursor:pointer;min-height:36px}
+.needs input{accent-color:var(--navy);width:24px;height:24px;flex:none}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .two>*{min-width:0}
 .card input[type=text],.card input[type=tel],.card input[type=email],.card textarea{width:100%;border:1px solid rgba(10,26,63,.22);border-radius:12px;padding:12px 14px;font-size:16px;background:#fff}
@@ -293,8 +299,9 @@ footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
 footer .cols>*{min-width:0}
 footer p,footer address{color:var(--mute);font-style:normal;font-weight:300;font-size:15.5px;margin-top:14px;max-width:38ch}
 footer .label{display:block;margin-bottom:14px}
-footer ul{list-style:none;display:grid;gap:9px}
-footer ul a{text-decoration:none;font-size:15.5px}
+footer ul{list-style:none;display:grid;gap:2px}
+footer ul a{text-decoration:none;font-size:15.5px;display:inline-flex;align-items:center;min-height:32px}
+.next a,.info dd a{display:inline-flex;align-items:center;min-height:32px}
 footer ul a:hover{color:var(--gold2)}
 footer .brand img{filter:invert(1)}
 .giant{font-family:var(--disp);font-weight:900;font-stretch:62%;text-transform:uppercase;font-size:min(25vw,360px);letter-spacing:-.01em;line-height:.78;color:transparent;-webkit-text-stroke:1.5px rgba(201,151,28,.55);text-align:center;margin-top:clamp(32px,5vw,72px);margin-bottom:-.1em;user-select:none;pointer-events:none;white-space:nowrap}
@@ -333,6 +340,7 @@ footer .brand img{filter:invert(1)}
   footer .cols{grid-template-columns:1fr}
   .scrollcue{display:none}
 }
+@media (max-width:860px){.legal{padding-bottom:84px}}
 </style>
 </head>
 <body>
@@ -341,7 +349,7 @@ footer .brand img{filter:invert(1)}
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
 </svg>
 
-<div class="sample"><b>Sample website</b> by TechSocials for Cebu Coliseum. Every word and photo can be changed.</div>
+<div class="sample" data-demo><b>Sample website</b> by TechSocials for Cebu Coliseum. Every word and photo can be changed.</div>
 
 <header class="top" id="top">
   <div class="wrap bar">
@@ -365,12 +373,12 @@ footer .brand img{filter:invert(1)}
 <section class="hero navy" aria-labelledby="h1">
   <div class="ph"><img src="img/v2/arena-live.webp" alt="Cebu Coliseum during an event, the lower and upper boxes full under the new roof and LED screens" width="1600" height="1200" fetchpriority="high"></div>
   <div class="wrap">
-    <a class="tag rv" href="jason-scheff/"><i>Sample event page</i>Jason Scheff · Fri 12 Feb 2027</a>
+    <a class="tag rv" href="jason-scheff/" data-event><i data-preview>Sample event page</i><i data-public hidden>Concert</i>Jason Scheff · Fri 12 Feb 2027</a>
     <h1 id="h1" class="rv" style="--d:.1s">Cebu's arena is <em>back.</em></h1>
     <p class="sub rv" style="--d:.2s">Downtown on Sanciangko Street since 1962, renewed from the roof down in 2025. Concerts, graduations, games and company events.</p>
     <div class="cta rv" style="--d:.3s">
       <a class="btn fill" href="#plan">Check a date for your event</a>
-      <a class="btn quiet" href="jason-scheff/">See the concert page</a>
+      <a class="btn quiet" href="jason-scheff/" data-event>See the concert page</a><a class="btn quiet" href="#seats" data-noevent hidden>See every seat</a>
     </div>
   </div>
   <span class="scrollcue label" aria-hidden="true">Scroll</span>
@@ -392,23 +400,26 @@ footer .brand img{filter:invert(1)}
 <section id="whats-on">
   <div class="wrap">
     <p class="label num rv"><i>01</i>What's on</p>
-    <h2 class="rv">Tickets straight from the <em>Coliseum.</em></h2>
-    <p class="lede rv">A sample event page: meet the artist, hear the songs and try the seat selector on the arena's own seat plan. Nothing is on sale yet.</p>
-    <a class="gig navy rv" href="jason-scheff/">
+    <h2 class="rv" data-event>On this <em>stage.</em></h2>
+    <h2 class="rv" data-noevent hidden>Next on this <em>stage.</em></h2>
+    <p class="lede rv" data-noevent hidden>Shows and events are listed here once they are announced. Follow <a href="https://www.facebook.com/cebucoliseum" target="_blank" rel="noopener">Cebu Coliseum on Facebook</a> for news.</p>
+    <p class="lede rv" data-public hidden>Meet the artist, hear the songs and look around the arena seat by seat.</p>
+    <p class="lede rv" data-preview>A sample event page: meet the artist, hear the songs and try the seat selector on the arena's own seat plan. Nothing is on sale yet.</p>
+    <a class="gig navy rv" href="jason-scheff/" data-event>
       <div class="shot">
         <img src="img/v2/floor-chairs.webp" alt="" loading="lazy" style="object-position:50% 60%">
         <div class="date"><b>Feb<span>12</span></b><em>Friday<br>Cebu Coliseum</em></div>
       </div>
       <div class="in">
-        <span class="label" style="color:var(--gold2)">Proposed date · not yet announced</span>
+        <span class="label" style="color:var(--gold2)" data-preview>Proposed date · not yet announced</span><span class="label" style="color:var(--gold2)" data-public hidden>Concert</span>
         <h3>Jason Scheff<small>Former lead vocalist and bassist of Chicago</small></h3>
-        <p>He sang lead and played bass in Chicago from 1985 to 2016. The Cebu date is proposed and has not been announced.</p>
-        <div class="acts"><span class="btn fill">See the sample page <svg class="i"><use href="#i-arrow"/></svg></span><span class="from">sample prices only</span></div>
+        <p>He sang lead and played bass in Chicago from 1985 to 2016.<span data-preview> The Cebu date is proposed and has not been announced.</span></p>
+        <div class="acts"><span class="btn fill">See the concert page <svg class="i"><use href="#i-arrow"/></svg></span><span class="from" data-preview>sample prices only</span></div>
       </div>
     </a>
     <div class="next rv">
       <div><b>Your show here next</b><span>Every event gets its own ticket page and seat map.</span></div>
-      <div><b>Booking the arena?</b><span>See open dates and send your event details.</span><br><a href="#plan">Check a date ›</a></div>
+      <div><b>Booking the arena?</b><span>Pick a date and send your event details.</span><br><a href="#plan">Check a date ›</a></div>
     </div>
   </div>
 </section>
@@ -443,7 +454,7 @@ footer .brand img{filter:invert(1)}
   <div class="wrap">
     <p class="label num rv"><i>03</i>Every seat</p>
     <h2 class="rv">Every chair <em>numbered.</em></h2>
-    <p class="lede rv">Nine groups wrap the court: the Lower Box in rows A to H, the Upper Box in rows I to N. This is the Coliseum's own seating plan, and the same one ticket buyers pick from. Tap a group.</p>
+    <p class="lede rv">Nine groups wrap the court: the Lower Box in rows A to H, the Upper Box in rows I to N. This is the Coliseum's own seating plan. Tap a group.</p>
     <div class="cols">
       <svg class="plan rv" id="seatplan" viewBox="100 92 900 636" role="img" aria-label="Seating plan of Cebu Coliseum: stage at the north end, nine groups of seats around the court"></svg>
       <div class="rv">
@@ -456,7 +467,7 @@ footer .brand img{filter:invert(1)}
           </dl>
         </div>
         <div class="gkey"><span><i style="background:var(--gold)"></i>Lower Box</span><span><i style="background:var(--chair)"></i>Upper Box</span><span>Floor seating is set per event</span></div>
-        <div class="acts"><a class="btn fill" href="jason-scheff/#tickets">Try the seat selector</a></div>
+        <div class="acts" data-event><a class="btn fill" href="jason-scheff/#seats">Try the seat map</a></div>
       </div>
     </div>
   </div>
@@ -466,14 +477,14 @@ footer .brand img{filter:invert(1)}
   <div class="wrap">
     <p class="label num rv"><i>04</i>Book the arena</p>
     <h2 class="rv">Check a date. <em>Send your event.</em></h2>
-    <p class="lede rv">See which dates are open, tell us about your event, and the team replies with a quote within one working day. No phone tag.</p>
+    <p class="lede rv">Pick the date you want, tell us about your event, and email it to the office in one tap. The team replies with a quote.</p>
     <div class="planner">
       <div class="card rv">
         <h3>1. Pick your date</h3>
-        <div class="sub">Open dates are in light gray.</div>
+        <div class="sub" data-demo>Open dates are in light gray. Sample availability.</div><div class="sub" data-live hidden>Choose the date you want. The office will confirm if it is open.</div>
         <div class="cal-head"><button id="prev" type="button" aria-label="Previous month">‹</button><b id="mLabel"></b><button id="next" type="button" aria-label="Next month">›</button></div>
         <div class="cal" id="cal"></div>
-        <div class="legend"><span><i style="background:var(--pale);box-shadow:inset 0 0 0 1px rgba(10,26,63,.15)"></i>Open</span><span><i style="background:#fff1d6"></i>On hold, may open up</span><span><i style="background:#f3e3e3"></i>Booked</span></div>
+        <div class="legend" data-demo><span><i style="background:var(--pale);box-shadow:inset 0 0 0 1px rgba(10,26,63,.15)"></i>Open</span><span><i style="background:#fff1d6"></i>On hold, may open up</span><span><i style="background:#f3e3e3"></i>Booked</span></div>
         <div class="datepick" id="datePick">No date picked yet.</div>
       </div>
       <div class="card rv" style="--d:.1s">
@@ -510,8 +521,8 @@ footer .brand img{filter:invert(1)}
           </div>
           <label class="lab2" for="notes">Anything else</label>
           <textarea id="notes" rows="2" placeholder="Event name, hours, sponsors, anything we should know"></textarea>
-          <button class="btn fill send" type="submit">Send inquiry</button>
-          <div class="fine" id="err">The team replies within one working day.</div>
+          <button class="btn fill send" type="submit">Prepare my inquiry</button>
+          <div class="fine" id="err" role="status">This writes your inquiry as an email. Nothing is sent until you send it. <a href="privacy.html" style="color:inherit">Privacy</a></div>
         </form>
         <div class="done" id="done">
           <div class="label" style="color:#5c6785">Your reference</div>
@@ -595,10 +606,10 @@ footer .brand img{filter:invert(1)}
       <address>128 Sanciangko St., Pahina Central, Cebu City</address>
     </div>
     <div><span class="label">The arena</span><ul><li><a href="#whats-on">What's on</a></li><li><a href="#events">Events</a></li><li><a href="#seats">Seats</a></li><li><a href="#since-1962">Since 1962</a></li></ul></div>
-    <div><span class="label">Get in touch</span><ul><li><a href="#plan">Check a date</a></li><li><a href="mailto:cebucoliseumcomplex@gmail.com">Email us</a></li><li><a href="https://www.facebook.com/cebucoliseum" target="_blank" rel="noopener">Facebook</a></li><li><a href="owner/">Front desk</a></li></ul></div>
+    <div><span class="label">Get in touch</span><ul><li><a href="#plan">Check a date</a></li><li><a href="mailto:cebucoliseumcomplex@gmail.com">Email us</a></li><li><a href="https://www.facebook.com/cebucoliseum" target="_blank" rel="noopener">Facebook</a></li><li><a href="privacy.html">Privacy</a></li><li data-demo><a href="owner/">Front desk</a></li></ul></div>
   </div>
   <div class="giant" aria-hidden="true">Coliseum</div>
-  <div class="legal"><div class="wrap"><span>© Cebu Coliseum Complex, Inc.</span><span>Sample website by <a href="techsocials-websites-and-systems.pdf">TechSocials</a></span></div></div>
+  <div class="legal"><div class="wrap"><span>© Cebu Coliseum Complex, Inc.</span><span>Site by <a href="https://thetechsocials.com/" target="_blank" rel="noopener">TechSocials</a></span></div></div>
 </footer>
 
 <script src="desk.js"></script>
@@ -715,7 +726,9 @@ $$('.reel .track').forEach(t => [...t.children].forEach((f, i, all) => { if (i >
 const today = new Date(); today.setHours(0, 0, 0, 0);
 let view = new Date(today.getFullYear(), today.getMonth(), 1), picked = null;
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+/* On the real domain window.CCC_LIVE is set and no date is ever shown as taken: the office confirms each one. */
 function status(d){
+  if (window.CCC_LIVE) return 'open';
   let booked = []; try { booked = TSKDesk.list(SITE).filter(b => b.status === 'confirmed').map(b => b.date); } catch (e) {}
   if (booked.includes(TSKDesk.ymd(d))) return 'held';
   if (d.getFullYear() === 2027 && d.getMonth() === 1 && d.getDate() === 12) return 'held';
@@ -735,15 +748,15 @@ function drawCal(){
   for (let i = 1; i <= days; i++){
     const d = new Date(view.getFullYear(), view.getMonth(), i), s = d < today ? 'past' : status(d);
     const sel = picked && +picked === +d ? ' sel' : '';
-    const lab = MONTHS[d.getMonth()] + ' ' + i + (s === 'held' ? ', booked' : s === 'tent' ? ', on hold' : s === 'past' ? '' : ', open');
+    const lab = MONTHS[d.getMonth()] + ' ' + i + (window.CCC_LIVE ? '' : s === 'held' ? ', booked' : s === 'tent' ? ', on hold' : s === 'past' ? '' : ', open');
     h += '<button type="button" class="' + s + sel + '" data-d="' + i + '"' + (s === 'held' || s === 'past' ? ' disabled' : '') + ' aria-label="' + lab + '">' + i + '</button>';
   }
   $('#cal').innerHTML = h;
   $$('#cal button:not(:disabled)').forEach(b => b.onclick = () => {
-    picked = new Date(view.getFullYear(), view.getMonth(), +b.dataset.d); drawCal();
+    picked = new Date(view.getFullYear(), view.getMonth(), +b.dataset.d); drawCal(); $('#cal .sel')?.focus({preventScroll: true});
     const tent = status(picked) === 'tent';
     $('#datePick').innerHTML = '<b>' + picked.toLocaleDateString('en-PH', {weekday:'long', month:'long', day:'numeric', year:'numeric'}) + '</b><br>' +
-      (tent ? '<span style="color:#7a5200">Someone has this date on hold. We\'ll tell you right away if it opens up.</span>' : '<span style="color:#2f6b3b">Open. Send your inquiry to hold it.</span>');
+      (tent ? '<span style="color:#7a5200">Someone has this date on hold. We\'ll tell you right away if it opens up.</span>' : window.CCC_LIVE ? '<span>The office will confirm if this date is open.</span>' : '<span style="color:#2f6b3b">Open. Send your inquiry to ask for it.</span>');
   });
 }
 $('#prev').onclick = () => { view.setMonth(view.getMonth() - 1); drawCal(); };
@@ -772,11 +785,11 @@ $('#form').onsubmit = e => {
   const name = $('#nm').value.trim(), mobile = $('#mb').value.trim();
   if (!name || mobile.replace(/\D/g, '').length < 10){ $('#err').textContent = 'Please add your name and a mobile number so we can reply.'; $('#err').style.color = '#a32020'; return; }
   const data = {date: picked ? TSKDesk.ymd(picked) : '', type, guests: +$('#crowd').value, needs: $$('.needs input:checked').map(i => i.value), name, org: $('#org').value.trim(), mobile, email: $('#em').value.trim(), notes: $('#notes').value.trim()};
-  try { last = TSKDesk.add(SITE, 'CC', data); } catch (err) { last = Object.assign({id: 'CC-' + (1000 + Math.floor(Math.random() * 9000))}, data); }
+  try { if (window.CCC_LIVE) throw 0; last = TSKDesk.add(SITE, 'CC', data); } catch (err) { last = Object.assign({id: 'CC-' + (1000 + Math.floor(Math.random() * 9000))}, data); }
   $('#ref').textContent = last.id;
-  $('#doneTx').textContent = 'Got it, ' + name.split(' ')[0] + '. ' + (picked ? 'We\'ve noted ' + picked.toLocaleDateString('en-PH', {month:'long', day:'numeric'}) + ' for you. ' : '') + 'The team will reply with a quote within one working day. Keep this reference.';
+  $('#doneTx').textContent = 'One more step, ' + name.split(' ')[0] + '. Your inquiry' + (picked ? ' for ' + picked.toLocaleDateString('en-PH', {month:'long', day:'numeric'}) : '') + ' is ready but has not been sent. Tap Email it to us, then press Send in your mail app. Keep this reference.';
   $('#mailBtn').href = 'mailto:cebucoliseumcomplex@gmail.com?subject=' + encodeURIComponent('Inquiry ' + last.id + ' · ' + type) + '&body=' + encodeURIComponent(summary(last));
-  $('#form').style.display = 'none'; $('#done').classList.add('on');
+  $('#form').style.display = 'none'; $('#done').classList.add('on'); $('#mailBtn').focus();
 };
 $('#copyBtn').onclick = async () => {
   try { await navigator.clipboard.writeText(summary(last)); $('#copyBtn').textContent = 'Copied. Paste it in Viber'; }

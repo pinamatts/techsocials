@@ -9,14 +9,22 @@
 <meta name="theme-color" content="#0b0d18">
 <meta property="og:title" content="Jason Scheff · Cebu Coliseum · Sample event page">
 <meta property="og:description" content="Sample page. The event has not been announced and nothing here is on sale.">
-<meta property="og:image" content="share.jpg">
-<link rel="icon" href="../img/ccc-mark.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="scheff-live-1400.webp" media="(min-width:701px)" fetchpriority="high">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thetechsocials.com/cebu-coliseum/jason-scheff/">
+<meta property="og:image" content="https://thetechsocials.com/cebu-coliseum/jason-scheff/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jason Scheff at Cebu Coliseum, sample event page">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/icon-180.png">
+<link rel="preload" as="font" type="font/woff2" href="../fonts/archivo-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../fonts/public-sans-latin.woff2" crossorigin>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="preload" as="image" href="scheff-live-1400.webp" imagesrcset="scheff-live-760.webp 760w, scheff-live-1400.webp 1400w" imagesizes="54vw" media="(min-width:701px)" fetchpriority="high">
 <link rel="preload" as="image" href="scheff-live-phone.webp" media="(max-width:700px)" fetchpriority="high">
 <!-- No event structured data on purpose: the event has not been announced. Add MusicEvent markup only once the producer confirms it. -->
+<script src="event.js"></script>
 <style>
 :root{
   --bg:#0b0d18; --bg-2:#111427; --card:#171b34; --card-2:#1e2342; --line:rgba(255,255,255,.13); --line-2:rgba(255,255,255,.24);
@@ -81,7 +89,7 @@ nav.top .wrap{display:flex;align-items:center;gap:22px;min-height:60px}
 .where dd small{display:block;font-size:14px;font-weight:500;color:var(--mute)}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
 .credit{font-size:12.5px;color:var(--faint);line-height:1.4}
-.hero .credit{position:absolute;right:16px;bottom:12px;max-width:min(46%,420px);text-align:right;text-shadow:0 1px 6px #000}
+.hero .credit{position:absolute;right:236px;bottom:12px;max-width:min(46%,420px);text-align:right;text-shadow:0 1px 6px #000}
 .credit a{color:var(--mute)}
 
 section{padding:92px 0}
@@ -94,14 +102,21 @@ h2{font-family:var(--disp);font-stretch:78%;font-weight:800;font-size:clamp(36px
 /* the show: facts first, then what is and is not announced */
 .facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
 .facts div{padding:26px 22px 26px 0;border-left:1px solid var(--line);padding-left:22px}
-.facts div:first-child{border-left:0;padding-left:0}
-.facts dt{font-size:14px;font-weight:600;color:var(--faint);margin-bottom:6px}
+.facts div:first-child{border-left:0;padding-left:0}.facts dt{font-size:14px;font-weight:600;color:var(--faint);margin-bottom:6px}
 .facts dd b{display:block;font-family:var(--disp);font-stretch:80%;font-weight:700;font-size:clamp(22px,2.2vw,28px);line-height:1.12}
 .facts dd span{display:block;font-size:15px;color:var(--mute);margin-top:6px}
-.known{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px}
-.known h3{font-size:18px;font-weight:700;margin-bottom:8px}
-.known p{color:var(--mute);font-size:16.5px}
-.known a{color:var(--gold-2)}
+.lnk{border:0;background:none;color:var(--gold-2);text-decoration:underline;text-underline-offset:4px;min-height:44px;font-size:15px}
+.stops{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.stops li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 26px;padding:28px 30px;border-radius:var(--r);background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.stops li.prop{background:none;box-shadow:none;border:1.5px dashed rgba(242,162,39,.7)}
+.stops .d{font-family:var(--disp);font-stretch:68%;font-weight:800;font-size:92px;line-height:.82;color:var(--gold)}
+.stops .d small{display:block;font-family:var(--sans);font-size:15px;font-weight:600;line-height:1.35;color:var(--mute);margin-top:12px}
+.stops h3{font-family:var(--disp);font-stretch:80%;font-weight:700;font-size:32px;line-height:1.05}
+.stops .v{font-weight:600;margin-top:4px}
+.stops p{color:var(--mute);font-size:16px}
+.stops .v,.stops .st{color:var(--text)}
+.stops .st{font-size:14px;font-weight:700;color:var(--gold-2);margin:12px 0 4px}
+.stops a{color:var(--gold-2)}
 
 /* listening guide */
 .kinds{display:flex;flex-wrap:wrap;gap:10px 22px;margin:-8px 0 26px;font-size:15px;color:var(--mute)}
@@ -142,10 +157,12 @@ h2{font-family:var(--disp);font-stretch:78%;font-weight:800;font-size:clamp(36px
 .watch{margin-top:64px}
 .watch h3{font-family:var(--disp);font-stretch:80%;font-weight:700;font-size:clamp(26px,2.8vw,36px);line-height:1.1;margin-bottom:18px}
 .vplay{position:absolute;inset:0;width:100%;height:100%;border:0;background:#05060f;padding:0;display:block}
-.vplay img{width:100%;height:100%;object-fit:cover}
-.vplay .pb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:92px;height:92px;border-radius:50%;background:var(--gold);display:grid;place-items:center;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.vplay{background:radial-gradient(60% 90% at 88% 100%,rgba(242,162,39,.42),transparent 70%),radial-gradient(50% 80% at 100% 0,rgba(183,156,255,.28),transparent 70%),#0a0c18;text-align:left}
+.vplay .vt{position:absolute;left:5%;top:8%;right:5%;font-family:var(--disp);font-stretch:68%;font-weight:800;text-transform:uppercase;font-size:clamp(40px,9.4vw,122px);line-height:.88;letter-spacing:-.01em;color:var(--text)}
+.vplay .pb{position:absolute;left:5%;bottom:8%;width:92px;height:92px;border-radius:50%;background:var(--gold);display:grid;place-items:center;box-shadow:0 10px 40px rgba(0,0,0,.6)}
 .vplay .pb svg{width:38px;height:38px;margin-left:5px;fill:var(--ink)}
-.vplay .pl{position:absolute;left:18px;bottom:16px;background:rgba(5,6,15,.86);color:var(--text);font-size:15px;font-weight:600;padding:8px 14px;border-radius:999px}
+.vplay .pl{position:absolute;left:calc(5% + 110px);bottom:calc(8% + 24px);color:var(--text);font-size:17px;font-weight:600;line-height:1.3}
+.vplay .pl small{display:block;font-size:14px;font-weight:500;color:var(--mute)}
 .vplay:hover .pb{background:var(--gold-2)}
 .watch figcaption{font-size:15.5px;color:var(--mute);margin-top:12px;max-width:74ch}
 .watch figcaption a{color:var(--gold-2)}
@@ -163,6 +180,9 @@ h2{font-family:var(--disp);font-stretch:78%;font-weight:800;font-size:clamp(36px
 .sel{margin-top:76px}
 .sel h3.big{font-family:var(--disp);font-stretch:80%;font-weight:800;font-size:clamp(28px,3.2vw,40px);line-height:1.05}
 .sel>p{color:var(--mute);margin-top:10px;max-width:74ch}
+html[data-status=preview] [data-for]:not([data-for~=preview]),html[data-status=announced] [data-for]:not([data-for~=announced]),html[data-status=onsale] [data-for]:not([data-for~=onsale]),html[data-status=soldout] [data-for]:not([data-for~=soldout]),html[data-status=postponed] [data-for]:not([data-for~=postponed]),html[data-status=cancelled] [data-for]:not([data-for~=cancelled]){display:none!important}
+html[data-status=postponed] .sample,html[data-status=cancelled] .sample{background:#8f1d2c;color:#fff;font-size:16px}
+html[data-status=postponed] .sample b,html[data-status=cancelled] .sample b{color:#fff}
 .demo{display:flex;gap:12px;align-items:flex-start;margin:22px 0 18px;padding:14px 18px;border-radius:var(--r);border:1.5px dashed rgba(242,162,39,.7);background:rgba(242,162,39,.08);font-size:15.5px;color:var(--text)}
 .demo b{color:var(--gold-2)}
 .steps{list-style:none;display:flex;flex-wrap:wrap;gap:8px 8px;margin:0 0 18px;font-size:15px;font-weight:600;color:var(--faint)}
@@ -295,6 +315,8 @@ h2{font-family:var(--disp);font-stretch:78%;font-weight:800;font-size:clamp(36px
 .rows dd{color:var(--mute)}
 .rows dd.tba{color:var(--gold-2);font-weight:600}
 .rows dd small{display:block;font-size:14px;font-weight:400;color:var(--faint)}
+.tbd{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding-top:18px;border-top:1px solid var(--line-2)}
+.tbd li{font-size:15.5px;padding:8px 14px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--line-2);color:var(--mute)}
 .plan p.note{font-size:15.5px;color:var(--mute);margin-top:14px}
 .access{margin-top:56px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center;padding:28px 30px;border-radius:var(--r);background:var(--card);box-shadow:inset 0 0 0 1px var(--line-2)}
 .access h3{font-family:var(--disp);font-stretch:82%;font-weight:700;font-size:28px;line-height:1.1;margin-bottom:8px}
@@ -336,6 +358,7 @@ footer p{max-width:70ch}
   .facts{grid-template-columns:1fr 1fr}
   .facts div:nth-child(3){border-left:0;padding-left:0}
   .facts div:nth-child(n+3){border-top:1px solid var(--line)}
+  .stops{grid-template-columns:1fr}
   .artist{grid-template-columns:1fr;gap:34px}
   .artist figure{max-width:520px}
   .plan,.final .wrap{grid-template-columns:1fr;gap:44px}
@@ -344,17 +367,24 @@ footer p{max-width:70ch}
   .where div{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:baseline}
 }
 @media (max-width:860px){
-  nav.top .wrap{flex-wrap:wrap;gap:0 12px}
+  nav.top{margin-bottom:45px;background:var(--bg)}
+  nav.top .wrap{gap:12px}
   nav.top .btn{margin-left:auto}
-  .links{order:3;width:100%;margin:0 -8px;justify-content:space-between;border-top:1px solid var(--line)}
-  .links a{padding:11px 8px;min-height:44px}
-  html{scroll-padding-top:120px}
-  section{padding:68px 0}
-  .known{grid-template-columns:1fr;gap:26px}
-  .trk{grid-template-columns:52px minmax(0,1fr)}
-  .trk .n{font-size:40px}
-  .trk .act{grid-column:2;margin-top:8px}
-  .trk .act small{max-width:none}
+  .links{position:absolute;left:0;right:0;top:100%;margin:0;padding:0 14px;justify-content:space-between;background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line);transition:opacity .2s,visibility .2s}
+  nav.top.away .links:not(:focus-within){opacity:0;visibility:hidden}
+  .links a{padding:11px 4px;min-height:44px}
+  html{scroll-padding-top:76px}
+  section{padding:58px 0}
+  .trk{grid-template-columns:44px minmax(0,1fr) auto;gap:2px 14px;padding:20px 0}
+  .trk .n{font-size:36px}
+  .trk>div:nth-child(2){grid-column:2/-1;grid-row:1}
+  .trk h3,.trk .cr{padding-right:66px}
+  .trk .act{display:contents}
+  .trk .play{grid-column:3;grid-row:1;align-self:start;z-index:1;width:52px;height:52px;min-height:52px;padding:0}
+  .trk .play span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .trk .play svg{width:24px;height:24px}
+  .trk .act a{grid-column:2/-1;grid-row:2;min-height:44px;justify-self:start}
+  .trk .act small{grid-column:2/-1;grid-row:3;max-width:none}
   .slot{grid-column:1/-1}
   .access{grid-template-columns:1fr}
   .tiers thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -362,13 +392,15 @@ footer p{max-width:70ch}
   .tiers tr{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:16px 0;border-bottom:1px solid var(--line)}
   .tiers tr:first-child{border-top:1px solid var(--line-2)}
   .tiers td{padding:0;border:0}
-  .tiers td:nth-child(2),.tiers td:nth-child(3){grid-column:1;font-size:15.5px;color:var(--mute)}
+  .tiers td:nth-child(2){grid-column:1;font-size:15.5px;color:var(--mute)}
+  .tiers td:nth-child(3){display:none}
   .tiers td:nth-child(4){grid-column:2;grid-row:1/3;text-align:right}
-  .tiers td:last-child{grid-column:1/-1;text-align:left;margin-top:10px}
+  .tiers td:last-child{grid-column:1/-1;text-align:left}
+  .tiers td:last-child .btn{padding:0;box-shadow:none;background:none;color:var(--gold-2);text-decoration:underline;text-underline-offset:4px}
 }
 @media (max-width:700px){
   .sample{font-size:13px;padding:8px 12px}
-  .sample span{display:none}
+  .sample [data-for=preview] span{display:none}
   .hero .ph{display:block;position:relative;inset:auto;width:100%;aspect-ratio:1/1.04}
   .hero .ph img{object-position:50% 0;-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 34%);mask-image:linear-gradient(0deg,transparent 0,#000 34%)}
   .hero .wrap{min-height:0;padding-top:0;padding-bottom:34px;margin-top:-104px;position:relative}
@@ -389,10 +421,15 @@ footer p{max-width:70ch}
   .lab.sm{font-size:16px}
   .lab.num{font-size:26px;stroke-width:6px}
   .career li{grid-template-columns:1fr;gap:4px}
-  .rows div{grid-template-columns:1fr;gap:2px}
+  .rows div{grid-template-columns:118px minmax(0,1fr)}
   .cbtns{grid-template-columns:1fr}
   .access{padding:22px 20px}
-  .vplay .pb{width:72px;height:72px}
+  .vplay .pb{width:60px;height:60px}
+  .vplay .pl{left:calc(5% + 74px);bottom:calc(8% + 8px);font-size:15px}
+  .vplay .pl small{font-size:13px}
+  .stops li{padding:22px 20px;gap:6px 18px}
+  .stops .d{font-size:72px}
+  .stops .d small{font-size:14px}
   .vplay .pb svg{width:30px;height:30px}
   .links a{font-size:14px;padding:11px 4px}
 }
@@ -401,7 +438,7 @@ footer p{max-width:70ch}
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
-<div class="sample"><b>Sample page.</b> Nothing here is on sale. <span>This concert has not been announced, and the prices, times and seat availability shown are placeholders.</span></div>
+<div class="sample" role="note"><span data-for="preview"><b>Sample page.</b> Nothing here is on sale. <span>This concert has not been announced, and the prices, times and seat availability shown are placeholders.</span></span><span data-for="announced"><b>Confirmed.</b> Tickets are not on sale yet. <span data-ev="onSaleLine"></span></span><span data-for="onsale"><b>On sale now</b> through <span data-ev="seller"></span>, the official ticket seller.</span><span data-for="soldout"><b>Sold out.</b> <span data-ev="notice"></span></span><span data-for="postponed"><b>Postponed.</b> <span data-ev="notice"></span></span><span data-for="cancelled"><b>Cancelled.</b> <span data-ev="notice"></span></span></div>
 
 <nav class="top" aria-label="Page">
   <div class="wrap">
@@ -415,7 +452,7 @@ footer p{max-width:70ch}
       <a href="#tickets">Tickets</a>
       <a href="#visit">Plan your visit</a>
     </div>
-    <a class="btn small" href="#tickets">View tickets</a>
+    <a class="btn small" href="#seats" data-cta>See the seats</a>
   </div>
 </nav>
 
@@ -427,16 +464,17 @@ footer p{max-width:70ch}
   </picture>
   <div class="wrap">
     <div class="txt">
-      <p class="status"><b>Sample page</b> Event not yet announced</p>
+      <p class="status" data-for="preview"><b>Sample page</b> Event not yet announced</p>
+      <p class="status" data-for="onsale"><b>Tickets on sale</b></p>
       <h1><span>Jason</span><span>Scheff</span></h1>
       <p class="bill">Former lead vocalist and bassist of Chicago, 1985 to 2016</p>
       <dl class="where">
-        <div><dt>Date</dt><dd>Friday, 12 February 2027<small>Proposed, not yet confirmed</small></dd></div>
+        <div><dt>Date</dt><dd><span data-ev="date">Friday, 12 February 2027</span><small data-for="preview">Proposed, not yet confirmed</small></dd></div>
         <div><dt>Venue</dt><dd>Cebu Coliseum<small>Sanciangko St., Cebu City</small></dd></div>
-        <div><dt>Show time</dt><dd>To be announced<small>Philippine Time</small></dd></div>
+        <div><dt>Show time</dt><dd><span data-ev="start">To be announced</span><small>Philippine Time</small></dd></div>
       </dl>
       <div class="cta">
-        <a class="btn" href="#tickets">View tickets</a>
+        <a class="btn" href="#seats" data-cta>See the seats</a>
         <a class="btn ghost" href="#watch" id="heroWatch"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.1v13.8L19 12z"/></svg>Watch a performance</a>
       </div>
     </div>
@@ -451,22 +489,22 @@ footer p{max-width:70ch}
       <h2>One voice, three decades of Chicago songs.</h2>
       <p>Jason Scheff performs under his own name. He sang lead and played bass in Chicago from 1985 to 2016, and the band Chicago is not part of this billing.</p>
     </div>
-    <dl class="facts">
-      <div><dt>Date</dt><dd><b>Friday, 12 February 2027</b><span>Proposed date. Waiting on the producer.</span></dd></div>
+    <ol class="stops" data-for="preview">
+      <li>
+        <p class="d">10<small>Wednesday<br>February 2027</small></p>
+        <div><h3>Manila</h3><p class="v">Smart Araneta Coliseum</p><p class="st">Announced</p><p>On his <a href="https://jasonscheff.com/events-2/" target="_blank" rel="noopener">official tour list<span class="sr"> (opens in a new tab)</span></a>, presented by Ovation Productions, with tickets through <a href="https://www.ticketnet.com.ph/event-detail/Jason-Scheff-live-in-Manila" target="_blank" rel="noopener">TicketNet<span class="sr"> (opens in a new tab)</span></a>.</p></div>
+      </li>
+      <li class="prop">
+        <p class="d">12<small>Friday<br>February 2027</small></p>
+        <div><h3>Cebu</h3><p class="v">Cebu Coliseum</p><p class="st">Proposed, not yet announced</p><p>Waiting on the producer to confirm the date, show time, ticket seller, prices and supporting acts.</p></div>
+      </li>
+    </ol>
+    <dl class="facts" data-for="announced onsale soldout postponed cancelled">
+      <div><dt>Date</dt><dd><b data-ev="date">Friday, 12 February 2027</b><span><button class="lnk" id="calBtn" hidden>Add to calendar</button></span></dd></div>
       <div><dt>Venue</dt><dd><b>Cebu Coliseum</b><span>128 Sanciangko St., Pahina Central, Cebu City</span></dd></div>
-      <div><dt>Doors and show time</dt><dd><b>To be announced</b><span>All times will be Philippine Time, UTC+8.</span></dd></div>
-      <div><dt>On stage</dt><dd><b>Jason Scheff</b><span>Band and guest artists to be announced.</span></dd></div>
+      <div><dt>Doors and show time</dt><dd><b data-ev="times">To be announced</b><span>Philippine Time</span></dd></div>
+      <div><dt>On stage</dt><dd><b>Jason Scheff</b><span data-ev="support">Band and guest artists to be announced.</span></dd></div>
     </dl>
-    <div class="known">
-      <div>
-        <h3>What has been announced</h3>
-        <p>His official tour list shows <a href="https://jasonscheff.com/events-2/" target="_blank" rel="noopener">Jason Scheff Live in Manila</a> on Wednesday, 10 February 2027 at Smart Araneta Coliseum, presented by Ovation Productions with tickets through <a href="https://www.ticketnet.com.ph/event-detail/Jason-Scheff-live-in-Manila" target="_blank" rel="noopener">TicketNet</a>.</p>
-      </div>
-      <div>
-        <h3>What has not</h3>
-        <p>A Cebu date, the show time, the promoter, the official ticket seller, prices and any supporting acts. This page is a preview built for Cebu Coliseum and will be updated when the producer confirms them.</p>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -602,9 +640,9 @@ footer p{max-width:70ch}
       <h3>Watch a performance</h3>
       <div class="frame" id="vFrame">
         <button class="vplay" id="vBtn" data-yt="KRzIDSzCFMI" data-t="What Kind of Man Would I Be, live by the Jason Scheff Band" aria-label="Play video: the Jason Scheff Band performing What Kind of Man Would I Be, 2022. 4 minutes 53 seconds.">
-          <img src="https://i.ytimg.com/vi/KRzIDSzCFMI/maxres2.jpg" width="1280" height="720" loading="lazy" alt="" onerror="this.remove()">
+          <span class="vt" aria-hidden="true">What Kind<br>of Man Would<br>I Be?</span>
           <span class="pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.1v13.8L19 12z"/></svg></span>
-          <span class="pl">Play · 4:53</span>
+          <span class="pl">Play the live video<small>Jason Scheff Band, 2022 · 4:53</small></span>
         </button>
       </div>
       <figcaption>The Jason Scheff Band performing "What Kind of Man Would I Be?" on the 70s Rock and Romance Cruise, February 2022. Video from Jason Scheff's YouTube channel. An earlier performance, not footage of the Cebu show. <a href="https://www.youtube.com/watch?v=KRzIDSzCFMI" target="_blank" rel="noopener">Watch it on YouTube ↗<span class="sr"> (opens in a new tab)</span></a></figcaption>
@@ -617,19 +655,23 @@ footer p{max-width:70ch}
     <div class="head">
       <p class="kick">Tickets</p>
       <h2>Five categories, at a glance.</h2>
-      <p>Tickets are not on sale. These categories and prices are placeholders that show how the page will work once the producer sets them.</p>
+      <p data-for="preview">Tickets are not on sale. These categories and prices are placeholders that show how the page will work once the producer sets them.</p>
+      <p data-for="announced">Tickets are not on sale yet. <span data-ev="onSaleLine"></span></p>
+      <p data-for="onsale">Buy only from <span data-ev="seller"></span>, the official ticket seller.</p>
     </div>
     <table class="tiers">
-      <caption class="sr">Sample ticket categories for the Cebu Coliseum concert layout</caption>
-      <thead><tr><th scope="col">Category</th><th scope="col">Where</th><th scope="col">Seating</th><th scope="col">Sample price</th><th scope="col"><span class="sr">See seats</span></th></tr></thead>
+      <caption class="sr">Ticket categories for the Cebu Coliseum concert layout</caption>
+      <thead><tr><th scope="col">Category</th><th scope="col">Where</th><th scope="col">Seating</th><th scope="col">Price</th><th scope="col"><span class="sr">See seats</span></th></tr></thead>
       <tbody id="tierRows"></tbody>
     </table>
-    <p class="tnote">No inclusions, VIP benefits or view restrictions have been announced, and sightlines have not been checked. Fees, if any, will be set by the official ticket seller.</p>
+    <p class="tnote" data-for="preview">No inclusions, VIP benefits or view restrictions have been announced, and sightlines have not been checked. Fees, if any, will be set by the official ticket seller.</p>
 
     <div class="sel" id="seats">
-      <h3 class="big">Preview ticket selection</h3>
-      <p>Try the seat selector: choose how many, pick a category or section, choose seats, then review a summary. It ends at the summary. It does not reserve seats, take payment or issue tickets.</p>
-      <p class="demo" role="note"><span><b>Sample data.</b> Seats shown as taken are made up so you can see how the map behaves. They are not real sales, and nothing you select is held.</span></p>
+      <h3 class="big" data-for="preview">Try the seat map</h3>
+      <h3 class="big" data-for="announced onsale soldout postponed cancelled">Compare the seats</h3>
+      <p data-for="announced onsale soldout postponed cancelled">Look around the arena and compare sections. This map does not show which seats are still available, and it does not reserve seats or take payment.</p>
+      <p data-for="preview">Try the seat selector: choose how many, pick a category or section, choose seats, then review a summary. It ends at the summary. It does not reserve seats, take payment or issue tickets.</p>
+      <p class="demo" role="note" data-for="preview"><span><b>Sample data.</b> Seats shown as taken are made up so you can see how the map behaves. They are not real sales, and nothing you select is held.</span></p>
       <ol class="steps" id="steps" aria-label="Steps">
         <li><b>1</b>How many</li><li><b>2</b>Category and section</li><li><b>3</b>Seats</li><li><b>4</b>Summary</li>
       </ol>
@@ -647,7 +689,7 @@ footer p{max-width:70ch}
             <div class="tip" id="tip"></div>
           </div>
           <div class="legend" id="legend"></div>
-          <p class="maphelp">Tap a section on the map, or choose one from the list. Box seats follow the Coliseum's seating plan dated 6 September 2025. The floor is a sample layout.</p>
+          <p class="maphelp">Tap a section on the map, or choose one from the list. Box seats follow the Coliseum's seating plan dated 6 September 2025. <span data-floor>The floor is a sample layout.</span></p>
         </div>
 
         <div class="panel right" id="right">
@@ -683,7 +725,7 @@ footer p{max-width:70ch}
             <div class="skey" aria-label="Seat symbols">
               <span><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="2" width="14" height="14" rx="4" fill="none" stroke="#f7f5ef" stroke-width="1.6"/></svg>Open</span>
               <span><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="2.5" y="2.5" width="13" height="13" rx="4" fill="#2dd4bf" stroke="#fff" stroke-width="2.6"/></svg>Your choice (filled, white edge)</span>
-              <span><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="2" width="14" height="14" rx="4" fill="#30355c"/><path d="M5.5 5.5l7 7M12.5 5.5l-7 7" stroke="rgba(255,255,255,.6)" stroke-width="1.5"/></svg>Taken (sample)</span>
+              <span data-for="preview"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="2" width="14" height="14" rx="4" fill="#30355c"/><path d="M5.5 5.5l7 7M12.5 5.5l-7 7" stroke="rgba(255,255,255,.6)" stroke-width="1.5"/></svg>Taken (sample)</span>
               <span><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="2" width="14" height="14" rx="4" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.6" stroke-dasharray="2.5 2.5"/></svg>Not on sale</span>
             </div>
             <div class="cart">
@@ -701,8 +743,8 @@ footer p{max-width:70ch}
             </div>
             <div class="sumbody">
               <dl class="osum" id="osum"></dl>
-              <p class="fine">Sample prices. Fees will be set by the official ticket seller. There is no payment step on this page, so please do not enter card or e-wallet details anywhere.</p>
-              <div class="cbtns"><button class="btn ghost small" id="clr2">Clear selection</button><button class="btn" id="finish">Finish preview</button></div>
+              <p class="fine"><span data-sampleprice>Sample prices. </span>Fees will be set by the official ticket seller. There is no payment step on this page, so please do not enter card or e-wallet details anywhere.</p>
+              <div class="cbtns"><button class="btn ghost small" id="clr2">Clear selection</button><button class="btn" id="finish" data-for="preview">Finish preview</button><a class="btn" id="buy" data-for="onsale" data-cta>Buy tickets</a></div>
             </div>
           </div>
 
@@ -711,7 +753,7 @@ footer p{max-width:70ch}
               <h4 id="doneH" tabindex="-1">Preview complete.</h4>
               <p>No seat was reserved, no payment was taken and no ticket was issued. This is what a visitor would have chosen:</p>
               <div id="stubs"></div>
-              <p class="fine">For the demonstration only, this selection is saved in this browser and appears in the <a href="owner/">sample box office page</a> on this device.</p>
+              <p class="fine" data-demo>For the demonstration only, this selection is saved in this browser and appears in the <a href="owner/">sample box office page</a> on this device.</p>
               <div class="cbtns" style="grid-template-columns:1fr"><button class="btn" id="again">Start again</button></div>
             </div>
           </div>
@@ -725,40 +767,30 @@ footer p{max-width:70ch}
   <div class="wrap">
     <div class="head">
       <p class="kick">Plan your visit</p>
-      <h2>What we know, and what is still to come.</h2>
-      <p>Entry rules belong to the producer and the venue. Until they confirm them, this page says so instead of guessing.</p>
+      <h2 data-for="preview">What we know, and what is still to come.</h2>
+      <h2 data-for="announced onsale soldout postponed cancelled">Before you go.</h2>
+      <p>Entry rules come from the producer and the venue. Anything not yet confirmed is listed as such.</p>
     </div>
     <div class="plan">
       <div>
-        <h3>Schedule</h3>
-        <dl class="rows">
+        <h3>What we know</h3>
+        <dl class="rows" id="known">
           <div><dt>Date</dt><dd>Friday, 12 February 2027<small>Proposed, not yet confirmed</small></dd></div>
-          <div><dt>Doors open</dt><dd class="tba">To be announced</dd></div>
-          <div><dt>Show starts</dt><dd class="tba">To be announced</dd></div>
+          <div><dt>Venue</dt><dd>Cebu Coliseum<small>128 Sanciangko St., Cebu City</small></dd></div>
           <div><dt>Time zone</dt><dd>Philippine Time (UTC+8)</dd></div>
-          <div><dt>If the date changes</dt><dd>This page will show a postponed, moved or cancelled notice at the top.</dd></div>
         </dl>
+        <p class="note">If the date moves or the show is cancelled, a notice will appear at the top of this page.</p>
       </div>
-      <div>
-        <h3>Entry information</h3>
-        <dl class="rows">
-          <div><dt>Admission ages</dt><dd class="tba">To be announced</dd></div>
-          <div><dt>Bags and cameras</dt><dd class="tba">To be announced</dd></div>
-          <div><dt>ID at the gate</dt><dd class="tba">To be announced</dd></div>
-          <div><dt>Re-entry</dt><dd class="tba">To be announced</dd></div>
-          <div><dt>Refunds and cancellations</dt><dd class="tba">To be announced</dd></div>
-          <div><dt>Ticket transfers</dt><dd class="tba">To be announced</dd></div>
-          <div><dt>Payment methods and fees</dt><dd class="tba">To be announced<small>Set by the official ticket seller</small></dd></div>
-          <div><dt>How tickets are delivered and checked</dt><dd class="tba">To be announced</dd></div>
-          <div><dt>Help desk and hours</dt><dd class="tba">To be announced</dd></div>
-        </dl>
+      <div id="tbdBox">
+        <h3>Still to be announced</h3>
+        <ul class="tbd" id="tbd"><li>Doors</li><li>Show time</li><li>Promoter</li><li>Official ticket seller</li><li>Admission ages</li><li>Bags and cameras</li><li>ID at the gate</li><li>Re-entry</li><li>Refunds and cancellations</li><li>Ticket transfers</li><li>Payment methods and fees</li><li>Ticket delivery</li><li>Help desk</li></ul>
       </div>
     </div>
 
     <div class="access">
       <div>
         <h3>Accessible seating</h3>
-        <p>Wheelchair spaces, companion seats and step-free routes have not been confirmed for this event. If you or someone in your group needs them, please ask the venue before buying, so the right places can be set aside. Do not rely on the seat preview above for this.</p>
+        <p data-ev="access">Wheelchair spaces, companion seats and step-free routes have not been confirmed for this event. If you or someone in your group needs them, please ask the venue before buying, so the right places can be set aside. Do not rely on the seat preview above for this.</p>
       </div>
       <div class="cta">
         <a class="btn ghost" href="../#visit">Contact the venue</a>
@@ -782,14 +814,15 @@ footer p{max-width:70ch}
 <section id="faq" class="band2">
   <div class="wrap faq">
     <div class="head"><p class="kick">Questions</p><h2>Straight answers.</h2></div>
-    <details><summary>Is this concert confirmed?</summary><p>Not publicly. This is a sample page. Jason Scheff's official tour list shows a Manila concert on 10 February 2027. A Cebu date, show time, promoter and ticket seller have not been announced.</p></details>
-    <details><summary>Can I buy tickets on this page?</summary><p>No. The seat selector is a preview. It does not reserve seats, take payment or issue tickets. When tickets go on sale, the official seller will be named here.</p></details>
+    <details data-for="preview"><summary>Is this concert confirmed?</summary><p>Not publicly. This is a sample page. Jason Scheff's official tour list shows a Manila concert on 10 February 2027. A Cebu date, show time, promoter and ticket seller have not been announced.</p></details>
+    <details data-for="onsale"><summary>Where do I buy tickets?</summary><p>Only through <span data-ev="seller"></span>, the official ticket seller. This page does not take payment. Be careful with anyone offering tickets by private message.</p></details>
+    <details data-for="preview"><summary>Can I buy tickets on this page?</summary><p>No. The seat selector is a preview. It does not reserve seats, take payment or issue tickets. When tickets go on sale, the official seller will be named here.</p></details>
     <details><summary>Is the band Chicago performing?</summary><p>No. Jason Scheff was Chicago's lead vocalist and bassist from 1985 to 2016 and now performs under his own name. Chicago is not part of this billing.</p></details>
-    <details><summary>What will he sing?</summary><p>The Cebu setlist has not been announced. The listening guide above is a selection of songs he recorded or performs live. It is not a setlist.</p></details>
-    <details><summary>Are the prices real?</summary><p>No. Every price on this page is a placeholder. The producer has not announced categories, prices or fees for Cebu.</p></details>
-    <details><summary>How accurate is the seat map?</summary><p>The box seats, Groups 1 to 9 and rows A to N, follow the Coliseum's seating plan dated 6 September 2025: 2,727 chairs with the plan's own row letters and seat numbers. Seventy-seven of them are shown as not on sale until the venue confirms how they are used. The floor is a sample layout, because the producer has not issued a floor plan. The venue should check the whole map before it is used to sell seats.</p></details>
+    <details><summary>What will he sing?</summary><p>The setlist has not been announced. The listening guide above is a selection of songs he recorded or performs live. It is not a setlist.</p></details>
+    <details data-for="preview"><summary>Are the prices real?</summary><p>No. Every price on this page is a placeholder. The producer has not announced categories, prices or fees for Cebu.</p></details>
+    <details data-for="preview"><summary>How accurate is the seat map?</summary><p>The box seats, Groups 1 to 9 and rows A to N, follow the Coliseum's seating plan dated 6 September 2025, which counts 2,726 box seats, and use its own row letters and seat numbers. Seventy-seven of them are shown as not on sale until the venue confirms how they are used. The floor is a sample layout, because the producer has not issued a floor plan. The venue should check the whole map before it is used to sell seats.</p></details>
     <details><summary>I need accessible seating. What should I do?</summary><p>Please contact the venue before buying. Accessible places and routes have not been confirmed for this event, and the preview on this page does not show them.</p></details>
-    <details><summary>What about refunds, age limits and bags?</summary><p>Not announced. Those rules come from the producer and the venue, and they will be listed under Plan your visit once confirmed.</p></details>
+    <details data-for="preview"><summary>What about refunds, age limits and bags?</summary><p>Not announced. Those rules come from the producer and the venue, and they will be listed under Plan your visit once confirmed.</p></details>
   </div>
 </section>
 
@@ -797,17 +830,18 @@ footer p{max-width:70ch}
   <div class="wrap">
     <div>
       <h2>Find your seat.</h2>
-      <p>Look around the arena, compare the categories and try the selector. Nothing is charged and nothing is held.</p>
-      <a class="btn" href="#tickets">View tickets</a>
+      <p data-for="preview">Look around the arena and compare the categories. Nothing is charged and nothing is held. Follow the Coliseum on Facebook for news.</p>
+      <p data-for="announced">Compare the categories now, and follow the Coliseum for the day tickets go on sale.</p>
+      <div class="cta"><a class="btn" href="#seats" data-cta>See the seats</a><a class="btn ghost" href="https://www.facebook.com/cebucoliseum" target="_blank" rel="noopener">Follow Cebu Coliseum<span class="sr"> on Facebook (opens in a new tab)</span></a><button class="btn ghost" id="shareBtn" data-for="announced onsale soldout postponed cancelled">Share</button></div>
     </div>
     <div>
       <h3 class="sr">Organizer details</h3>
       <dl class="rows">
         <div><dt>Venue</dt><dd>Cebu Coliseum Complex, Inc.<small>128 Sanciangko St., Pahina Central, Cebu City</small></dd></div>
-        <div><dt>Promoter</dt><dd class="tba">To be announced</dd></div>
-        <div><dt>Official ticket seller</dt><dd class="tba">To be announced</dd></div>
+        <div><dt>Promoter</dt><dd class="tba" data-ev="promoter">To be announced</dd></div>
+        <div><dt>Official ticket seller</dt><dd class="tba" data-ev="seller">To be announced</dd></div>
         <div><dt>Artist</dt><dd><a href="https://jasonscheff.com/" target="_blank" rel="noopener">jasonscheff.com</a></dd></div>
-        <div><dt>This page</dt><dd>Sample event page by TechSocials</dd></div>
+        <div data-demo><dt>This page</dt><dd>Sample event page by TechSocials</dd></div>
       </dl>
     </div>
   </div>
@@ -816,8 +850,8 @@ footer p{max-width:70ch}
 
 <footer>
   <div class="wrap">
-    <p>© Cebu Coliseum Complex, Inc. Artist photographs by Craigcarreno, used under CC BY-SA 4.0 from Wikimedia Commons; they are stand-ins until the producer supplies approved press photos. Music and video play from YouTube.</p>
-    <p><a href="../">Cebu Coliseum home</a> · <a href="owner/">Sample box office</a> · <a href="../techsocials-websites-and-systems.pdf">TechSocials</a></p>
+    <p>© Cebu Coliseum Complex, Inc. Artist photographs by Craigcarreno, used under CC BY-SA 4.0 from Wikimedia Commons. Music and video play from YouTube.</p>
+    <p><a href="../">Cebu Coliseum home</a> · <a href="../privacy.html">Privacy</a><span data-demo> · <a href="owner/">Sample box office</a></span> · Site by <a href="https://thetechsocials.com/" target="_blank" rel="noopener">TechSocials</a></p>
   </div>
 </footer>
 
@@ -826,15 +860,58 @@ footer p{max-width:70ch}
 <script>
 const SITE = 'jason-scheff';
 const $ = id => document.getElementById(id);
-const peso = n => '₱' + n.toLocaleString('en-PH');
+const EV = window.CCC_EVENT, PREVIEW = EV.status === 'preview';
+const PRICED = PREVIEW || EV.pricesConfirmed;   /* an announced show never displays the sample prices */
+const peso = n => !PRICED ? 'Price to be announced' : '₱' + n.toLocaleString('en-PH');
 try { TSKDesk.visit(SITE); } catch (e) {}
+
+/* ---------- event facts: everything here comes from event.js ---------- */
+const dateText = new Date(EV.date + 'T00:00:00+08:00').toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long', year:'numeric', timeZone:'Asia/Manila'}).replace(/^(\w+) /, '$1, ');
+const clock = t => t && new Date(EV.date + 'T' + t + ':00+08:00').toLocaleTimeString('en-US', {hour:'numeric', minute:'2-digit', timeZone:'Asia/Manila'});
+const fill = (k, v) => { if (v) document.querySelectorAll(`[data-ev="${k}"]`).forEach(n => { n.textContent = v; n.classList.remove('tba'); }); };
+fill('date', dateText); fill('start', clock(EV.start)); fill('support', EV.support); fill('promoter', EV.promoter);
+fill('seller', EV.seller.name); fill('notice', EV.notice); fill('access', EV.rules.access);
+fill('onSaleLine', EV.onSale && 'On sale ' + EV.onSale + '.');
+fill('times', [EV.doors && 'Doors ' + clock(EV.doors), EV.start && 'Show ' + clock(EV.start)].filter(Boolean).join(' · '));
+{
+  const R = EV.rules, facts = [['Doors', clock(EV.doors)], ['Show time', clock(EV.start)], ['Promoter', EV.promoter], ['Official ticket seller', EV.seller.name],
+    ['Admission ages', R.ages], ['Bags and cameras', R.bags], ['ID at the gate', R.id], ['Re-entry', R.reentry], ['Refunds and cancellations', R.refunds],
+    ['Ticket transfers', R.transfers], ['Payment methods and fees', R.payment], ['Ticket delivery', R.delivery], ['Help desk', R.help]];
+  const row = (k, v, sm) => { const d = document.createElement('div'), a = document.createElement('dt'), b = document.createElement('dd'); a.textContent = k; b.textContent = v; if (sm){ const x = document.createElement('small'); x.textContent = sm; b.append(x); } d.append(a, b); return d; };
+  $('known').replaceChildren(row('Date', dateText, PREVIEW ? 'Proposed, not yet confirmed' : ''), row('Venue', 'Cebu Coliseum', '128 Sanciangko St., Cebu City'),
+    ...facts.filter(f => f[1]).map(f => row(...f)), row('Time zone', 'Philippine Time (UTC+8)'));
+  const open = facts.filter(f => !f[1]);
+  $('tbd').replaceChildren(...open.map(f => { const l = document.createElement('li'); l.textContent = f[0]; return l; }));
+  $('tbdBox').hidden = !open.length;
+}
+if (EV.status === 'onsale') document.querySelectorAll('[data-cta]').forEach(a => { a.href = EV.seller.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Buy tickets'; });
+if (EV.floorConfirmed) document.querySelectorAll('[data-floor]').forEach(n => n.remove());
+if (!PREVIEW) document.querySelectorAll('[data-sampleprice]').forEach(n => n.remove());
+if (!PREVIEW && EV.start && EV.status !== 'cancelled' && EV.status !== 'postponed'){
+  $('calBtn').hidden = false;
+  $('calBtn').onclick = () => {
+    const at = new Date(EV.date + 'T' + EV.start + ':00+08:00'), z = d => d.toISOString().replace(/[-:]|\.\d+/g, '');
+    const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Cebu Coliseum//Events//EN','BEGIN:VEVENT','UID:jason-scheff-' + EV.date + '@cebucoliseum','DTSTAMP:' + z(new Date()),'DTSTART:' + z(at),'DTEND:' + z(new Date(+at + 7200000)),
+      'SUMMARY:Jason Scheff at Cebu Coliseum','LOCATION:Cebu Coliseum\\, 128 Sanciangko St.\\, Cebu City','URL:' + location.href.split('#')[0],'END:VEVENT','END:VCALENDAR'].join('\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], {type:'text/calendar'})); a.download = 'jason-scheff-cebu.ics'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  };
+}
+$('shareBtn').onclick = async () => {
+  const d = {title:'Jason Scheff at Cebu Coliseum', text:'Jason Scheff at Cebu Coliseum, ' + dateText, url:location.href.split('#')[0]};
+  try { if (navigator.share) await navigator.share(d); else { await navigator.clipboard.writeText(d.url); $('shareBtn').textContent = 'Link copied'; } } catch (e) {}
+};
+/* phone: section links step aside while reading down and come back on the way up */
+{
+  const nav = document.querySelector('nav.top'); let last = scrollY;
+  addEventListener('scroll', () => { const y = scrollY; if (y < 160 || y < last - 6) nav.classList.remove('away'); else if (y > last + 6) nav.classList.add('away'); last = y; }, {passive:true});
+}
 
 /* ---------- music and video: nothing from YouTube loads until someone presses Play ---------- */
 const playIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.1v13.8L19 12z"/></svg>';
 const ytFrame = (id, title) => `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="${title.replace(/"/g, '&quot;')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
 function closeTracks(){
   document.querySelectorAll('.trk .slot').forEach(s => s.remove());
-  document.querySelectorAll('.trk .play').forEach(b => { b.setAttribute('aria-expanded', 'false'); b.querySelector('span').textContent = 'Play here'; });
+  document.querySelectorAll('.trk .play').forEach(b => { b.setAttribute('aria-expanded', 'false'); b.querySelector('span').textContent = 'Play here'; b.querySelector('path').setAttribute('d', 'M8 5.1v13.8L19 12z'); });
 }
 document.querySelectorAll('.trk .play').forEach(b => {
   b.setAttribute('aria-expanded', 'false');
@@ -845,7 +922,7 @@ document.querySelectorAll('.trk .play').forEach(b => {
     const slot = document.createElement('div'); slot.className = 'slot';
     slot.innerHTML = `<div class="frame">${ytFrame(b.dataset.yt, b.dataset.t)}</div><p>Playing from YouTube. If the player stays blank, use the Open on YouTube link.</p>`;
     b.closest('.trk').appendChild(slot);
-    b.setAttribute('aria-expanded', 'true'); b.querySelector('span').textContent = 'Close player';
+    b.setAttribute('aria-expanded', 'true'); b.querySelector('span').textContent = 'Close player'; b.querySelector('path').setAttribute('d', 'M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6z');
   };
 });
 const vFrame = $('vFrame'), vHTML = vFrame.innerHTML;
@@ -857,11 +934,11 @@ $('heroWatch').onclick = e => { e.preventDefault(); $('watch').scrollIntoView({b
 /* ---------- tickets ---------- */
 /* categories: every price is a placeholder until the producer sets them */
 const TIERS = {
-  plat:  {name:'Platinum',  price:9500, color:'var(--plat)',   hex:'#ff7aa0', where:'Floor, nearest the stage', seat:'Reserved seat. Sample floor layout.', demo:.55},
-  gold:  {name:'Gold',      price:6800, color:'var(--goldt)',  hex:'#f2a227', where:'Floor, centre',            seat:'Reserved seat. Sample floor layout.', demo:.38},
-  silver:{name:'Silver',    price:4500, color:'var(--silver)', hex:'#b79cff', where:'Floor, back',              seat:'Reserved seat. Sample floor layout.', demo:.26},
-  lower: {name:'Lower Box', price:2800, color:'var(--lower)',  hex:'#2dd4bf', where:'Box rows A to H, Groups 1 to 9', short:'Rows A to H', seat:'Reserved numbered chair, from the venue plan.', demo:.22},
-  upper: {name:'Upper Box', price:1500, color:'var(--upper)',  hex:'#6cb1ff', where:'Box rows I to N, Groups 1 to 9', short:'Rows I to N', seat:'Reserved numbered chair, from the venue plan.', demo:.12}
+  plat:  {name:'Platinum',  price:EV.prices.plat, color:'var(--plat)',   hex:'#ff7aa0', where:'Floor, nearest the stage', seat:EV.floorConfirmed ? 'Reserved seat.' : 'Reserved seat. Sample floor layout.', demo:.55},
+  gold:  {name:'Gold',      price:EV.prices.gold, color:'var(--goldt)',  hex:'#f2a227', where:'Floor, centre',            seat:EV.floorConfirmed ? 'Reserved seat.' : 'Reserved seat. Sample floor layout.', demo:.38},
+  silver:{name:'Silver',    price:EV.prices.silver, color:'var(--silver)', hex:'#b79cff', where:'Floor, back',              seat:EV.floorConfirmed ? 'Reserved seat.' : 'Reserved seat. Sample floor layout.', demo:.26},
+  lower: {name:'Lower Box', price:EV.prices.lower, color:'var(--lower)',  hex:'#2dd4bf', where:'Box rows A to H, Groups 1 to 9', short:'Rows A to H', seat:'Reserved numbered chair, from the venue plan.', demo:.22},
+  upper: {name:'Upper Box', price:EV.prices.upper, color:'var(--upper)',  hex:'#6cb1ff', where:'Box rows I to N, Groups 1 to 9', short:'Rows I to N', seat:'Reserved numbered chair, from the venue plan.', demo:.12}
 };
 
 /* The map. Box seats come from the Coliseum's seating plan (seatplan.js): every chair sits where the plan
@@ -894,6 +971,7 @@ floor('SL','silver','Left',347,425,543,535); floor('SR','silver','Right',561,425
    finished as a preview in this browser. None of it is real sales data. */
 function rng(seed){ let a = 0; for (const c of seed) a = (a * 31 + c.charCodeAt(0)) | 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const HELD = new Set(PLAN.held);
+const opn = s => PREVIEW ? s.left + ' open in this sample' : s.seats.length + ' seats';
 const saved = () => { try { return TSKDesk.list(SITE).flatMap(o => o.seats || []); } catch (e) { return []; } };
 const rowsOf = s => [...new Set(s.seats.map(x => x.row))];
 function build(){
@@ -903,7 +981,7 @@ function build(){
     s.seats.forEach(x => {
       x.held = HELD.has(x.id);
       const ri = R.indexOf(x.row), bias = base * (1.5 - ri / Math.max(1, R.length - 1));
-      x.sold = !x.held && (taken.has(x.id) || r() < bias);
+      x.sold = PREVIEW && !x.held && (taken.has(x.id) || r() < bias);   /* real availability lives with the ticket seller */
     });
     s.left = s.seats.filter(x => !x.held && !x.sold).length;
     s.c = [s.seats.reduce((a, x) => a + x.x, 0) / s.seats.length, s.seats.reduce((a, x) => a + x.y, 0) / s.seats.length];
@@ -919,7 +997,7 @@ const fits = s => (cat === 'all' || s.tier === cat) && s.left >= qty;
 /* categories at a glance */
 $('tierRows').innerHTML = Object.entries(TIERS).map(([k, t]) => `<tr>
   <td><i style="background:${t.color}"></i>${t.name}</td><td>${t.where}</td><td>${t.seat}</td>
-  <td><span class="pr">${peso(t.price)}<small>sample price</small></span></td>
+  <td><span class="pr">${peso(t.price)}${PREVIEW ? '<small>sample price</small>' : ''}</span></td>
   <td><button class="btn ghost small" data-tier="${k}">See ${t.name} seats</button></td></tr>`).join('');
 document.querySelectorAll('#tierRows button').forEach(b => b.onclick = () => { setCat(b.dataset.tier); $('seats').scrollIntoView({block:'start'}); });
 $('chips').innerHTML = `<button class="chip" data-c="all" aria-pressed="true">All</button>` + Object.entries(TIERS).map(([k, t]) => `<button class="chip" data-c="${k}" aria-pressed="false">${t.name}</button>`).join('');
@@ -976,7 +1054,7 @@ function hover(s, on, e){
   tip.style.left = Math.min(Math.max(e.clientX - r.left, 120), r.width - 120) + 'px';
   tip.style.top = (e.clientY - r.top) + 'px';
   tip.innerHTML = fits(s)
-    ? `<b>${s.name}</b>${peso(TIERS[s.tier].price)} each, sample · <em>${s.left} open in this sample</em>`
+    ? `<b>${s.name}</b>${peso(TIERS[s.tier].price)}${PRICED ? ' each' : ''}${PREVIEW ? ', sample' : ''} · <em>${opn(s)}</em>`
     : `<b>${s.name}</b><em>${s.left < qty ? 'Not enough open seats for ' + qty + ' in this sample' : 'Not in the category you chose'}</em>`;
   tip.classList.add('on');
 }
@@ -989,8 +1067,8 @@ function drawList(){
   $('lcount').textContent = vis.length + ' section' + (vis.length === 1 ? '' : 's') + ' with ' + qty + ' open';
   $('list').innerHTML = vis.length ? vis.map(s => { const t = TIERS[s.tier];
     return `<button class="item" data-id="${s.id}"><i style="background:${t.color}"></i>
-      <span><b>${s.name}</b><small>${t.short || t.where} · ${s.left} open in this sample</small></span>
-      <span class="p"><b>${peso(t.price)}</b><small>each, sample</small></span></button>`;
+      <span><b>${s.name}</b><small>${t.short || t.where} · ${opn(s)}</small></span>
+      <span class="p"><b>${peso(t.price)}</b><small>${PREVIEW ? 'each, sample' : PRICED ? 'each' : ''}</small></span></button>`;
   }).join('') : '<div class="empty">No section has that many open seats in this sample. Try fewer tickets or another category.</div>';
   document.querySelectorAll('.item').forEach(b => {
     const s = SECS.find(x => x.id === b.dataset.id);
@@ -1000,7 +1078,7 @@ function drawList(){
   });
 }
 $('legend').innerHTML = Object.values(TIERS).map(t => `<span><i style="background:${t.color}"></i>${t.name} <b>${peso(t.price)}</b></span>`).join('')
-  + `<span><i class="dot" style="background:#474d7c;width:7px;height:7px"></i>Small dot: taken (sample)</span><span><i class="dot" style="background:transparent;box-shadow:inset 0 0 0 1.5px #9ba0c2"></i>Ring: not on sale</span>`;
+  + `<span data-for="preview"><i class="dot" style="background:#474d7c;width:7px;height:7px"></i>Small dot: taken (sample)</span><span><i class="dot" style="background:transparent;box-shadow:inset 0 0 0 1.5px #9ba0c2"></i>Ring: not on sale</span>`;
 
 /* seats inside one section: drawn as the plan has them, turned so the stage side is at the top */
 const near = (a, b) => Math.hypot(a.x - b.x, a.y - b.y) < 9.5;
@@ -1026,7 +1104,7 @@ function openSec(s, viaKeys){
   cur = s; picked = suggest(s).map(x => x.id); focusId = picked[0] || null;
   setMode('seating');
   $('svName').textContent = s.name;
-  $('svSub').textContent = (TIERS[s.tier].short || TIERS[s.tier].where) + ' · ' + s.left + ' open in this sample';
+  $('svSub').textContent = (TIERS[s.tier].short || TIERS[s.tier].where) + ' · ' + opn(s);
   $('svPrice').textContent = peso(TIERS[s.tier].price);
   $('toward').textContent = s.floor ? 'Stage this way' : 'Floor and stage this way';
   drawSeats(true); paint();
@@ -1110,7 +1188,7 @@ function describe(){
 function drawCart(){
   const t = TIERS[cur.tier], w = $('cWhat'), need = qty - picked.length;
   $('cQty').textContent = picked.length + ' of ' + qty + ' seat' + (qty > 1 ? 's' : '') + ' chosen';
-  $('cTot').textContent = peso(t.price * picked.length);
+  $('cTot').textContent = PRICED ? peso(t.price * picked.length) : 'Price to be announced';
   if (need > 0){ w.textContent = (picked.length ? describe() + '. ' : '') + 'Choose ' + need + ' more seat' + (need > 1 ? 's' : '') + '.'; w.className = 'what'; }
   else if (!together()){ w.textContent = describe() + '. These seats are not next to each other.'; w.className = 'what warn'; }
   else { w.textContent = describe() + (qty > 1 ? ', next to each other.' : '.'); w.className = 'what'; }
@@ -1142,13 +1220,13 @@ document.querySelectorAll('#sort button').forEach(b => b.onclick = () => {
 /* step 4: the summary. It ends here. Nothing is held, charged or issued. */
 $('review').onclick = () => {
   const t = TIERS[cur.tier];
-  $('osum').innerHTML = `<div><dt>Event</dt><dd>Jason Scheff · Cebu Coliseum<br>Fri 12 Feb 2027, proposed</dd></div>
+  $('osum').innerHTML = `<div><dt>Event</dt><dd>Jason Scheff · Cebu Coliseum<br>${dateText}${PREVIEW ? ', proposed' : ''}</dd></div>
     <div><dt>Category</dt><dd>${t.name}</dd></div>
     <div><dt>Section</dt><dd>${cur.box ? 'Group ' + cur.g : cur.label + ' block'}</dd></div>
     <div><dt>Seats</dt><dd>${describe().replace(/ · /g, '<br>')}</dd></div>
-    <div><dt>Quantity</dt><dd>${qty} × ${peso(t.price)}</dd></div>
+    <div><dt>Quantity</dt><dd>${qty}${PRICED ? ' × ' + peso(t.price) : ''}</dd></div>
     <div><dt>Fees</dt><dd>Not set yet</dd></div>
-    <div class="tot"><dt>Sample total</dt><dd>${peso(t.price * qty)}</dd></div>`;
+    <div class="tot"><dt>${PREVIEW ? 'Sample total' : PRICED ? 'Total before fees' : 'Total'}</dt><dd>${peso(t.price * qty)}</dd></div>`;
   setMode('summary'); $('sumH').focus({preventScroll:true});
   if (matchMedia('(max-width:980px)').matches) $('right').scrollIntoView({block:'start'});
 };
