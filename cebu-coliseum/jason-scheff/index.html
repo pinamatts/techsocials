@@ -333,7 +333,7 @@ details:first-of-type{border-top:1px solid var(--line-2)}
 summary{font-size:19px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;min-height:56px}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";color:var(--gold-2);font-weight:500;font-size:28px;line-height:1;flex:none}
-details[open] summary::after{content:"–"}
+details[open] summary::after{rotate:45deg}
 details p{color:var(--mute);font-size:17px;padding:0 0 22px;max-width:70ch}
 
 .final{text-align:left}
@@ -373,6 +373,7 @@ footer p{max-width:70ch}
   .links{position:absolute;left:0;right:0;top:100%;margin:0;padding:0 14px;justify-content:space-between;background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line);transition:opacity .2s,visibility .2s}
   nav.top.away .links:not(:focus-within){opacity:0;visibility:hidden}
   .links a{padding:11px 4px;min-height:44px}
+  .links a::after{left:4px;right:4px}
   html{scroll-padding-top:76px}
   section{padding:58px 0}
   .trk{grid-template-columns:44px minmax(0,1fr) auto;gap:2px 14px;padding:20px 0}
@@ -433,6 +434,67 @@ footer p{max-width:70ch}
   .vplay .pb svg{width:30px;height:30px}
   .links a{font-size:14px;padding:11px 4px}
 }
+/* ---------- micro-interactions: each one answers something the visitor does ---------- */
+.links a{position:relative}
+.links a::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:2px;border-radius:2px;background:var(--gold);scale:0 1;transform-origin:100% 50%}
+.links a[aria-current]{color:var(--text)}
+.links a[aria-current]::after{scale:1 1;transform-origin:0 50%}
+@media (hover:hover){.links a:hover::after{scale:1 1;transform-origin:0 50%}}
+.btn.ghost{--mi-line:var(--gold);--mi-line-w:2px}
+.btn .mi-trc{width:100%;height:100%}
+.trk .act a{gap:.35em}
+/* the track number becomes level bars while its player is open; they move only while the song is playing */
+.trk .n{position:relative;display:inline-block;justify-self:start;min-width:1.05em}
+.trk .n b{font-weight:inherit;display:inline-block}
+.eq{position:absolute;left:0;bottom:.06em;height:.74em;display:flex;align-items:flex-end;gap:.075em;opacity:0}
+.eq i{width:.15em;height:100%;border-radius:2px;background:var(--gold);transform-origin:50% 100%;scale:1 .3}
+.eq i:nth-child(2){scale:1 .75}.eq i:nth-child(3){scale:1 .5}.eq i:nth-child(4){scale:1 .9}
+.trk.open .n b{opacity:0}.trk.open .eq{opacity:1}
+.st rect,.st text{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:no-preference){
+  :root{interpolate-size:allow-keywords;--out:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.3,1.7,.5,1)}
+  .links a::after{transition:scale .4s var(--out)}
+  .btn{transition:background .15s,scale .18s var(--out)}
+  .btn:active,.chip:active,.qty button:active,.item:active{scale:.965}
+  .chip,.qty button,.item{transition:background .2s,color .2s,scale .18s var(--out)}
+  .steps li{transition:color .3s,box-shadow .3s}
+  .steps li b{transition:background .3s,color .3s}
+  .hero h1 span{animation:rise .9s var(--out) backwards}
+  .hero h1 span+span{animation-delay:.09s}
+  .trk .n b{transition:opacity .25s,translate .4s var(--out)}
+  .eq{transition:opacity .25s}
+  .eq i{transition:scale .35s var(--out)}
+  .trk.playing .eq i{animation:level .9s ease-in-out infinite alternate}
+  .trk.playing .eq i:nth-child(2){animation-duration:.62s}.trk.playing .eq i:nth-child(3){animation-duration:.78s}.trk.playing .eq i:nth-child(4){animation-duration:.54s}
+  .slot{animation:panel .45s var(--out)}
+  .vplay .pb,.trk .play{transition:background .15s,scale .35s var(--spring),box-shadow .5s var(--out)}
+  .vplay .vt{transition:translate .6s var(--out)}
+  .stops li{transition:background .3s,border-color .3s}
+  .stops .d{transition:color .3s}
+  .tiers td:first-child i{transition:width .35s var(--out)}
+  .sec circle{transition:opacity .2s,r .3s var(--spring),fill .2s}
+  /* the arena fills from the stage outward the first time it comes into view */
+  .unlit .sec{opacity:0}
+  .fillup .sec{animation:lit .5s var(--d,0s) ease-out backwards}
+  .right.seating .seatview,.right.summary .sumview,.right.done .doneview{animation:panel .4s var(--out)}
+  .stub{animation:print .55s calc(var(--n,0)*.12s) var(--out) backwards}
+  summary::after{transition:rotate .35s var(--out)}
+  details::details-content{block-size:0;overflow:clip;transition:block-size .4s var(--out),content-visibility .4s allow-discrete}
+  details[open]::details-content{block-size:auto}
+  @media (hover:hover){
+    .trk:hover .n b{translate:6px 0}
+    .vplay:hover .pb{scale:1.08;box-shadow:0 0 0 16px rgba(242,162,39,.2),0 10px 40px rgba(0,0,0,.6)}
+    .vplay:hover .vt{translate:10px 0}
+    .tiers tr:hover td:first-child i{width:30px}
+    .stops li:not(.prop):hover{background:var(--card-2)}.stops li.prop:hover{border-color:var(--gold-2)}
+  }
+}
+.sec.hot circle:not(.gone):not(.held){r:3.3px}
+@keyframes rise{from{translate:0 34%;clip-path:inset(0 0 100% 0)}to{translate:0 0;clip-path:inset(-10% -10% -10% -10%)}}
+@keyframes level{from{scale:1 .2}to{scale:1 1}}
+@keyframes panel{from{opacity:0;translate:0 14px}}
+@keyframes lit{from{opacity:0}}
+@keyframes print{from{opacity:0;translate:0 -22px;clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -531,7 +593,7 @@ footer p{max-width:70ch}
         </div>
         <div class="act">
           <button class="btn small play" data-yt="d_l-st8Q1S0" data-t="Will You Still Love Me? Official music video"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.1v13.8L19 12z"/></svg><span>Play here</span></button>
-          <a href="https://www.youtube.com/watch?v=d_l-st8Q1S0" target="_blank" rel="noopener">Open on YouTube ↗<span class="sr"> (opens in a new tab)</span></a>
+          <a href="https://www.youtube.com/watch?v=d_l-st8Q1S0" target="_blank" rel="noopener">Open on YouTube<span class="sr"> (opens in a new tab)</span> ↗</a>
           <small>Official music video, Chicago's YouTube channel</small>
         </div>
       </li>
@@ -545,7 +607,7 @@ footer p{max-width:70ch}
         </div>
         <div class="act">
           <button class="btn small play" data-yt="DCeJMez6onY" data-t="What Kind of Man Would I Be? Official audio"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.1v13.8L19 12z"/></svg><span>Play here</span></button>
-          <a href="https://www.youtube.com/watch?v=DCeJMez6onY" target="_blank" rel="noopener">Open on YouTube ↗<span class="sr"> (opens in a new tab)</span></a>
+          <a href="https://www.youtube.com/watch?v=DCeJMez6onY" target="_blank" rel="noopener">Open on YouTube<span class="sr"> (opens in a new tab)</span> ↗</a>
           <small>Official audio, provided to YouTube by Rhino/Warner Records</small>
         </div>
       </li>
@@ -559,7 +621,7 @@ footer p{max-width:70ch}
         </div>
         <div class="act">
           <button class="btn small play" data-yt="FibqNbXAjFU" data-t="If She Would Have Been Faithful... Official audio"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.1v13.8L19 12z"/></svg><span>Play here</span></button>
-          <a href="https://www.youtube.com/watch?v=FibqNbXAjFU" target="_blank" rel="noopener">Open on YouTube ↗<span class="sr"> (opens in a new tab)</span></a>
+          <a href="https://www.youtube.com/watch?v=FibqNbXAjFU" target="_blank" rel="noopener">Open on YouTube<span class="sr"> (opens in a new tab)</span> ↗</a>
           <small>Official audio, provided to YouTube by Rhino/Warner Records</small>
         </div>
       </li>
@@ -573,7 +635,7 @@ footer p{max-width:70ch}
         </div>
         <div class="act">
           <button class="btn small play" data-yt="A9YCg1uQ0ow" data-t="25 or 6 to 4, 1986 version. Official music video"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.1v13.8L19 12z"/></svg><span>Play here</span></button>
-          <a href="https://www.youtube.com/watch?v=A9YCg1uQ0ow" target="_blank" rel="noopener">Open on YouTube ↗<span class="sr"> (opens in a new tab)</span></a>
+          <a href="https://www.youtube.com/watch?v=A9YCg1uQ0ow" target="_blank" rel="noopener">Open on YouTube<span class="sr"> (opens in a new tab)</span> ↗</a>
           <small>Official music video, Rhino's YouTube channel</small>
         </div>
       </li>
@@ -587,7 +649,7 @@ footer p{max-width:70ch}
         </div>
         <div class="act">
           <button class="btn small play" data-yt="yTHLUMHAnuI" data-t="You're the Inspiration, live by the Jason Scheff Band"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.1v13.8L19 12z"/></svg><span>Play here</span></button>
-          <a href="https://www.youtube.com/watch?v=yTHLUMHAnuI" target="_blank" rel="noopener">Open on YouTube ↗<span class="sr"> (opens in a new tab)</span></a>
+          <a href="https://www.youtube.com/watch?v=yTHLUMHAnuI" target="_blank" rel="noopener">Open on YouTube<span class="sr"> (opens in a new tab)</span> ↗</a>
           <small>Live video, Jason Scheff's YouTube channel</small>
         </div>
       </li>
@@ -601,7 +663,7 @@ footer p{max-width:70ch}
         </div>
         <div class="act">
           <button class="btn small play" data-yt="mkahTYk4kj8" data-t="Hard Habit to Break, live by the Jason Scheff Band"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.1v13.8L19 12z"/></svg><span>Play here</span></button>
-          <a href="https://www.youtube.com/watch?v=mkahTYk4kj8" target="_blank" rel="noopener">Open on YouTube ↗<span class="sr"> (opens in a new tab)</span></a>
+          <a href="https://www.youtube.com/watch?v=mkahTYk4kj8" target="_blank" rel="noopener">Open on YouTube<span class="sr"> (opens in a new tab)</span> ↗</a>
           <small>Live video, Jason Scheff's YouTube channel</small>
         </div>
       </li>
@@ -645,7 +707,7 @@ footer p{max-width:70ch}
           <span class="pl">Play the live video<small>Jason Scheff Band, 2022 · 4:53</small></span>
         </button>
       </div>
-      <figcaption>The Jason Scheff Band performing "What Kind of Man Would I Be?" on the 70s Rock and Romance Cruise, February 2022. Video from Jason Scheff's YouTube channel. An earlier performance, not footage of the Cebu show. <a href="https://www.youtube.com/watch?v=KRzIDSzCFMI" target="_blank" rel="noopener">Watch it on YouTube ↗<span class="sr"> (opens in a new tab)</span></a></figcaption>
+      <figcaption>The Jason Scheff Band performing "What Kind of Man Would I Be?" on the 70s Rock and Romance Cruise, February 2022. Video from Jason Scheff's YouTube channel. An earlier performance, not footage of the Cebu show. <a href="https://www.youtube.com/watch?v=KRzIDSzCFMI" target="_blank" rel="noopener">Watch it on YouTube<span class="sr"> (opens in a new tab)</span> ↗</a></figcaption>
     </figure>
   </div>
 </section>
@@ -900,6 +962,15 @@ $('shareBtn').onclick = async () => {
   const d = {title:'Jason Scheff at Cebu Coliseum', text:'Jason Scheff at Cebu Coliseum, ' + dateText, url:location.href.split('#')[0]};
   try { if (navigator.share) await navigator.share(d); else { await navigator.clipboard.writeText(d.url); $('shareBtn').textContent = 'Link copied'; } } catch (e) {}
 };
+/* the menu shows which part of the page is on screen */
+if ('IntersectionObserver' in window){
+  const links = [...document.querySelectorAll('.links a')], on = new Set();
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => e.isIntersecting ? on.add(e.target.id) : on.delete(e.target.id));
+    links.forEach(a => on.has(a.hash.slice(1)) ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  }, {rootMargin:'-45% 0px -54% 0px'});
+  links.forEach(a => { const t = document.querySelector(a.hash); if (t) io.observe(t); });
+}
 /* phone: section links step aside while reading down and come back on the way up */
 {
   const nav = document.querySelector('nav.top'); let last = scrollY;
@@ -908,9 +979,23 @@ $('shareBtn').onclick = async () => {
 
 /* ---------- music and video: nothing from YouTube loads until someone presses Play ---------- */
 const playIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.1v13.8L19 12z"/></svg>';
-const ytFrame = (id, title) => `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="${title.replace(/"/g, '&quot;')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+const ytFrame = (id, title) => `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&enablejsapi=1" title="${title.replace(/"/g, '&quot;')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+/* YouTube says when a song plays or pauses, so the level bars only move while there is music */
+document.querySelectorAll('.trk .n').forEach(n => { n.innerHTML = '<b>' + n.textContent + '</b><span class="eq"><i></i><i></i><i></i><i></i></span>'; });
+function listen(f){
+  const hail = () => { try { f.contentWindow.postMessage(JSON.stringify({event:'listening', id:1, channel:'widget'}), 'https://www.youtube-nocookie.com'); } catch (e) {} };
+  f.addEventListener('load', () => { hail(); setTimeout(hail, 700); });
+}
+addEventListener('message', e => {
+  if (e.origin !== 'https://www.youtube-nocookie.com') return;
+  const row = document.querySelector('.trk.open'), f = row && row.querySelector('iframe'); if (!f || e.source !== f.contentWindow) return;
+  let m; try { m = JSON.parse(e.data); } catch (x) { return; }
+  const st = m.event === 'onStateChange' ? m.info : m.info && m.info.playerState;
+  if (typeof st === 'number') row.classList.toggle('playing', st === 1);
+});
 function closeTracks(){
   document.querySelectorAll('.trk .slot').forEach(s => s.remove());
+  document.querySelectorAll('.trk.open').forEach(t => t.classList.remove('open', 'playing'));
   document.querySelectorAll('.trk .play').forEach(b => { b.setAttribute('aria-expanded', 'false'); b.querySelector('span').textContent = 'Play here'; b.querySelector('path').setAttribute('d', 'M8 5.1v13.8L19 12z'); });
 }
 document.querySelectorAll('.trk .play').forEach(b => {
@@ -921,7 +1006,7 @@ document.querySelectorAll('.trk .play').forEach(b => {
     if (open) return;
     const slot = document.createElement('div'); slot.className = 'slot';
     slot.innerHTML = `<div class="frame">${ytFrame(b.dataset.yt, b.dataset.t)}</div><p>Playing from YouTube. If the player stays blank, use the Open on YouTube link.</p>`;
-    b.closest('.trk').appendChild(slot);
+    b.closest('.trk').appendChild(slot); b.closest('.trk').classList.add('open'); listen(slot.querySelector('iframe'));
     b.setAttribute('aria-expanded', 'true'); b.querySelector('span').textContent = 'Close player'; b.querySelector('path').setAttribute('d', 'M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6z');
   };
 });
@@ -972,6 +1057,10 @@ floor('SL','silver','Left',347,425,543,535); floor('SR','silver','Right',561,425
 function rng(seed){ let a = 0; for (const c of seed) a = (a * 31 + c.charCodeAt(0)) | 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const HELD = new Set(PLAN.held);
 const opn = s => PREVIEW ? s.left + ' open in this sample' : s.seats.length + ' seats';
+const calm = matchMedia('(prefers-reduced-motion:reduce)');
+/* a number that has just changed rolls in from the side it moved to; the figure itself is never faked */
+const tick = (n, up = true) => { if (!calm.matches && n.animate) n.animate([{translate:up ? '0 55%' : '0 -55%', opacity:0}, {translate:'0 0', opacity:1}], {duration:280, easing:'cubic-bezier(.2,.8,.2,1)'}); };
+const pop = (g, wait = 0) => { if (!calm.matches && g && g.animate) g.querySelectorAll('rect,text').forEach(n => n.animate([{scale:.45}, {scale:1.22, offset:.55}, {scale:1}], {duration:340, delay:wait, easing:'ease-out', fill:'backwards'})); };
 const saved = () => { try { return TSKDesk.list(SITE).flatMap(o => o.seats || []); } catch (e) { return []; } };
 const rowsOf = s => [...new Set(s.seats.map(x => x.row))];
 function build(){
@@ -1026,7 +1115,7 @@ function drawMap(){
     const g = el('g', {class:'sec', 'data-id':s.id});
     s.el = g;
     s.seats.forEach(x => { el('circle', {cx:x.x, cy:x.y, r: x.sold ? 1.5 : 2.6, class: x.held ? 'held' : x.sold ? 'gone' : ''}, g); });
-    g.style.setProperty('--c', TIERS[s.tier].hex);
+    g.style.setProperty('--c', TIERS[s.tier].hex); g.style.setProperty('--d', Math.max(0, (s.dist - 60) / 620).toFixed(2) + 's');
   });
   SECS.filter(s => s.box).forEach(s => { el('text', {x:s.c[0], y:s.c[1], class:'lab num'}).textContent = s.g; });
   el('text', {x:552, y:546, class:'lab lt sm', style:'font-size:8px;opacity:.7'}).textContent = 'FLOOR · SAMPLE LAYOUT';
@@ -1108,6 +1197,7 @@ function openSec(s, viaKeys){
   $('svPrice').textContent = peso(TIERS[s.tier].price);
   $('toward').textContent = s.floor ? 'Stage this way' : 'Floor and stage this way';
   drawSeats(true); paint();
+  $('seatsSvg').querySelectorAll('.st.on').forEach((g, i) => pop(g, 180 + i * 70));
   if (matchMedia('(max-width:980px)').matches) $('right').scrollIntoView({block:'start'});
   if (viaKeys) $('svName').focus({preventScroll:true});
 }
@@ -1119,6 +1209,8 @@ function toggle(id){
   const sc = $('seatscroll'), keepX = sc.scrollLeft, keepY = sc.scrollTop, l = $('seatlist'), keepL = l.scrollTop;
   drawSeats(); sc.scrollLeft = keepX; sc.scrollTop = keepY; l.scrollTop = keepL;
   const n = (view === 'list' ? l : $('seatsSvg')).querySelector(`[data-id="${id}"]`); if (n) n.focus({preventScroll:true});
+  if (picked.includes(id)) pop($('seatsSvg').querySelector(`[data-id="${id}"]`));
+  tick($('cTot'), picked.includes(id));
 }
 function drawSeats(scrollToPick){
   const s = cur, c = TIERS[s.tier].hex, box = $('seatsSvg'), [nx, ny] = s.n;
@@ -1207,7 +1299,7 @@ $('zIn').onclick = () => { zoom = Math.min(1.75, zoom + .25); drawSeats(true); }
 $('zOut').onclick = () => { zoom = Math.max(.75, zoom - .25); drawSeats(true); };
 
 function setQty(n){
-  qty = Math.max(1, Math.min(8, n)); $('qN').textContent = qty + ' ticket' + (qty > 1 ? 's' : '');
+  const was = qty; qty = Math.max(1, Math.min(8, n)); if (qty !== was) tick($('qN'), qty > was); $('qN').textContent = qty + ' ticket' + (qty > 1 ? 's' : '');
   if (cur && !fits(cur)) closeSec(); else if (cur){ picked = suggest(cur).map(x => x.id); setMode('seating'); drawSeats(true); }
   paint(); drawList();
 }
@@ -1235,7 +1327,7 @@ $('clr2').onclick = () => { closeSec(); drawList(); $('qMinus').focus({preventSc
 $('finish').onclick = () => {
   const t = TIERS[cur.tier], seats = [...picked], sec = cur, text = describe();
   try { TSKDesk.add(SITE, 'JS', {name:'Preview visitor', tier:sec.tier, tierName:t.name, section:sec.name, seats, seatText:text, qty, amount:t.price * qty, method:'Preview only', status:'paid'}); } catch (e) {}
-  $('stubs').innerHTML = seats.map((id, i) => { const x = sec.seats.find(q => q.id === id); return `<div class="stub">
+  $('stubs').innerHTML = seats.map((id, i) => { const x = sec.seats.find(q => q.id === id); return `<div class="stub" style="--n:${i}">
     <small>SAMPLE · NOT A TICKET · ${i + 1} of ${seats.length}</small><b>${t.name} · ${sec.box ? 'Group ' + sec.g : sec.label + ' block'}</b><em>${x.row}${x.lab}</em><span>Row ${x.row}, seat ${x.lab} · ${peso(t.price)} sample price</span></div>`; }).join('');
   cur = null; picked = []; setMode('done');
   build(); drawMap(); drawList(); $('doneH').focus({preventScroll:true});
@@ -1244,8 +1336,13 @@ $('again').onclick = () => { setMode(''); paint(); $('qMinus').focus({preventScr
 
 
 drawMap(); drawList(); setMode('');
+/* the fill plays once, when the map first comes into view; visitors who prefer less motion always see the seats */
+if ('IntersectionObserver' in window && !calm.matches){
+  const once = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; once.disconnect(); map.classList.remove('unlit'); map.classList.add('fillup'); setTimeout(() => map.classList.remove('fillup'), 1900); }, {threshold:.3});
+  if (map.getBoundingClientRect().top > innerHeight){ map.classList.add('unlit'); once.observe(map); }
+}
 </script>
-<script src="../micro.js" data-auto data-arrow="a.btn:not(.ghost):not(.small):not(header a):not(nav a):not([href^='tel:'])" defer></script>
+<script src="../micro.js" data-auto data-arrow="a.btn:not(.ghost):not(.small):not([target=_blank]),.trk .act a" data-trace="a.btn.ghost:not(.small),button.btn.ghost:not(.small)" defer></script>
 <script src="../fbchat.js" data-page="cebucoliseum" data-name="Cebu Coliseum" defer></script>
 </body>
 </html>
