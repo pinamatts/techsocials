@@ -27,6 +27,14 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menu.focus(); } });
   }
 
+  /* phones: three live sites first, the rest on request */
+  var mg = $('mgrid'), mm = $('mmore');
+  if (mg && mm && mg.children.length > 4) {
+    mg.classList.add('cut'); mm.hidden = false;
+    var mb = mm.firstElementChild; mb.textContent = 'Show ' + (mg.children.length - 3) + ' more live sites';
+    mb.addEventListener('click', function () { mg.classList.remove('cut'); mm.hidden = true; mg.children[3].focus({ preventScroll: true }); });
+  }
+
   /* system tabs */
   var tabs = [].slice.call(document.querySelectorAll('[role=tab]'));
   function pick(t, focus) {
