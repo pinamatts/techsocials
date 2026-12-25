@@ -103,7 +103,7 @@ h2 small{font-weight:500;color:var(--mute);font-size:13px}
     <div class="kpi hot"><small><i class="ph-bold ph-bell-ringing"></i>New requests</small><b id="kNew">0</b><span>Waiting for your reply</span></div>
     <div class="kpi"><small><i class="ph-bold ph-fork-knife"></i>Tonight</small><b id="kToday">0</b><span id="kTodaySub">tables, 0 guests</span></div>
     <div class="kpi"><small><i class="ph-bold ph-users-three"></i>Guests booked</small><b id="kGuests">0</b><span>Confirmed, this month</span></div>
-    <div class="kpi"><small><i class="ph-bold ph-translate"></i>Japanese guests</small><b id="k4">0</b><span>Booked from the 日本語 menu</span></div>
+    <div class="kpi"><small><i class="ph-bold ph-translate"></i>Japanese and Korean guests</small><b id="k4">0</b><span>Booked from the 日本語 or 한국어 menu</span></div>
   </div>
 
   <div class="grid">
@@ -159,7 +159,7 @@ h2 small{font-weight:500;color:var(--mute);font-size:13px}
   let TAB = 'new';
   const all = () => TSKDesk.list(C.site).concat(SAMPLE);
   const thisMonth = b => { const d = new Date(b.date + 'T00:00'); return d.getMonth() === now.getMonth() || Math.abs(d - now) < 20 * 864e5; };
-  const isK4 = b => C.k4 === 'lang' ? b.lang === 'ja' : b.occasion && !/^just/i.test(b.occasion);
+  const isK4 = b => C.k4 === 'lang' ? (b.lang === 'ja' || b.lang === 'ko') : b.occasion && !/^just/i.test(b.occasion);
 
   function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 2400); }
   // reply on the channel the restaurant already uses: text, or WhatsApp
@@ -168,7 +168,7 @@ h2 small{font-weight:500;color:var(--mute);font-size:13px}
   const tgt = C.reply === 'wa' ? ' target="_blank" rel="noopener"' : '';
 
   function card(b) {
-    const first = b.name.split(' ')[0] + (b.lang === 'ja' ? '-san' : ''), hi = b.lang === 'ja' ? 'ご予約ありがとうございます。\n' : '';
+    const first = b.name.split(' ')[0] + (b.lang === 'ja' ? '-san' : ''), hi = b.lang === 'ja' ? 'ご予約ありがとうございます。\n' : b.lang === 'ko' ? '예약해 주셔서 감사합니다.\n' : '';
     const party = b.pax + (b.pax === 1 ? ' guest' : ' guests');
     const when = b.date === TODAY ? 'tonight' : b.date === TOMORROW ? 'tomorrow' : 'on ' + fmtD(b.date);
     const T = {
@@ -183,7 +183,7 @@ h2 small{font-weight:500;color:var(--mute);font-size:13px}
     else if (b.status === 'confirmed' && (b.date === TODAY || b.date === TOMORROW)) acts = a('remind', 'ph-alarm', 'Send reminder', 'data-toast="Reminder ready to send"');
     else if (b.status === 'confirmed' && b.date < TODAY) acts = a('review', 'ph-star', 'Ask for a Google review', 'data-toast="Review request ready to send"');
     acts += `<a class="act" href="tel:${b.mobile.replace(/[^\d+]/g, '')}"><i class="ph-bold ph-phone"></i>Call</a>`;
-    const extra = [b.occasion && !/^just/i.test(b.occasion) ? b.occasion : '', b.lang === 'ja' ? '日本語 menu' : ''].filter(Boolean);
+    const extra = [b.occasion && !/^just/i.test(b.occasion) ? b.occasion : '', b.lang === 'ja' ? '日本語 menu' : b.lang === 'ko' ? '한국어 menu' : ''].filter(Boolean);
     return `<article class="bk${b.live ? ' live' : ''}">
       <div class="top"><div class="who"><b>${b.name}</b><small>${b.id} · ${party} · ${b.seat}</small>${b.notes ? `<small>${b.notes}</small>` : ''}</div>
       <div class="when">${b.time}<small>${b.date === TODAY ? 'Today' : b.date === TOMORROW ? 'Tomorrow' : fmtD(b.date)}</small></div></div>
